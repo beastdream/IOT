@@ -1,0 +1,181 @@
+import ast
+import time
+import warnings
+from typing import Protocol
+import cv2
+import numpy as np
+from ..core.config import EXPECTED, MODEL_DIR
+from ..schemas.types import Detection
+
+class InferenceBackend(Protocol):
+    names: dict
+    info: dict
+    def predict(self, image): ...
+    def close(self): ...
+
+def semantic_names(metadata, explicit=None, require=True):
+    names = ast.literal_eval(metadata.get('names', '{}'))
+    if isinstance(names, list):
+        names = dict(enumerate(names))
+    names = {int(k): str(v).lower() for k,v in names.items()}
+    if explicit:
+        if set(explicit) != set(range(9)) or set(explicit.values()) != EXPECTED:
+            raise ValueError('Invalid class mapping')
+        if set(names.values()) == EXPECTED and names != explicit:
+            raise ValueError('Explicit mapping conflicts with semantic model metadata')
+        return explicit
+    if set(names.values()) != EXPECTED and require:
+        raise ValueError('CLASS_MAPPING_REQUIRED: metadata contains numeric names; configure verified class_mapping')
+    return names
+
+def letterbox(image, height, width):
+    h,w = image.shape[:2]
+    ratio = min(width/w, height/h)
+    nw,nh = round(w*ratio),round(h*ratio)
+    left,top = (width-nw)//2,(height-nh)//2
+    resized = cv2.resize(image,(nw,nh))
+    padded = cv2.copyMakeBorder(resized,top,height-nh-top,left,width-nw-left,cv2.BORDER_CONSTANT,value=(114,114,114))
+    return padded,ratio,(left,top)
+
+def parse_output(output, classes, end2end, floor, iou,timings=None):
+    array = np.asarray(output)
+    if array.ndim != 3 or array.shape[0] != 1:
+        raise ValueError(f'Unsupported detection tensor: {array.shape}')
+    rows = array[0]
+    if end2end:
+        if timings is not None: timings['nms_ms']=None
+        if rows.shape[-1] != 6:
+            raise ValueError(f'Expected end-to-end [B,N,6], got {array.shape}')
+        rows = rows[np.isfinite(rows).all(axis=1) & (rows[:,4] >= floor)]
+        if len(rows) and (np.any(rows[:,5] != rows[:,5].astype(int)) or np.any(rows[:,5] < 0) or np.any(rows[:,5] >= classes)):
+            raise ValueError('Output class IDs outside metadata')
+        return rows
+    if rows.shape[0] == 4+classes:
+        rows = rows.T
+    elif rows.shape[1] != 4+classes:
+        raise ValueError(f'Expected raw 4+{classes} channels, got {array.shape}')
+    ids = rows[:,4:].argmax(axis=1)
+    scores = rows[np.arange(len(rows)),4+ids]
+    valid = np.isfinite(rows).all(axis=1) & (scores >= floor)
+    rows,ids,scores = rows[valid],ids[valid],scores[valid]
+    boxes = rows[:,:4].copy()
+    boxes[:,:2] -= boxes[:,2:]/2
+    selected = []
+    nms_start=time.perf_counter_ns()
+    for cls in np.unique(ids):
+        indices = np.flatnonzero(ids == cls)
+        keep = cv2.dnn.NMSBoxes(boxes[indices].tolist(),scores[indices].tolist(),floor,iou)
+        selected.extend(indices[np.asarray(keep,dtype=int).reshape(-1)].tolist())
+    if timings is not None: timings['nms_ms']=(time.perf_counter_ns()-nms_start)/1e6
+    boxes[:,2:] += boxes[:,:2]
+    return np.column_stack((boxes,scores,ids))[selected] if selected else np.empty((0,6))
+
+class OnnxBackend:
+    def __init__(self, settings, require_mapping=True):
+        import onnxruntime as ort
+        self.settings = settings
+        requested = settings.provider
+        automatic=requested=='auto'
+        if automatic:
+            requested='CUDAExecutionProvider' if 'CUDAExecutionProvider' in ort.get_available_providers() else 'CPUExecutionProvider'
+        if requested == 'CUDAExecutionProvider' and hasattr(ort,'preload_dlls'):
+            # ORT 1.22 can reuse the matching CUDA 12/cuDNN 9 libraries bundled with PyTorch.
+            try:
+                import importlib.util
+                from pathlib import Path
+                spec=importlib.util.find_spec('torch')
+                if spec and spec.origin:
+                    library=Path(spec.origin).parent/'lib'
+                    if (library/'cublasLt64_12.dll').exists():
+                        import os
+                        self.dll_directory=os.add_dll_directory(str(library)) if os.name=='nt' else None
+                        import torch  # Loads its CUDA dependencies, including NVRTC, before ORT session creation.
+            except (ImportError,OSError):
+                pass
+        available = ort.get_available_providers()
+        providers = [requested, 'CPUExecutionProvider'] if requested != 'CPUExecutionProvider' and requested in available else ['CPUExecutionProvider']
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = 4
+        profile_path=None
+        if requested=='CUDAExecutionProvider':
+            from ..core.config import DATA
+            options.enable_profiling=True
+            options.profile_file_prefix=str(DATA/'onnx-provider-diagnostic')
+        self.session = ort.InferenceSession(str(MODEL_DIR/settings.model), options, providers=providers)
+        metadata = self.session.get_modelmeta().custom_metadata_map
+        self.names = semantic_names(metadata,settings.class_mapping,require_mapping)
+        self.end2end = metadata.get('end2end','').lower() == 'true'
+        args = ast.literal_eval(metadata.get('args','{}'))
+        self.end2end = self.end2end or bool(args.get('nms'))
+        inp = self.session.get_inputs()[0]
+        if len(inp.shape) != 4 or inp.shape[0] != 1 or inp.shape[1] != 3 or not all(isinstance(x,int) for x in inp.shape[2:]):
+            raise ValueError(f'Unsupported input shape {inp.shape}; export static batch=1 NCHW')
+        self.input_name,self.height,self.width = inp.name,inp.shape[2],inp.shape[3]
+        self.dtype = np.float16 if inp.type == 'tensor(float16)' else np.float32
+        active = self.session.get_providers()
+        fallback = requested not in active
+        if fallback:
+            warnings.warn('Requested execution provider unavailable; falling back to CPU')
+        self.info = dict(backend='ONNX',requested_provider=settings.provider,selected_provider=requested,active_providers=active,
+                         warning='CPU fallback' if fallback else None,input_shape=inp.shape,
+                         output_shapes=[o.shape for o in self.session.get_outputs()],
+                         end2end=self.end2end,names=self.names,export_version=metadata.get('version'))
+        if options.enable_profiling:
+            import json
+            from pathlib import Path
+            self.session.run(None,{self.input_name:np.zeros((1,3,self.height,self.width),dtype=self.dtype)})
+            profile_path=Path(self.session.end_profiling())
+            try:
+                counts={}
+                for event in json.loads(profile_path.read_text('utf-8')):
+                    provider=event.get('args',{}).get('provider')
+                    if provider: counts[provider]=counts.get(provider,0)+1
+                self.info['executed_provider_nodes']=counts
+                if not counts.get(requested): self.info['warning']='CPU fallback: requested provider executed no profiled nodes'
+            finally: profile_path.unlink(missing_ok=True)
+
+    def predict(self,image):
+        start = time.perf_counter_ns()
+        padded,ratio,(left,top) = letterbox(image,self.height,self.width)
+        tensor = np.ascontiguousarray(padded[:,:,::-1].transpose(2,0,1)[None],dtype=self.dtype)/self.dtype(255)
+        pre = time.perf_counter_ns()
+        output = self.session.run(None,{self.input_name:tensor})[0]
+        infer = time.perf_counter_ns()
+        detail={}
+        rows = parse_output(output,len(self.names),self.end2end,self.settings.detection_floor,self.settings.nms_iou,detail)
+        detections=[]
+        for row in rows:
+            box=(row[:4]-np.array([left,top,left,top]))/ratio
+            box[[0,2]]=np.clip(box[[0,2]],0,image.shape[1])
+            box[[1,3]]=np.clip(box[[1,3]],0,image.shape[0])
+            if box[2] > box[0] and box[3] > box[1]:
+                detections.append(Detection(box,float(row[4]),int(row[5])))
+        end=time.perf_counter_ns()
+        return detections,dict(preprocessing_ms=(pre-start)/1e6,inference_ms=(infer-pre)/1e6,postprocessing_ms=(end-infer)/1e6,**detail)
+
+    def close(self):
+        self.session = None
+        if getattr(self,'dll_directory',None):
+            self.dll_directory.close(); self.dll_directory=None
+
+class TorchBackend:
+    def __init__(self,settings,require_mapping=True):
+        from ultralytics import YOLO
+        self.settings=settings
+        self.model=YOLO(str(MODEL_DIR/settings.model))
+        self.names=semantic_names({'names':repr(self.model.names)},settings.class_mapping,require_mapping)
+        import torch
+        self.device='cuda:0' if settings.provider in {'auto','CUDAExecutionProvider'} and torch.cuda.is_available() else 'cpu'
+        self.info=dict(backend='PyTorch',active_providers=[self.device],names=self.names)
+
+    def predict(self,image):
+        r=self.model.predict(image,conf=self.settings.detection_floor,device=self.device,verbose=False)[0]
+        return [Detection(x[:4],float(x[4]),int(x[5])) for x in r.boxes.data.cpu().numpy()], {k+'_ms':v for k,v in r.speed.items()}
+
+    def close(self):
+        self.model=None
+        import torch
+        if torch.cuda.is_available(): torch.cuda.empty_cache()
+
+def create_backend(settings,require_mapping=True):
+    return (TorchBackend if settings.model.endswith('.pt') else OnnxBackend)(settings,require_mapping)
