@@ -1,11 +1,40 @@
 import ast
+import json
+import os
 import time
 import warnings
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
 from typing import Protocol
 import cv2
 import numpy as np
-from ..core.config import EXPECTED, MODEL_DIR
+from ..core.config import DATA, EXPECTED, MODEL_DIR
 from ..schemas.types import Detection
+
+CUDA_PROVIDER = 'CUDAExecutionProvider'
+CPU_PROVIDER = 'CPUExecutionProvider'
+
+class CudaUnavailableError(RuntimeError):
+    pass
+
+def preload_cuda(ort):
+    # A CUDA 12 PyTorch build also loads libraries needed by cuDNN at runtime.
+    try:
+        torch_version = version('torch')
+    except PackageNotFoundError:
+        torch_version = ''
+    if '+cu12' in torch_version:
+        import torch
+    elif hasattr(ort, 'preload_dlls'):
+        if os.name == 'nt':
+            # cuDNN loads additional engine DLLs by name on the first convolution.
+            # Include the wheel directories in this process's Windows DLL search path.
+            wheel_root = Path(ort.__file__).resolve().parent.parent / 'nvidia'
+            if wheel_root.is_dir():
+                dll_folders = [str(folder) for folder in sorted(wheel_root.glob('*/bin')) if folder.is_dir()]
+                current_path = os.environ.get('PATH', '').split(os.pathsep)
+                os.environ['PATH'] = os.pathsep.join(dict.fromkeys([*dll_folders, *current_path]))
+        ort.preload_dlls()
 
 class InferenceBackend(Protocol):
     names: dict
@@ -75,33 +104,47 @@ class OnnxBackend:
         import onnxruntime as ort
         self.settings = settings
         requested = settings.provider
-        automatic=requested=='auto'
-        if automatic:
-            requested='CUDAExecutionProvider' if 'CUDAExecutionProvider' in ort.get_available_providers() else 'CPUExecutionProvider'
-        if requested == 'CUDAExecutionProvider' and hasattr(ort,'preload_dlls'):
-            # ORT 1.22 can reuse the matching CUDA 12/cuDNN 9 libraries bundled with PyTorch.
-            try:
-                import importlib.util
-                from pathlib import Path
-                spec=importlib.util.find_spec('torch')
-                if spec and spec.origin:
-                    library=Path(spec.origin).parent/'lib'
-                    if (library/'cublasLt64_12.dll').exists():
-                        import os
-                        self.dll_directory=os.add_dll_directory(str(library)) if os.name=='nt' else None
-                        import torch  # Loads its CUDA dependencies, including NVRTC, before ORT session creation.
-            except (ImportError,OSError):
-                pass
+        require_cuda = requested == CUDA_PROVIDER
         available = ort.get_available_providers()
-        providers = [requested, 'CPUExecutionProvider'] if requested != 'CPUExecutionProvider' and requested in available else ['CPUExecutionProvider']
+        if requested == 'auto':
+            requested = CUDA_PROVIDER if CUDA_PROVIDER in available else CPU_PROVIDER
+        if require_cuda and CUDA_PROVIDER not in available:
+            raise CudaUnavailableError('CUDA is unavailable in this Python environment. Install the GPU dependencies with scripts/setup.ps1.')
+
         options = ort.SessionOptions()
         options.intra_op_num_threads = 4
-        profile_path=None
-        if requested=='CUDAExecutionProvider':
-            from ..core.config import DATA
-            options.enable_profiling=True
-            options.profile_file_prefix=str(DATA/'onnx-provider-diagnostic')
-        self.session = ort.InferenceSession(str(MODEL_DIR/settings.model), options, providers=providers)
+        providers = [CPU_PROVIDER]
+        if requested == CUDA_PROVIDER:
+            try:
+                preload_cuda(ort)
+            except (ImportError, OSError, RuntimeError) as exc:
+                if require_cuda:
+                    raise CudaUnavailableError('Could not load the CUDA 12/cuDNN 9 libraries.') from exc
+                warnings.warn(f'CUDA library preload failed: {exc}')
+            options.enable_profiling = True
+            options.profile_file_prefix = str(DATA / 'onnx-provider-diagnostic')
+            providers = [(CUDA_PROVIDER, {'device_id': 0})]
+            if require_cuda:
+                options.add_session_config_entry('session.disable_cpu_ep_fallback', '1')
+            else:
+                providers.append(CPU_PROVIDER)
+
+        model_path = MODEL_DIR / settings.model
+        if not model_path.is_file():
+            raise FileNotFoundError(f'Model not found: {settings.model}')
+        try:
+            self.session = ort.InferenceSession(str(model_path), options, providers=providers)
+        except Exception as exc:
+            if require_cuda:
+                raise CudaUnavailableError('Could not load the ONNX model in CUDA-only mode. Check the NVIDIA driver and CUDA/cuDNN libraries.') from exc
+            raise
+        active = self.session.get_providers()
+        if require_cuda:
+            if CUDA_PROVIDER not in active:
+                self.close()
+                raise CudaUnavailableError('CUDA failed to initialize. Check the NVIDIA driver and CUDA 12/cuDNN 9 libraries.')
+            self.session.disable_fallback()
+
         metadata = self.session.get_modelmeta().custom_metadata_map
         self.names = semantic_names(metadata,settings.class_mapping,require_mapping)
         self.end2end = metadata.get('end2end','').lower() == 'true'
@@ -112,27 +155,51 @@ class OnnxBackend:
             raise ValueError(f'Unsupported input shape {inp.shape}; export static batch=1 NCHW')
         self.input_name,self.height,self.width = inp.name,inp.shape[2],inp.shape[3]
         self.dtype = np.float16 if inp.type == 'tensor(float16)' else np.float32
-        active = self.session.get_providers()
-        fallback = requested not in active
+        selected = active[0]
+        fallback = selected != requested
         if fallback:
             warnings.warn('Requested execution provider unavailable; falling back to CPU')
-        self.info = dict(backend='ONNX',requested_provider=settings.provider,selected_provider=requested,active_providers=active,
+        self.info = dict(backend='ONNX',requested_provider=settings.provider,selected_provider=selected,active_providers=active,
+                         cuda_required=require_cuda,
                          warning='CPU fallback' if fallback else None,input_shape=inp.shape,
                          output_shapes=[o.shape for o in self.session.get_outputs()],
                          end2end=self.end2end,names=self.names,export_version=metadata.get('version'))
         if options.enable_profiling:
-            import json
-            from pathlib import Path
-            self.session.run(None,{self.input_name:np.zeros((1,3,self.height,self.width),dtype=self.dtype)})
-            profile_path=Path(self.session.end_profiling())
             try:
-                counts={}
-                for event in json.loads(profile_path.read_text('utf-8')):
-                    provider=event.get('args',{}).get('provider')
-                    if provider: counts[provider]=counts.get(provider,0)+1
-                self.info['executed_provider_nodes']=counts
-                if not counts.get(requested): self.info['warning']='CPU fallback: requested provider executed no profiled nodes'
-            finally: profile_path.unlink(missing_ok=True)
+                counts = self._profile_execution()
+            except Exception as exc:
+                self.close()
+                if require_cuda:
+                    raise CudaUnavailableError('CUDA inference failed during warm-up. Check the NVIDIA driver and CUDA/cuDNN libraries.') from exc
+                raise
+            self.info['executed_provider_nodes'] = counts
+            if not counts.get(CUDA_PROVIDER):
+                self.info.update(selected_provider=CPU_PROVIDER, warning='CPU fallback: CUDA executed no model nodes')
+            if require_cuda and (not counts.get(CUDA_PROVIDER) or counts.get(CPU_PROVIDER)):
+                self.close()
+                raise CudaUnavailableError('The model could not execute all of its profiled nodes on CUDA.')
+
+    def _profile_execution(self):
+        profile_path = None
+        try:
+            try:
+                sample = np.zeros((1, 3, self.height, self.width), dtype=self.dtype)
+                self.session.run(None, {self.input_name: sample})
+            finally:
+                profile_file = self.session.end_profiling()
+                if profile_file:
+                    profile_path = Path(profile_file)
+            if profile_path is None:
+                raise RuntimeError('ONNX Runtime did not produce a provider profile')
+            counts = {}
+            for event in json.loads(profile_path.read_text('utf-8')):
+                provider = event.get('args', {}).get('provider')
+                if provider:
+                    counts[provider] = counts.get(provider, 0) + 1
+            return counts
+        finally:
+            if profile_path is not None:
+                profile_path.unlink(missing_ok=True)
 
     def predict(self,image):
         start = time.perf_counter_ns()
@@ -155,17 +222,18 @@ class OnnxBackend:
 
     def close(self):
         self.session = None
-        if getattr(self,'dll_directory',None):
-            self.dll_directory.close(); self.dll_directory=None
 
 class TorchBackend:
     def __init__(self,settings,require_mapping=True):
+        import torch
         from ultralytics import YOLO
+        use_cuda = settings.provider != CPU_PROVIDER and torch.cuda.is_available()
+        if settings.provider == CUDA_PROVIDER and not use_cuda:
+            raise CudaUnavailableError('This .pt model requires a CUDA-enabled PyTorch build. Select an ONNX model to use ONNX Runtime CUDA.')
         self.settings=settings
         self.model=YOLO(str(MODEL_DIR/settings.model))
         self.names=semantic_names({'names':repr(self.model.names)},settings.class_mapping,require_mapping)
-        import torch
-        self.device='cuda:0' if settings.provider in {'auto','CUDAExecutionProvider'} and torch.cuda.is_available() else 'cpu'
+        self.device = 'cuda:0' if use_cuda else 'cpu'
         self.info=dict(backend='PyTorch',active_providers=[self.device],names=self.names)
 
     def predict(self,image):

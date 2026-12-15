@@ -5,7 +5,7 @@ python-dotenv>=1,<2
 python-multipart>=0.0.18,<1
 numpy>=2,<3
 opencv-python>=4.10,<6
-onnxruntime>=1.22,<2
+onnxruntime-gpu[cuda,cudnn]==1.22.0
 onnx>=1.17,<2
 ultralytics==8.4.153
 scipy>=1.14,<2

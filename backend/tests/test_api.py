@@ -63,4 +63,16 @@ class API(unittest.TestCase):
         self.assertEqual(self.client.get('/api/violations',headers=self.headers).json()['total'],0)
         self.assertEqual(self.client.get('/api/violations/missing',headers=self.headers).status_code,404)
 
+    def test_cuda_required_monitoring_rejects_cpu_only_runtime(self):
+        camera = self.client.post('/api/cameras', headers=self.headers, json={
+            'name': 'GPU test', 'kind': 'webcam', 'source': 0,
+        }).json()
+        with patch('onnxruntime.get_available_providers', return_value=['CPUExecutionProvider']), \
+                patch('onnxruntime.InferenceSession') as create_session:
+            response = self.client.post('/api/monitor/start', headers=self.headers, json={'camera_id': camera['id']})
+        self.assertEqual(response.status_code, 503)
+        self.assertIn('CUDA is unavailable', response.json()['detail'])
+        create_session.assert_not_called()
+        self.assertEqual(self.client.get('/api/monitor/status', headers=self.headers).json()['state'], 'STOPPED')
+
 if __name__=='__main__': unittest.main()

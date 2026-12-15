@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field,model_validator
 from .core.config import ROOT,DATA,MODEL_DIR,Settings,load_settings,save_settings
 from .database.store import Store
+from .inference.engine import CudaUnavailableError
 from .metrics.monitor import PerformanceMonitor
 from .workers.runtime import Runtime
 from .workers.benchmark import BenchmarkEngine
@@ -203,6 +204,8 @@ def start(body:StartInput,s=Depends(get_state)):
     if not camera: raise HTTPException(404,'Camera not found')
     if camera['kind']!='file' and body.mode!='realtime': raise HTTPException(422,'Playback/analysis require file input')
     try: return s.runtime.start(camera,body.mode)
+    except CudaUnavailableError as exc:
+        raise HTTPException(503,str(exc)) from None
     except (ValueError,RuntimeError,FileNotFoundError) as exc: raise HTTPException(409,str(exc)) from None
     except Exception as exc:
         s.store.log('ERROR','Model initialization failed: '+type(exc).__name__)

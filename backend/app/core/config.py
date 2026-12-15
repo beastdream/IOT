@@ -16,7 +16,7 @@ EXPECTED = {'blue', 'white', 'yellow', 'red', 'none', 'correct', 'person', 'oran
 class Settings(BaseModel):
     model_config=ConfigDict(extra='forbid')
     model: str = 'best_o2m.onnx'
-    provider: Literal['auto','CPUExecutionProvider', 'CUDAExecutionProvider'] = 'auto'
+    provider: Literal['auto','CPUExecutionProvider', 'CUDAExecutionProvider'] = 'CUDAExecutionProvider'
     class_mapping: dict[int, str] = Field(default_factory=lambda:{int(k):v for k,v in CLASS_CONFIG['names'].items()})
     box_convention: Literal['unverified', 'head', 'person'] = 'head'
     class_scopes: dict[str, Literal['head','person']] = Field(default_factory=lambda:CLASS_CONFIG['scopes'].copy())

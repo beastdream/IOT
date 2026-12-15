@@ -49,7 +49,9 @@ Không phát hiện mũ không đồng nghĩa NONE; chỉ detection `none` đủ
 
 ## CPU / NVIDIA GPU
 
-Mặc định **Auto**, ưu tiên CUDA nếu có và hiển thị provider thực tế. Có thể chọn **O2M/O2O** và **Auto/CUDA/CPU** ngay tại Live Monitoring trước khi Start; Stop trước khi đổi. `backend/requirements.txt` dùng `onnxruntime` CPU; trong môi trường GPU mới, thay bằng `onnxruntime-gpu` cùng phiên bản tương thích, không cài đồng thời hai bản. ONNX Runtime 1.22 GPU cần CUDA 12/cuDNN 9. Nếu PyTorch có sẵn DLL phù hợp, backend nạp chúng trước ORT. Dashboard báo provider được khởi tạo, cảnh báo fallback, và CUDA diagnostic ghi số node thực thi theo provider.
+Mặc định model YOLO dùng **NVIDIA GPU (CUDA)** trên thiết bị CUDA 0. Nếu CUDA không khởi tạo hoặc model không chạy được hoàn toàn trên CUDA, phiên giám sát báo lỗi khi nhấn Start. Có thể chọn **O2M/O2O** và thiết bị tính toán tại Live Monitoring trước khi Start. Chọn **CPU** để chạy CPU hoặc **Auto** để cho phép tự chọn thiết bị.
+
+`scripts/setup.ps1` cài ONNX Runtime GPU cùng thư viện CUDA 12 và cuDNN 9 trong `.venv`. Dừng backend trước khi cập nhật từ bản CPU vì hai gói ONNX Runtime dùng chung module Python. File `.pt` cần PyTorch hỗ trợ CUDA để chạy ở chế độ GPU. Các model ONNX O2M và O2O dùng ONNX Runtime GPU.
 
 Video playback mặc định **giữ đủ frame**, theo FPS nguồn; nếu AI chậm hơn video thì playback chậm lại, không tự bỏ frame. Chọn Real-time để ưu tiên tốc độ và chấp nhận drop/sampling. Live Monitoring hiển thị số frame AI đã xử lý, drop do quá tải và skip do sampling riêng. BBox đầu/mũ bật mặc định và vẽ từ detection thật, kể cả trước khi có Track ID. `preview_max_width` giới hạn độ rộng MJPEG (mặc định 1280); ảnh bằng chứng gốc giữ nguyên độ phân giải.
 
