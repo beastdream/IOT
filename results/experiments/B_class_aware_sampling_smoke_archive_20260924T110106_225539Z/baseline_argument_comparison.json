@@ -1,0 +1,652 @@
+{
+  "result": "PASS",
+  "fields": {
+    "agnostic_nms": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "amp": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "angle": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "augment": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "auto_augment": {
+      "baseline": "randaugment",
+      "actual": "randaugment",
+      "status": "MATCH"
+    },
+    "batch": {
+      "baseline": 4,
+      "actual": 4,
+      "status": "MATCH"
+    },
+    "bgr": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "box": {
+      "baseline": 7.5,
+      "actual": 7.5,
+      "status": "MATCH"
+    },
+    "cache": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "cfg": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "channels_last": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "classes": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "close_mosaic": {
+      "baseline": 10,
+      "actual": 10,
+      "status": "MATCH"
+    },
+    "cls": {
+      "baseline": 0.5,
+      "actual": 0.5,
+      "status": "MATCH"
+    },
+    "cls_pw": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "cls_remap": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "compile": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "conf": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "copy_paste": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "copy_paste_mode": {
+      "baseline": "flip",
+      "actual": "flip",
+      "status": "MATCH"
+    },
+    "cos_lr": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "cutmix": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "data": {
+      "baseline": "D:\\IOT\\results\\experiments\\A_baseline\\training_data.yaml",
+      "actual": "D:\\IOT\\results\\experiments\\B_class_aware_sampling_smoke\\training_data.yaml",
+      "status": "EXPECTED DIFFERENCE"
+    },
+    "degrees": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "deterministic": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "device": {
+      "baseline": "0",
+      "actual": "0",
+      "status": "MATCH"
+    },
+    "dfl": {
+      "baseline": 1.5,
+      "actual": 1.5,
+      "status": "MATCH"
+    },
+    "dgrad": {
+      "baseline": 0.5,
+      "actual": 0.5,
+      "status": "MATCH"
+    },
+    "dis": {
+      "baseline": 6.0,
+      "actual": 6.0,
+      "status": "MATCH"
+    },
+    "distill_model": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "dlam": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "dlog": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "dnn": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "dropout": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "dynamic": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "embed": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "end2end": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "epochs": {
+      "baseline": 100,
+      "actual": 2,
+      "status": "EXPECTED DIFFERENCE"
+    },
+    "erasing": {
+      "baseline": 0.4,
+      "actual": 0.4,
+      "status": "MATCH"
+    },
+    "exist_ok": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "fliplr": {
+      "baseline": 0.5,
+      "actual": 0.5,
+      "status": "MATCH"
+    },
+    "flipud": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "format": {
+      "baseline": "torchscript",
+      "actual": "torchscript",
+      "status": "MATCH"
+    },
+    "fraction": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "freeze": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "hsv_h": {
+      "baseline": 0.015,
+      "actual": 0.015,
+      "status": "MATCH"
+    },
+    "hsv_s": {
+      "baseline": 0.7,
+      "actual": 0.7,
+      "status": "MATCH"
+    },
+    "hsv_v": {
+      "baseline": 0.4,
+      "actual": 0.4,
+      "status": "MATCH"
+    },
+    "imgsz": {
+      "baseline": 416,
+      "actual": 416,
+      "status": "MATCH"
+    },
+    "iou": {
+      "baseline": 0.7,
+      "actual": 0.7,
+      "status": "MATCH"
+    },
+    "keras": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "kobj": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "line_width": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "lr0": {
+      "baseline": 0.01,
+      "actual": 0.01,
+      "status": "MATCH"
+    },
+    "lrf": {
+      "baseline": 0.01,
+      "actual": 0.01,
+      "status": "MATCH"
+    },
+    "mask_ratio": {
+      "baseline": 4,
+      "actual": 4,
+      "status": "MATCH"
+    },
+    "max_det": {
+      "baseline": 300,
+      "actual": 300,
+      "status": "MATCH"
+    },
+    "mixup": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "mode": {
+      "baseline": "train",
+      "actual": "train",
+      "status": "MATCH"
+    },
+    "model": {
+      "baseline": "D:\\IOT\\results\\model_cache\\yolo11n.pt",
+      "actual": "D:\\IOT\\results\\model_cache\\yolo11n.pt",
+      "status": "MATCH"
+    },
+    "momentum": {
+      "baseline": 0.937,
+      "actual": 0.937,
+      "status": "MATCH"
+    },
+    "mosaic": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "multi_scale": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "name": {
+      "baseline": "A_baseline",
+      "actual": "B_class_aware_sampling_smoke",
+      "status": "EXPECTED DIFFERENCE"
+    },
+    "nbs": {
+      "baseline": 64,
+      "actual": 64,
+      "status": "MATCH"
+    },
+    "nms": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "opset": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "optimize": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "optimizer": {
+      "baseline": "auto",
+      "actual": "auto",
+      "status": "MATCH"
+    },
+    "overlap_mask": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "patience": {
+      "baseline": 20,
+      "actual": 20,
+      "status": "MATCH"
+    },
+    "perspective": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "plots": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "pose": {
+      "baseline": 12.0,
+      "actual": 12.0,
+      "status": "MATCH"
+    },
+    "pretrained": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "profile": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "project": {
+      "baseline": "D:\\IOT\\results\\experiments",
+      "actual": "D:\\IOT\\results\\experiments",
+      "status": "MATCH"
+    },
+    "quantize": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "rect": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "resume": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "retina_masks": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "rle": {
+      "baseline": 1.0,
+      "actual": 1.0,
+      "status": "MATCH"
+    },
+    "save": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "save_conf": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "save_crop": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "save_dir": {
+      "baseline": "D:\\IOT\\results\\experiments\\A_baseline",
+      "actual": "D:\\IOT\\results\\experiments\\B_class_aware_sampling_smoke",
+      "status": "EXPECTED DIFFERENCE"
+    },
+    "save_frames": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "save_json": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "save_period": {
+      "baseline": -1,
+      "actual": -1,
+      "status": "MATCH"
+    },
+    "save_txt": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "scale": {
+      "baseline": 0.5,
+      "actual": 0.5,
+      "status": "MATCH"
+    },
+    "seed": {
+      "baseline": 42,
+      "actual": 42,
+      "status": "MATCH"
+    },
+    "shear": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "show": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "show_boxes": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "show_conf": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "show_labels": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "simplify": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "single_cls": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "source": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "split": {
+      "baseline": "val",
+      "actual": "val",
+      "status": "MATCH"
+    },
+    "stream_buffer": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "task": {
+      "baseline": "detect",
+      "actual": "detect",
+      "status": "MATCH"
+    },
+    "time": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    },
+    "tracker": {
+      "baseline": "tracktrack.yaml",
+      "actual": "tracktrack.yaml",
+      "status": "MATCH"
+    },
+    "translate": {
+      "baseline": 0.1,
+      "actual": 0.1,
+      "status": "MATCH"
+    },
+    "val": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "verbose": {
+      "baseline": true,
+      "actual": true,
+      "status": "MATCH"
+    },
+    "vid_stride": {
+      "baseline": 1,
+      "actual": 1,
+      "status": "MATCH"
+    },
+    "visualize": {
+      "baseline": false,
+      "actual": false,
+      "status": "MATCH"
+    },
+    "warmup_bias_lr": {
+      "baseline": 0.0,
+      "actual": 0.0,
+      "status": "MATCH"
+    },
+    "warmup_epochs": {
+      "baseline": 3.0,
+      "actual": 3.0,
+      "status": "MATCH"
+    },
+    "warmup_momentum": {
+      "baseline": 0.8,
+      "actual": 0.8,
+      "status": "MATCH"
+    },
+    "weight_decay": {
+      "baseline": 0.0005,
+      "actual": 0.0005,
+      "status": "MATCH"
+    },
+    "workers": {
+      "baseline": 0,
+      "actual": 0,
+      "status": "MATCH"
+    },
+    "workspace": {
+      "baseline": null,
+      "actual": null,
+      "status": "MATCH"
+    }
+  },
+  "unexpected_drift": {},
+  "sampling_strategy": {
+    "baseline": "normal",
+    "actual": "class-aware weighted sampling",
+    "status": "EXPECTED DIFFERENCE"
+  },
+  "optimizer": {
+    "status": "MATCH",
+    "parameter_count": 2590230,
+    "optimizer_class": "AdamW",
+    "optimizer_initial_parameter_groups": [
+      {
+        "lr": 0.001667,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "weight_decay": 0.0005,
+        "param_group": "weight",
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.001667
+      },
+      {
+        "lr": 0.001667,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "weight_decay": 0.0,
+        "param_group": "bn",
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.001667
+      },
+      {
+        "lr": 0.001667,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "weight_decay": 0.0,
+        "param_group": "bias",
+        "eps": 1e-08,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.001667
+      }
+    ]
+  }
+}

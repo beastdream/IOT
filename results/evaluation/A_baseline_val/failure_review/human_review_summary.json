@@ -1,0 +1,67 @@
+{
+  "total": 50,
+  "reviewed": 50,
+  "pending": 0,
+  "ready_for_experiment_b_design": true,
+  "categories": {
+    "OCCLUSION": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "BLUR": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "LOW_LIGHT": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "SIDE_VIEW": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "BACK_VIEW": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "CROWDED": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "BACKGROUND_COMPLEX": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "ANNOTATION_OK": {
+      "count": 49,
+      "percentage_of_reviewed": 98.0,
+      "percentage_of_total": 98.0
+    },
+    "ANNOTATION_SUSPICIOUS": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    },
+    "OTHER": {
+      "count": 1,
+      "percentage_of_reviewed": 2.0,
+      "percentage_of_total": 2.0
+    },
+    "UNKNOWN": {
+      "count": 0,
+      "percentage_of_reviewed": 0.0,
+      "percentage_of_total": 0.0
+    }
+  },
+  "counts_may_overlap": true,
+  "zero_means": "No confirmed entries; not proof of absence",
+  "test_used": false,
+  "sampling_justified": "REVIEW_REQUIRED"
+}

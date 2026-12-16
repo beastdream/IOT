@@ -162,7 +162,12 @@ def public_camera(camera):
     return result
 
 @app.get('/api/cameras',dependencies=[Depends(authorized)])
-def cameras(s=Depends(get_state)): return [public_camera(c) for c in s.store.cameras()]
+def cameras(page:int|None=Query(None,ge=1),limit:int=Query(10,ge=1,le=100),search:str|None=None,s=Depends(get_state)):
+    if page is None and not search:
+        return [public_camera(c) for c in s.store.cameras()]
+    res=s.store.list_cameras(page=page or 1,limit=limit,search=search)
+    res['items']=[public_camera(c) for c in res['items']]
+    return res
 
 @app.post('/api/cameras',dependencies=[Depends(authorized)])
 def add_camera(camera:CameraInput,s=Depends(get_state)): return public_camera(s.store.save_camera(camera.model_dump()))
@@ -171,6 +176,13 @@ def add_camera(camera:CameraInput,s=Depends(get_state)): return public_camera(s.
 def delete_camera(camera_id:str,s=Depends(get_state)):
     if s.runtime.camera and s.runtime.camera['id']==camera_id and s.runtime.state in {'RUNNING','PAUSED'}: raise HTTPException(409,'Stop this camera first')
     s.store.delete_camera(camera_id); return {'deleted':True}
+
+@app.post('/api/cameras/{camera_id}/reset-track-id',dependencies=[Depends(authorized)])
+def reset_camera_track_id(camera_id:str,s=Depends(get_state)):
+    if not s.store.camera(camera_id): raise HTTPException(404,'Camera not found')
+    if s.runtime.camera and s.runtime.camera['id']==camera_id and s.runtime.state in {'RUNNING','PAUSED'}: raise HTTPException(409,'Stop this camera before resetting Track ID counter')
+    s.store.reset_track_id(camera_id)
+    return {'camera_id':camera_id,'next_track_id':1}
 
 @app.post('/api/cameras/test',dependencies=[Depends(authorized)])
 def camera_test(camera:CameraInput): return probe(camera.source,camera.kind=='file')
@@ -218,19 +230,24 @@ def stop(s=Depends(get_state)): return s.runtime.stop()
 def pause(s=Depends(get_state)):
     with s.runtime.operation_lock:
         if s.runtime.state!='RUNNING': raise HTTPException(409,'Monitor is not running')
-        s.runtime.pause.clear(); s.runtime.state='PAUSED'; return s.runtime.status()
+        s.runtime.pause.clear(); s.runtime.state='PAUSED'; s.metrics.mark_pause(); return s.runtime.status()
 
 @app.post('/api/monitor/resume',dependencies=[Depends(authorized)])
 def resume(s=Depends(get_state)):
     with s.runtime.operation_lock:
         if s.runtime.state!='PAUSED': raise HTTPException(409,'Monitor is not paused')
-        s.runtime.pause.set(); s.runtime.state='RUNNING'; return s.runtime.status()
+        s.metrics.mark_resume(); s.runtime.pause.set(); s.runtime.state='RUNNING'; return s.runtime.status()
 
 @app.get('/api/monitor/status',dependencies=[Depends(authorized)])
 def status(s=Depends(get_state)): return s.runtime.status()
 
 @app.get('/api/metrics',dependencies=[Depends(authorized)])
 def metrics(s=Depends(get_state)): return s.metrics.snapshot()
+
+@app.post('/api/metrics/reset',dependencies=[Depends(authorized)])
+def reset_metrics(s=Depends(get_state)):
+    s.metrics.reset_samples()
+    return s.metrics.snapshot()
 
 @app.get('/api/metrics/export',dependencies=[Depends(authorized)])
 def metric_csv(s=Depends(get_state)):
@@ -299,7 +316,9 @@ def benchmark(body:BenchmarkInput,s=Depends(get_state)):
     except ValueError as exc: raise HTTPException(409,str(exc)) from None
 
 @app.get('/api/benchmark/results',dependencies=[Depends(authorized)])
-def benchmark_results(s=Depends(get_state)): return {'state':s.benchmark.state,'error':s.benchmark.error,'items':s.store.benchmarks()}
+def benchmark_results(page:int=Query(1,ge=1),limit:int=Query(10,ge=1,le=100),s=Depends(get_state)):
+    res=s.store.list_benchmarks(page=page,limit=limit)
+    return {'state':s.benchmark.state,'error':s.benchmark.error,**res}
 
 @app.post('/api/services/{name}/test',dependencies=[Depends(authorized)])
 def service_test(name:Literal['supabase','telegram','mqtt'],s=Depends(get_state)):
@@ -317,7 +336,8 @@ def telegram_notify(s=Depends(get_state)):
     except Exception: raise HTTPException(502,'Telegram test delivery failed') from None
 
 @app.get('/api/logs',dependencies=[Depends(authorized)])
-def logs(level:str|None=None,s=Depends(get_state)): return s.store.logs(level)
+def logs(level:str|None=None,search:str|None=None,page:int=Query(1,ge=1),limit:int=Query(25,ge=1,le=100),s=Depends(get_state)):
+    return s.store.list_logs(level=level,search=search,page=page,limit=limit)
 
 @app.get('/api/video/mjpeg',dependencies=[Depends(authorized)])
 def mjpeg(request:Request):

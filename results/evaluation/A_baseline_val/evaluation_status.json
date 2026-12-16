@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "test_status": "LOCKED / NOT USED",
+  "best_epoch": 36,
+  "validation_images": 127,
+  "immutability": {
+    "raw": "PASS",
+    "curated": "PASS",
+    "training_artifacts": "PASS",
+    "test_status": "LOCKED / NOT USED"
+  }
+}

@@ -121,4 +121,39 @@ class Integration(unittest.TestCase):
                 self.assertTrue(all(d['state']=='RETRYING' for d in states))
             finally: workers.close(); store.close()
 
+    def test_persistent_track_ids_across_sessions_and_roi_skips_outside_people(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); path=root/'scenario.avi'; make_video(path,12,30)
+            store=Store(root/'db.sqlite3'); metrics=PerformanceMonitor()
+            # ROI covers only left half x in [0, 0.5]; outside person at x=[110..150] must NOT consume a Track ID!
+            settings=Settings(roi=(0.0,0.0,0.5,1.0),persist_track_ids=True,min_observations=3,confirmation_seconds=.1)
+            class TwoZoneBackend(SyntheticBackend):
+                def predict(self,image):
+                    return [
+                        Detection(np.array([110,10,150,110],float),.95,6),  # outside ROI
+                        Detection(np.array([10,10,60,110],float),.95,6),    # inside ROI
+                        Detection(np.array([20,15,50,40],float),.95,4),     # none head inside ROI
+                    ],{'inference_ms':1.0}
+            runtime=Runtime(store,metrics,lambda:settings)
+            camera=dict(id='camera-roi',name='ROI cam',location='TEST',kind='file',source=str(path))
+            with patch('backend.app.workers.runtime.create_backend',TwoZoneBackend),patch('backend.app.workers.runtime.DATA',root):
+                try:
+                    runtime.start(camera,'analysis')
+                    deadline=time.monotonic()+10
+                    while runtime.state=='RUNNING' and time.monotonic()<deadline: time.sleep(.02)
+                    runtime.events.join()
+                    ev1=store.list_events(mode='SIMULATION')['items'][0]
+                    # Only 1 person inside ROI -> must receive Track ID #1 (outside person never got #1).
+                    self.assertEqual(ev1['track_id'],1)
+                    self.assertEqual(store.get_next_track_id('camera-roi'),2)
+                    # Second session on the same camera must continue from #2, NEVER resetting back to #1!
+                    runtime.start(camera,'analysis')
+                    deadline=time.monotonic()+10
+                    while runtime.state=='RUNNING' and time.monotonic()<deadline: time.sleep(.02)
+                    runtime.events.join()
+                    events=store.list_events(mode='SIMULATION')['items']
+                    track_ids=sorted(e['track_id'] for e in events)
+                    self.assertEqual(track_ids,[1,2])
+                finally: runtime.close(); store.close()
+
 if __name__=='__main__': unittest.main()

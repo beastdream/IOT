@@ -1,0 +1,19 @@
+{
+  "ground_truth_count": 115,
+  "true_positive_count": 65,
+  "false_negative_count": 50,
+  "false_positive_count": 34,
+  "precision": 0.6565656565656566,
+  "recall": 0.5652173913043478,
+  "false_negative_groups": {
+    "tiny_bbox": 0,
+    "low_confidence": 30,
+    "multiple_objects": 46,
+    "occlusion_candidate": null
+  },
+  "group_counts_overlap": true,
+  "manual_review_required": true,
+  "note": "Occlusion is not inferred from geometry. Groups are associations, not established causes.",
+  "confidence_threshold": 0.25,
+  "matching_iou": 0.5
+}

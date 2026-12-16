@@ -218,7 +218,13 @@ class OnnxBackend:
             if box[2] > box[0] and box[3] > box[1]:
                 detections.append(Detection(box,float(row[4]),int(row[5])))
         end=time.perf_counter_ns()
-        return detections,dict(preprocessing_ms=(pre-start)/1e6,inference_ms=(infer-pre)/1e6,postprocessing_ms=(end-infer)/1e6,**detail)
+        return detections,dict(
+            preprocessing_ms=(pre-start)/1e6,
+            inference_ms=(infer-pre)/1e6,
+            postprocessing_ms=(end-infer)/1e6,
+            ai_total_ms=(end-start)/1e6,
+            **detail,
+        )
 
     def close(self):
         self.session = None
@@ -237,8 +243,26 @@ class TorchBackend:
         self.info=dict(backend='PyTorch',active_providers=[self.device],names=self.names)
 
     def predict(self,image):
-        r=self.model.predict(image,conf=self.settings.detection_floor,device=self.device,verbose=False)[0]
-        return [Detection(x[:4],float(x[4]),int(x[5])) for x in r.boxes.data.cpu().numpy()], {k+'_ms':v for k,v in r.speed.items()}
+        import torch
+        sync = self.device.startswith('cuda') and torch.cuda.is_available()
+        if sync:
+            torch.cuda.synchronize()
+        start = time.perf_counter_ns()
+        r = self.model.predict(
+            image,
+            conf=self.settings.detection_floor,
+            iou=self.settings.nms_iou,
+            device=self.device,
+            verbose=False,
+        )[0]
+        if sync:
+            torch.cuda.synchronize()
+        total_ms = (time.perf_counter_ns() - start) / 1e6
+        speed = {k + '_ms': v for k, v in r.speed.items()}
+        speed.setdefault('preprocessing_ms', speed.get('preprocess_ms'))
+        speed.setdefault('postprocessing_ms', speed.get('postprocess_ms'))
+        speed['ai_total_ms'] = total_ms
+        return [Detection(x[:4], float(x[4]), int(x[5])) for x in r.boxes.data.cpu().numpy()], speed
 
     def close(self):
         self.model=None

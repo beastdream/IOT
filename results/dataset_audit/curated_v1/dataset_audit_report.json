@@ -1,0 +1,134 @@
+{
+  "config_path": "D:\\IOT\\configs\\data.curated.v1.yaml",
+  "dataset": {
+    "total_images": 1349,
+    "train_images": 1158,
+    "valid_images": 127,
+    "test_images": 64,
+    "total_annotations": 3534,
+    "total_nonblank_annotation_lines": 3534
+  },
+  "classes": {
+    "mapping": {
+      "0": "With Helmet",
+      "1": "Without Helmet"
+    },
+    "counts": {
+      "0": 2318,
+      "1": 1216
+    },
+    "percentages": {
+      "0": 65.59139784946237,
+      "1": 34.40860215053763
+    }
+  },
+  "images": {
+    "corrupted": 0,
+    "missing_labels": 0,
+    "orphan_labels": 0,
+    "unusual_resolutions": 5,
+    "issue_counts": {}
+  },
+  "annotations": {
+    "invalid": 0,
+    "out_of_bounds": 0,
+    "near_zero": 0,
+    "suspicious": 23,
+    "issue_counts": {}
+  },
+  "duplicates": {
+    "exact_groups": 0,
+    "exact_cross_split": 0,
+    "near_duplicate_groups": 411,
+    "near_duplicate_pairs": 1112,
+    "near_duplicate_cross_split": 0,
+    "source_variant_groups": 420
+  },
+  "source_groups": {
+    "number_of_source_groups": 625,
+    "groups_with_multiple_images": 420,
+    "largest_group_size": 3,
+    "extra_files": 724,
+    "cross_split_groups": 0
+  },
+  "bbox": {
+    "tiny": 23,
+    "small": 1700,
+    "medium": 1767,
+    "large": 44
+  },
+  "image_resolutions": {
+    "416x416": 1344,
+    "474x344": 1,
+    "474x316": 2,
+    "474x660": 1,
+    "474x315": 1
+  },
+  "negative_images": {
+    "train": {
+      "images_with_zero_objects": 0,
+      "images_with_one_object": 462,
+      "images_with_multiple_objects": 696,
+      "images_with_unknown_or_invalid_labels": 0
+    },
+    "valid": {
+      "images_with_zero_objects": 0,
+      "images_with_one_object": 54,
+      "images_with_multiple_objects": 73,
+      "images_with_unknown_or_invalid_labels": 0
+    },
+    "test": {
+      "images_with_zero_objects": 0,
+      "images_with_one_object": 22,
+      "images_with_multiple_objects": 42,
+      "images_with_unknown_or_invalid_labels": 0
+    },
+    "overall": {
+      "images_with_zero_objects": 0,
+      "images_with_one_object": 538,
+      "images_with_multiple_objects": 811,
+      "images_with_unknown_or_invalid_labels": 0
+    }
+  },
+  "manual_review": {
+    "count": 4207,
+    "unique_images": 1265,
+    "visualized_unique_images": 181,
+    "manual_review_required": true
+  },
+  "immutability": {
+    "status": "PASS",
+    "files_checked": 2699
+  },
+  "thresholds": {
+    "edge_tolerance": 1e-06,
+    "near_zero_side": 0.0001,
+    "area_thresholds": [
+      0.001,
+      0.01,
+      0.1
+    ],
+    "extreme_aspect_ratio": [
+      0.2,
+      5.0
+    ],
+    "phash_very_similar_max": 4,
+    "phash_possibly_similar_max": 8,
+    "seed": 42
+  },
+  "methodology": {
+    "phash": "32x32 grayscale DCT; top-left 8x8, median of AC coefficients, DC bit zero; 63 effective bits",
+    "near_groups": "Connected components of all candidate pairs; not confirmed duplicate equivalence classes",
+    "cross_split_units": "Exact/source counts are groups; near cross-split count is pairs",
+    "annotation_counts": "Numerically parseable in-range boxes including flagged edge violations and duplicate rows; malformed rows excluded",
+    "negative_images": "Empty readable valid labels only; absence of targets is not visually confirmed",
+    "manual_count": "One record per reason/evidence; unique_images counts distinct candidates",
+    "status_policy": "Any structure/config/image/annotation ERROR => FAIL; candidates => REVIEW_REQUIRED; otherwise PASS"
+  },
+  "fatal_errors": [],
+  "status": "REVIEW_REQUIRED",
+  "cross_split_review": {
+    "reviewed_keep_both": 0,
+    "unreviewed": 0
+  }
+}

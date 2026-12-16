@@ -37,6 +37,7 @@ class Runtime:
         self.capture=None
         self.buffer=None
         self.backend_info=None
+        self.tracking_stats={}
         self.display_dropped=0
         self.display_encoded=0
         self.display_last_sequence=-1
@@ -70,7 +71,7 @@ class Runtime:
             self.metrics.begin_session()
             self.capture=CaptureManager(camera['source'],camera['kind']=='file',mode,self.settings.playback_speed,
                                         self.buffer,self.metrics,self.session_stop,self.pause,None if self.lossless else self.settings.target_fps)
-            self.people=[]; self.error=None; self.jpeg=None
+            self.people=[]; self.error=None; self.jpeg=None; self.tracking_stats={}
             self.display_dropped=0; self.display_encoded=0; self.display_last_sequence=-1
             self.state='RUNNING'
             self.threads=[threading.Thread(target=self.capture.run,name='capture',daemon=True),
@@ -81,13 +82,28 @@ class Runtime:
 
     def infer_loop(self,engine):
         s=self.settings
-        tracker=TrackingManager(next(k for k,v in engine.names.items() if v=='person'),s.lost_seconds)
+        person_cls=next(k for k,v in engine.names.items() if v=='person')
+        color_map={k:v for k,v in engine.names.items() if v in {'blue','white','yellow','red','orange'}}
+        start_id=self.store.get_next_track_id(self.camera['id']) if s.persist_track_ids else 1
+        persisted_next_id=start_id
+        tracker=TrackingManager(
+            person_cls,
+            s.lost_seconds,
+            reid_enabled=s.reid_enabled,
+            reid_memory_seconds=s.reid_memory_seconds,
+            reid_threshold=s.reid_threshold,
+            person_dedupe_iou=s.person_dedupe_iou,
+            start_id=start_id,
+            color_map=color_map,
+        )
         voting=TemporalVoting(s); machine=ViolationMachine(s); snapshots=SnapshotManager()
         scheduler=AdaptiveScheduler(s.target_fps)
         effective_fps=s.target_fps
         last_infer=0
         last_media=None
         last_received=None
+        last_track_ts=None
+        dt_track_ema=None
         last_camera_state=None
         first_evidence={}
         last_display_sequence=-1
@@ -98,33 +114,69 @@ class Runtime:
                 if frame is None:
                     if self.buffer.closed: break
                     continue
+                dequeued_ns=time.perf_counter_ns()
                 if not self.lossless:
                     delay=max(0,1/effective_fps-(time.perf_counter()-last_infer))
                     if self.session_stop.wait(delay): break
                 began=time.perf_counter_ns()
                 last_infer=began/1e9
+                if self.capture and self.capture.info.get('reported_fps'):
+                    self.metrics.set_source_fps(self.capture.info.get('reported_fps'))
                 timestamp=frame.media_time if self.camera['kind']=='file' else frame.received_ns/1e9
-                # Any receive-time gap resets temporal continuity even if media timestamps resumed.
+                # Any receive-time gap resets temporal continuity and closes open events at last evidence.
                 gap=last_received is not None and (frame.received_ns-last_received)/1e9>s.max_observation_gap
                 if gap:
                     voting.observations.clear()
-                    for state in machine.tracks.values():
-                        if not state.event_id: state.state='UNKNOWN'; state.started=None
+                    for change in machine.suspend_all('evidence_gap'):
+                        self.enqueue_change(change,snapshots,None,timestamp,{},0)
                 last_received=frame.received_ns
                 if self.capture.state=='SUSPECTED_FROZEN':
                     voting.observations.clear()
-                    for state in machine.tracks.values():
-                        if not state.event_id: state.state='UNKNOWN'; state.started=None
+                    for change in machine.suspend_all('camera_frozen'):
+                        self.enqueue_change(change,snapshots,None,timestamp,{},0)
                     continue
                 detections,timing=engine.predict(frame.image)
                 tracked_at=time.perf_counter_ns()
-                fps=min(s.target_fps,1/max(.001,scheduler.ema)) if scheduler.ema else s.target_fps
-                people=tracker.update(detections,timestamp,fps,frame.image.shape[:2])
+                # Filter ROI on person detections BEFORE tracking so people outside ROI never consume Track IDs.
+                track_detections=detections
+                if s.roi:
+                    h,w=frame.image.shape[:2]
+                    track_detections=[
+                        d for d in detections
+                        if d.class_id!=person_cls or (s.roi[0]*w<=(d.box[0]+d.box[2])/2<=s.roi[2]*w and s.roi[1]*h<=(d.box[1]+d.box[3])/2<=s.roi[3]*h)
+                    ]
+                if last_track_ts is not None and 0<timestamp-last_track_ts<=2.0:
+                    dt_obs=timestamp-last_track_ts
+                    dt_track_ema=dt_obs if dt_track_ema is None else 0.7*dt_track_ema+0.3*dt_obs
+                last_track_ts=timestamp
+                reported_fps=self.capture.info.get('reported_fps') if self.capture else None
+                if self.lossless and self.camera['kind']=='file' and reported_fps and 0<reported_fps<1000:
+                    track_fps=float(reported_fps)
+                elif dt_track_ema and dt_track_ema>0:
+                    track_fps=min(float(s.target_fps),max(1.0,1.0/dt_track_ema))
+                else:
+                    track_fps=min(s.target_fps,1/max(.001,scheduler.ema)) if scheduler.ema else s.target_fps
+                fps=track_fps
+                people=tracker.update(track_detections,timestamp,track_fps,frame.image.shape[:2],image=frame.image)
+                if s.persist_track_ids and tracker.next_stable_id>persisted_next_id:
+                    self.store.set_next_track_id(self.camera['id'],tracker.next_stable_id)
+                    persisted_next_id=tracker.next_stable_id
                 track_end=time.perf_counter_ns()
                 if s.roi:
                     h,w=frame.image.shape[:2]
                     people=[p for p in people if s.roi[0]*w<=(p.box[0]+p.box[2])/2<=s.roi[2]*w and s.roi[1]*h<=(p.box[1]+p.box[3])/2<=s.roi[3]*h]
-                associate(people,detections,engine.names,s.box_convention,s.class_scopes,s.head_region_fraction,s.minimum_match_score)
+                associate(
+                    people,
+                    detections,
+                    engine.names,
+                    s.box_convention,
+                    s.class_scopes,
+                    s.head_region_fraction,
+                    s.minimum_match_score,
+                    top_padding=s.head_top_padding,
+                    status_agnostic_nms=s.status_agnostic_nms,
+                )
+                tracker.observe_colors(people)
                 assoc_end=time.perf_counter_ns()
                 for p in people:
                     raw=p.status
@@ -143,19 +195,33 @@ class Runtime:
                         self.enqueue_change(change,snapshots,p,timestamp,timing,fps)
                     state=machine.tracks[p.track_id]
                     p.violation_state=state.state
-                    p.violation_duration=timestamp-state.started if state.started is not None else 0
+                    p.violation_duration=state.active_duration(timestamp)
                 active=set(machine.tracks)
                 for change in machine.expire({p.track_id for p in people},timestamp):
                     self.enqueue_change(change,snapshots,None,timestamp,timing,fps)
                 voting.prune(set(machine.tracks)); snapshots.prune(set(machine.tracks))
                 first_evidence={k:v for k,v in first_evidence.items() if k in machine.tracks}
                 temporal_end=time.perf_counter_ns()
-                self.metrics.add(**timing,queue_ms=(began-frame.queued_ns)/1e6,frame_age_ms=(began-frame.received_ns)/1e6,
-                    tracking_ms=(track_end-tracked_at)/1e6,association_ms=(assoc_end-track_end)/1e6,
-                    temporal_ms=(temporal_end-assoc_end)/1e6,application_e2e_ms=(temporal_end-frame.received_ns)/1e6)
+                queue_wait_ms=(dequeued_ns-frame.queued_ns)/1e6
+                pacing_sleep_ms=(began-dequeued_ns)/1e6
+                pipeline_compute_ms=(temporal_end-began)/1e6
+                self.metrics.add_frame(
+                    **timing,
+                    queue_ms=queue_wait_ms,
+                    queue_wait_ms=queue_wait_ms,
+                    pacing_sleep_ms=pacing_sleep_ms,
+                    frame_age_ms=(dequeued_ns-frame.received_ns)/1e6,
+                    tracking_ms=(track_end-tracked_at)/1e6,
+                    association_ms=(assoc_end-track_end)/1e6,
+                    temporal_ms=(temporal_end-assoc_end)/1e6,
+                    pipeline_compute_ms=pipeline_compute_ms,
+                    application_e2e_ms=(temporal_end-frame.received_ns)/1e6,
+                )
                 self.metrics.tick('processing_fps')
                 self.buffer.mark_processed()
-                with self.lock: self.people=people
+                with self.lock:
+                    self.people=people
+                    self.tracking_stats=tracker.stats()
                 if self.display.full():
                     try:
                         self.display.get_nowait()
@@ -180,6 +246,9 @@ class Runtime:
             self.state='ERROR'
             self.store.log('ERROR',self.error)
         finally:
+            if s.persist_track_ids and tracker.next_stable_id>persisted_next_id:
+                try: self.store.set_next_track_id(self.camera['id'],tracker.next_stable_id)
+                except Exception: pass
             self.session_stop.set(); self.buffer.close()
             engine.close()
             with self.lock: self.people=[]
@@ -241,7 +310,8 @@ class Runtime:
                     self.display_encoded+=1
                     self.display_last_sequence=frame.sequence
                     self.frame_condition.notify_all()
-                self.metrics.add(display_delivery_ms=(time.perf_counter_ns()-frame.received_ns)/1e6)
+                e2e_disp=(time.perf_counter_ns()-frame.received_ns)/1e6
+                self.metrics.add(display_delivery_ms=e2e_disp,end_to_end_display_ms=e2e_disp)
                 self.metrics.add(preview_encoding_ms=(time.perf_counter_ns()-started)/1e6)
                 self.metrics.tick('preview_encoding_fps')
 
@@ -285,6 +355,7 @@ class Runtime:
                 scheduling_mode=getattr(self,'mode',None),capture_state=self.capture.state if self.capture else None,
                 lossless=getattr(self,'lossless',False),
                 display=dict(encoded_frames=self.display_encoded,dropped_frames=self.display_dropped),
+                tracking=self.tracking_stats,
                 source_info=self.capture.info if self.capture else {},backend=self.backend_info,
                 queue=self.buffer.stats() if self.buffer else {},
                 people=[dict(track_id=p.track_id,box=p.box.tolist(),confidence=p.confidence,status=p.status,

@@ -1,0 +1,64 @@
+{
+  "dataset_version": "curated_v1",
+  "status": "PASS",
+  "original": {
+    "train_images": 1185,
+    "valid_images": 127,
+    "test_images": 64,
+    "total_images": 1376,
+    "annotations": 3618,
+    "class_counts": {
+      "0": 2390,
+      "1": 1228
+    }
+  },
+  "curated": {
+    "train_images": 1158,
+    "valid_images": 127,
+    "test_images": 64,
+    "total_images": 1349,
+    "annotations": 3534,
+    "class_counts": {
+      "0": 2318,
+      "1": 1216
+    }
+  },
+  "cleaning": {
+    "p0_decisions": 27,
+    "keep_both": 0,
+    "keep_a_exclude_b": 6,
+    "keep_b_exclude_a": 21,
+    "unique_images_excluded": 27,
+    "exclusion_by_split": {
+      "train": 27,
+      "valid": 0,
+      "test": 0
+    }
+  },
+  "pending_reviews": {
+    "P1": 23,
+    "P2": 5,
+    "P3": 40
+  },
+  "other_unresolved_reviews": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "policy": "Only final human P0 decisions applied. P1/P2/P3 cause no additional exclusion, relabel, resize or resplit; images overlapping P0 exclusions follow P0.",
+  "input_sha256": {
+    "results/dataset_cleaning/review_queue.csv": "17e07f89fef0be805e5072460445287ef6db02663c612bbab472712c6bf787b1",
+    "results/dataset_cleaning/review_decisions.csv": "e360455a42e28a3d498816de2ca33d4731e9d5f99fe6501887379932002f5050",
+    "results/dataset_audit/dataset_manifest.csv": "660ad9b3f1c97671c8a349bd01648179f166922b5aed7b8baee849fa53a0abcc",
+    "results/dataset_audit/near_duplicate_leakage.csv": "71920dd665ca201d0e163a07b362dedac72be00faa2a8679f9385c3a361f8c61",
+    "results/dataset_audit/dataset_fingerprint.json": "b96a2b72c7e5e0c095bc0e734e917e3b04db7caa0263d6e527432c58e419821a"
+  },
+  "raw_immutability": "PASS",
+  "copy_method": "shutil.copy2",
+  "curated_fingerprint_files": 2699,
+  "artifact_sha256": {
+    "curated_v1_manifest.csv": "3f8e5c9f7fc1920276cb66e0b664bbe0c8183f117af4a912803c97d3329db4f3",
+    "curated_v1_exclusions.csv": "97987ba7f5b274d1dd115acbb4b4966b69a3056715a61f0a070acfc8cbab1eea",
+    "curated_v1_fingerprint.json": "be15c9a34b4a58c510833b842a30b2956b3e5cd9d38d082321e7133b7ecc20cc"
+  }
+}

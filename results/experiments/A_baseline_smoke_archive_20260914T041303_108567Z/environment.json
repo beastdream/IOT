@@ -1,0 +1,15 @@
+{
+  "python_version": "3.11.9",
+  "torch_version": "2.13.0+cpu",
+  "ultralytics_version": "8.4.128",
+  "cuda_available": false,
+  "cuda_version": null,
+  "gpu_count": 0,
+  "gpus": [],
+  "gpu_name": null,
+  "device": "cpu",
+  "device_message": "CUDA unavailable -> using CPU.",
+  "auto_batch_supported": true,
+  "fraction_supported": true,
+  "model_checkpoint": "yolo11n.pt"
+}

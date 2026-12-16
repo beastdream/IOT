@@ -29,11 +29,21 @@ def measure_pipeline(engine,source,settings,options,warmup,frames,cancel):
     capture=CaptureManager(source,True,'analysis' if lossless else 'playback',settings.playback_speed,
         buffer,metrics,stop,pause,None if lossless else settings.target_fps,max_frames=frames)
     worker=threading.Thread(target=capture.run,name='benchmark-capture',daemon=True)
-    tracker=TrackingManager(next(k for k,v in engine.names.items() if v=='person'),settings.lost_seconds) if options['tracking'] else None
+    color_map={k:v for k,v in engine.names.items() if v in {'blue','white','yellow','red','orange'}}
+    tracker=TrackingManager(
+        next(k for k,v in engine.names.items() if v=='person'),
+        settings.lost_seconds,
+        reid_enabled=settings.reid_enabled,
+        reid_memory_seconds=settings.reid_memory_seconds,
+        reid_threshold=settings.reid_threshold,
+        person_dedupe_iou=settings.person_dedupe_iou,
+        color_map=color_map,
+    ) if options['tracking'] else None
     voter=TemporalVoting(settings)
     machine=ViolationMachine(settings)
     adaptive=AdaptiveScheduler(settings.target_fps)
-    samples=[]; event_count=0; last_infer=0
+    samples=[]; event_count=0; last_infer=0; last_resource_sample=0.0
+    metrics.sample_resources()
     elapsed_start=time.perf_counter()
     worker.start()
     try:
@@ -42,6 +52,7 @@ def measure_pipeline(engine,source,settings,options,warmup,frames,cancel):
             if frame is None:
                 if buffer.closed: break
                 continue
+            dequeued_ns=time.perf_counter_ns()
             if not lossless:
                 target=capture.target_fps or settings.target_fps
                 if cancel.wait(max(0,1/target-(time.perf_counter()-last_infer))): break
@@ -49,11 +60,25 @@ def measure_pipeline(engine,source,settings,options,warmup,frames,cancel):
             detections,timing=engine.predict(frame.image)
             inferred=time.perf_counter_ns()
             if tracker:
-                people=tracker.update(detections,frame.media_time,1/max(.001,adaptive.ema) if adaptive.ema else settings.target_fps,frame.image.shape[:2])
+                reported_fps=capture.info.get('reported_fps')
+                track_fps=float(reported_fps) if (lossless and reported_fps and 0<reported_fps<1000) else (1/max(.001,adaptive.ema) if adaptive.ema else settings.target_fps)
+                people=tracker.update(detections,frame.media_time,track_fps,frame.image.shape[:2],image=frame.image)
             else:
                 people=[Person(i,d.box,d.confidence) for i,d in enumerate(detections) if engine.names[d.class_id]=='person']
             tracked=time.perf_counter_ns()
-            associate(people,detections,engine.names,settings.box_convention,settings.class_scopes,settings.head_region_fraction,settings.minimum_match_score)
+            associate(
+                people,
+                detections,
+                engine.names,
+                settings.box_convention,
+                settings.class_scopes,
+                settings.head_region_fraction,
+                settings.minimum_match_score,
+                top_padding=settings.head_top_padding,
+                status_agnostic_nms=settings.status_agnostic_nms,
+            )
+            if tracker:
+                tracker.observe_colors(people)
             associated=time.perf_counter_ns()
             if tracker:
                 for p in people:
@@ -62,10 +87,26 @@ def measure_pipeline(engine,source,settings,options,warmup,frames,cancel):
                 machine.expire({p.track_id for p in people},frame.media_time)
                 voter.prune(set(machine.tracks))
             end=time.perf_counter_ns()
-            metrics.sample_resources()
-            samples.append(dict(**timing,tracking_ms=(tracked-inferred)/1e6,association_ms=(associated-tracked)/1e6,
-                temporal_ms=(end-associated)/1e6,total_ms=(end-began)/1e6,application_e2e_ms=(end-frame.received_ns)/1e6,
-                queue_ms=(began-frame.queued_ns)/1e6,ram_mb=metrics.resources['ram_mb'],vram_mb=metrics.resources.get('vram_mb')))
+            now_mono=time.monotonic()
+            if now_mono-last_resource_sample>=0.5:
+                metrics.sample_resources()
+                last_resource_sample=now_mono
+            queue_wait_ms=(dequeued_ns-frame.queued_ns)/1e6
+            pacing_sleep_ms=(began-dequeued_ns)/1e6
+            samples.append(dict(
+                **timing,
+                tracking_ms=(tracked-inferred)/1e6,
+                association_ms=(associated-tracked)/1e6,
+                temporal_ms=(end-associated)/1e6,
+                pipeline_compute_ms=(end-began)/1e6,
+                total_ms=(end-began)/1e6,
+                application_e2e_ms=(end-frame.received_ns)/1e6,
+                queue_ms=queue_wait_ms,
+                queue_wait_ms=queue_wait_ms,
+                pacing_sleep_ms=pacing_sleep_ms,
+                ram_mb=metrics.resources['ram_mb'],
+                vram_mb=metrics.resources.get('vram_mb'),
+            ))
             buffer.mark_processed()
             adjusted=adaptive.observe((end-began)/1e9,len(buffer.items),metrics.resources.get('cpu_percent',0))
             if options['adaptive'] and not lossless and adjusted: capture.target_fps=adjusted
@@ -82,4 +123,5 @@ def measure_pipeline(engine,source,settings,options,warmup,frames,cancel):
         compute_fps=1000/statistics['total_ms']['average'],elapsed_seconds=elapsed,queue=buffer.stats(),
         frame_drop_rate=buffer.dropped/max(1,buffer.received),tracking_enabled=options['tracking'],
         temporal_enabled=options['temporal'],scheduler=options['scheduler'],adaptive_enabled=options['adaptive'],
+        tracking_stats=tracker.stats() if tracker else None,
         event_count=event_count if tracker else None)

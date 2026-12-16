@@ -22,7 +22,15 @@ class Settings(BaseModel):
     class_scopes: dict[str, Literal['head','person']] = Field(default_factory=lambda:CLASS_CONFIG['scopes'].copy())
     scope_verification: dict[str,str] = Field(default_factory=lambda:CLASS_CONFIG['scope_verification'].copy())
     head_region_fraction: float = Field(CLASS_CONFIG['head_region_fraction'], ge=.25, le=1)
+    head_top_padding: float = Field(.05, ge=0, le=.25)
     minimum_match_score: float = Field(CLASS_CONFIG['minimum_match_score'], ge=.1,le=1)
+    status_agnostic_nms: bool = True
+    reid_enabled: bool = True
+    reid_memory_seconds: float = Field(10.0, ge=0, le=60)
+    reid_threshold: float = Field(.80, ge=.3, le=.98)
+    person_dedupe_iou: float = Field(.75, ge=.3, le=.99)
+    persist_track_ids: bool = True
+    brief_occlusion_frames: int = Field(0, ge=0, le=10)
     target_fps: float = Field(20, ge=1, le=120)
     playback_speed: float = Field(1, ge=.1, le=4)
     playback_drop_frames: bool = False

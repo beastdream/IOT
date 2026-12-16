@@ -1,0 +1,402 @@
+[
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets119_png_jpg.rf.d8e280032be9da88bc65f5ffc8db2e2f.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.7672704458236694
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6405313611030579
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets144_png_jpg.rf.56cffa1958f32810e5013d7b85696668.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.4983278512954712
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets144_png_jpg.rf.56cffa1958f32810e5013d7b85696668.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets196_png_jpg.rf.993b92d4451c1f3548747afc48c1aec1.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets274_png_jpg.rf.3c64dc713e9cd2ec5c5fba74ad145a81.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.5266071557998657
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets303_png_jpg.rf.98737e78bff401c0e6ea218ee1fa703a.jpg",
+    "ground_truth_index": 7,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.05307137221097946
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "ground_truth_index": 3,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "ground_truth_index": 3,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.554084062576294
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets421_png_jpg.rf.c34feada35f00040ad6ab636df30feca.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.8296946883201599
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets421_png_jpg.rf.c34feada35f00040ad6ab636df30feca.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6709494590759277
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets540_png_jpg.rf.abaa7979961c45a03ebd9fb03a400f14.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.001715645077638328
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets554_png_jpg.rf.a722392c3f1bdf867e464e04c56ffeaa.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.7974111437797546
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets560_png_jpg.rf.c06278c9ced31c5d72af281ba00a851b.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.7060962319374084
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.778941810131073
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "ground_truth_index": 3,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets679_png_jpg.rf.1d30d9b57f586f66e2c50e926c019b8b.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6542531847953796
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets87_png_jpg.rf.660ef98dba0e786677472a07ad034144.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "A",
+    "image": "data/curated/v1/valid/images/BikesHelmets9_png_jpg.rf.fa2bb4d1939ae31764f23ede62bff14c.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets119_png_jpg.rf.d8e280032be9da88bc65f5ffc8db2e2f.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.8260048627853394
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6831382513046265
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.532696008682251
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets196_png_jpg.rf.993b92d4451c1f3548747afc48c1aec1.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets274_png_jpg.rf.3c64dc713e9cd2ec5c5fba74ad145a81.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.19649532437324524
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "ground_truth_index": 5,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.36417362093925476
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "ground_truth_index": 7,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.02774551697075367
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "ground_truth_index": 9,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.022705160081386566
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "ground_truth_index": 10,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.2305842489004135
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets303_png_jpg.rf.98737e78bff401c0e6ea218ee1fa703a.jpg",
+    "ground_truth_index": 7,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.03325580060482025
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "ground_truth_index": 3,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6924092769622803
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets421_png_jpg.rf.c34feada35f00040ad6ab636df30feca.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.867927074432373
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets421_png_jpg.rf.c34feada35f00040ad6ab636df30feca.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.8084204792976379
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets487_png_jpg.rf.a73ee57df2caeb5f9091ddc3027a15c8.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets540_png_jpg.rf.abaa7979961c45a03ebd9fb03a400f14.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.1081143468618393
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets540_png_jpg.rf.abaa7979961c45a03ebd9fb03a400f14.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets560_png_jpg.rf.c06278c9ced31c5d72af281ba00a851b.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets596_png_jpg.rf.840e2ed61294e86ad2dc0a79e36de7a8.jpg",
+    "ground_truth_index": 5,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.7274523377418518
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.0349356010556221
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets679_png_jpg.rf.1d30d9b57f586f66e2c50e926c019b8b.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.5044597387313843
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets679_png_jpg.rf.1d30d9b57f586f66e2c50e926c019b8b.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.71070796251297
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets74_png_jpg.rf.9b55278408bf911b59f13b8b3c718c64.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.7495324015617371
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "ground_truth_index": 0,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6847018599510193
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.5757368803024292
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "ground_truth_index": 2,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.3847062587738037
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "ground_truth_index": 3,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": true,
+    "max_wrong_class_confidence": 0.6186816692352295
+  },
+  {
+    "model": "B",
+    "image": "data/curated/v1/valid/images/BikesHelmets9_png_jpg.rf.fa2bb4d1939ae31764f23ede62bff14c.jpg",
+    "ground_truth_index": 1,
+    "no_correct_class_proposal": true,
+    "wrong_class_overlap": false,
+    "max_wrong_class_confidence": null
+  }
+]

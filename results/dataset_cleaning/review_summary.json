@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "P0": {
+    "cross_split_pairs": 27,
+    "affected_images": 35
+  },
+  "P1": {
+    "tiny_bbox_cases": 23
+  },
+  "P2": {
+    "unusual_resolution_images": 5
+  },
+  "P3": {
+    "source_groups_total": 429,
+    "sampled_groups": 40,
+    "seed": 42,
+    "annotation_difference_groups": 3,
+    "class_count_difference_groups": 1
+  },
+  "review_queue_size": 95,
+  "proposed_actions": 95,
+  "blocking_reviews_pending": 27,
+  "decision_status": {
+    "valid": true,
+    "errors": [],
+    "priorities": {
+      "P0": {
+        "total": 27,
+        "completed": 0,
+        "pending": 27,
+        "review_more": 0
+      },
+      "P1": {
+        "total": 23,
+        "completed": 0,
+        "pending": 23,
+        "review_more": 0
+      },
+      "P2": {
+        "total": 5,
+        "completed": 0,
+        "pending": 5,
+        "review_more": 0
+      },
+      "P3": {
+        "total": 40,
+        "completed": 0,
+        "pending": 40,
+        "review_more": 0
+      }
+    },
+    "blocking_p0_pending": true,
+    "blocking_reviews_pending": 27,
+    "ready_to_apply_cleaning": false
+  },
+  "immutability": {
+    "status": "PASS",
+    "files_checked": 2755
+  },
+  "dataset": {
+    "total_images": 1376,
+    "train_images": 1185,
+    "valid_images": 127,
+    "test_images": 64,
+    "total_annotations": 3618,
+    "total_nonblank_annotation_lines": 3618
+  },
+  "classes": {
+    "0": "With Helmet",
+    "1": "Without Helmet"
+  },
+  "input_evidence_sha256": {
+    "annotation_issues.csv": "53888e3d36bada8844566202261eb674d17395d5ed33138ae478e957d87bdacf",
+    "bbox_statistics.csv": "37cad5e8dde533762f686287c1d39de845f56da4b0e1a876da26c7ee6c208db1",
+    "bounding_boxes.csv": "0ad29adb06684298888d4e100e95224a3c64805eac66740dba97b615dbefc160",
+    "class_distribution.csv": "3d9c9bc11f0c07bcc4db035d204a1891783a6b5ec4cdd9663261ca8c5dc9a425",
+    "dataset_manifest.csv": "660ad9b3f1c97671c8a349bd01648179f166922b5aed7b8baee849fa53a0abcc",
+    "exact_duplicates.csv": "2ebeb0f5ae20ad45d4510f10b4beaab6e601cea3c1fad3586a454e85f3f3beaf",
+    "image_issues.csv": "fdd6e48da8af9ca6a3e8b09ed1bc41ecc60aeaf75cb434e273ddf0e2d3adc8fd",
+    "image_resolutions.csv": "3fee7624372550b030ab2198985f5b188355b06f4a65ad33d264a5f56f6b6f37",
+    "manual_review.csv": "91ceb62fa2f04854900ac88df390ad67bd99ee5e089b9b403d6a77a850b46be6",
+    "near_duplicates.csv": "8defde8bd79c3f6a0f0ab8a9a9dc1c47284390bf7245b5897d8abd042926a83d",
+    "near_duplicate_leakage.csv": "71920dd665ca201d0e163a07b362dedac72be00faa2a8679f9385c3a361f8c61",
+    "negative_images.csv": "fcca42acf66a6df29e119ba91a6f0dedef90fc12956ebc060aa02f076b3147d5",
+    "source_groups.csv": "6417652d3cee72cfd5fccce98ad4d01b05027cd34e1daa95b1882a7812c3d1cf",
+    "source_group_leakage.csv": "465ea99e69e317a9eff6ef7d8068ea11c1e8a2e180ffb0fa106c90f7f1858765",
+    "suspicious_bboxes.csv": "ba598079665c6cc18e7cfa165aeaa2ac73b55a4c4efefaca21800ba5098bd0b0"
+  },
+  "ready_for_baseline_training": false
+}

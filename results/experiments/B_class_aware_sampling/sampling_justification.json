@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "human_review": "PASS",
+  "summary": {
+    "total": 50,
+    "reviewed": 50,
+    "pending": 0,
+    "ready_for_experiment_b_design": true,
+    "categories": {
+      "OCCLUSION": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "BLUR": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "LOW_LIGHT": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "SIDE_VIEW": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "BACK_VIEW": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "CROWDED": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "BACKGROUND_COMPLEX": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "ANNOTATION_OK": {
+        "count": 49,
+        "percentage_of_reviewed": 98.0,
+        "percentage_of_total": 98.0
+      },
+      "ANNOTATION_SUSPICIOUS": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      },
+      "OTHER": {
+        "count": 1,
+        "percentage_of_reviewed": 2.0,
+        "percentage_of_total": 2.0
+      },
+      "UNKNOWN": {
+        "count": 0,
+        "percentage_of_reviewed": 0.0,
+        "percentage_of_total": 0.0
+      }
+    },
+    "counts_may_overlap": true,
+    "zero_means": "No confirmed entries; not proof of absence",
+    "test_used": false
+  },
+  "rationale": "Design assessment: PASS for a controlled exposure experiment, not a proven causal remedy. The completed human review has no suspicious annotations; low-confidence and wrong-class matches provide a model-learning hypothesis in addition to TRAIN underrepresentation. Human OTHER/UNKNOWN entries remain unresolved and are not relabeled or inferred. Repeated examples may overfit and mixed images increase both class exposures. Sampling cannot recover obscured visual information. Alternatives are targeted augmentation after cause confirmation, new independent TRAIN data, or a separate VALID operating-point study. Resolution and augmentation remain unchanged. This explicit Phase 4E design assessment supersedes the Phase 4D automatic request for design review; it does not change human entries.",
+  "unresolved_entries": [
+    {
+      "review_id": "ec003fc608f80eaa3daf",
+      "image": "data/curated/v1/valid/images/BikesHelmets119_png_jpg.rf.d8e280032be9da88bc65f5ffc8db2e2f.jpg",
+      "gt_object_id": "0",
+      "human_categories": "OTHER",
+      "notes": "",
+      "reviewed": "true"
+    }
+  ],
+  "human_review_sha256": "4f7204dd4d7543b428f28db66d2844593a647af0d76680271b725a2b440bad45",
+  "automatic_summary_sha256": "134c9fae279c6a756a3d399e295b2aa7f71f410911e71cb7446f166b82384a50"
+}

@@ -1,0 +1,106 @@
+{
+  "baseline_missed": 50,
+  "recovered": 5,
+  "still_not_correct": 45,
+  "still_missed_without_class_confusion": 31,
+  "B_class_confusion": 14,
+  "changed_to_class_confusion": 1,
+  "transitions": {
+    "CORRECT_IN_BOTH": 182,
+    "STILL_MISSED_BY_B": 65,
+    "A_CLASS_CONFUSION_B_CORRECT": 5,
+    "RECOVERED_BY_B": 13,
+    "CORRECT_IN_A_MISSED_IN_B": 27,
+    "CORRECT_IN_A_WRONG_IN_B": 7,
+    "A_MISSED_B_CLASS_CONFUSION": 1
+  },
+  "transitions_per_class": {
+    "With Helmet": {
+      "CORRECT_IN_BOTH": 142,
+      "RECOVERED_BY_B": 12,
+      "STILL_MISSED_BY_B": 21,
+      "CORRECT_IN_A_MISSED_IN_B": 8,
+      "CORRECT_IN_A_WRONG_IN_B": 1,
+      "A_CLASS_CONFUSION_B_CORRECT": 1
+    },
+    "Without Helmet": {
+      "CORRECT_IN_BOTH": 40,
+      "STILL_MISSED_BY_B": 44,
+      "A_CLASS_CONFUSION_B_CORRECT": 4,
+      "RECOVERED_BY_B": 1,
+      "CORRECT_IN_A_MISSED_IN_B": 19,
+      "CORRECT_IN_A_WRONG_IN_B": 6,
+      "A_MISSED_B_CLASS_CONFUSION": 1
+    }
+  },
+  "recovery_transitions": {
+    "STILL_MISSED_BY_B": 44,
+    "A_CLASS_CONFUSION_B_CORRECT": 4,
+    "RECOVERED_BY_B": 1,
+    "A_MISSED_B_CLASS_CONFUSION": 1
+  },
+  "false_positives": {
+    "With Helmet": {
+      "A": 47,
+      "B": 65,
+      "new": 38,
+      "removed": 20,
+      "persistent": 27
+    },
+    "Without Helmet": {
+      "A": 34,
+      "B": 15,
+      "new": 7,
+      "removed": 26,
+      "persistent": 8
+    }
+  },
+  "human_categories": {
+    "ANNOTATION_OK": {
+      "total": 49,
+      "recovered": 5
+    },
+    "OTHER": {
+      "total": 1,
+      "recovered": 0
+    }
+  },
+  "fixed_threshold_metrics": {
+    "A": {
+      "0": {
+        "ground_truth_count": 185,
+        "true_positive_count": 151,
+        "false_negative_count": 34,
+        "false_positive_count": 47,
+        "precision": 0.7626262626262627,
+        "recall": 0.8162162162162162
+      },
+      "1": {
+        "ground_truth_count": 115,
+        "true_positive_count": 65,
+        "false_negative_count": 50,
+        "false_positive_count": 34,
+        "precision": 0.6565656565656566,
+        "recall": 0.5652173913043478
+      }
+    },
+    "B": {
+      "0": {
+        "ground_truth_count": 185,
+        "true_positive_count": 155,
+        "false_negative_count": 30,
+        "false_positive_count": 65,
+        "precision": 0.7045454545454546,
+        "recall": 0.8378378378378378
+      },
+      "1": {
+        "ground_truth_count": 115,
+        "true_positive_count": 45,
+        "false_negative_count": 70,
+        "false_positive_count": 15,
+        "precision": 0.75,
+        "recall": 0.391304347826087
+      }
+    }
+  }
+}

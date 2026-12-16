@@ -1,0 +1,2494 @@
+[
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets117_png_jpg.rf.6acdcf980ef5af62e5ec779642a01192.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6851589679718018,
+      "bbox": [
+        295.9384460449219,
+        0.12385177612304688,
+        356.8854675292969,
+        40.60331726074219
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.5746719241142273,
+      "bbox": [
+        291.954833984375,
+        0.1463775634765625,
+        357.0220947265625,
+        42.803321838378906
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.8879295044842067
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets117_png_jpg.rf.6acdcf980ef5af62e5ec779642a01192.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.26545459032058716,
+      "bbox": [
+        154.66177368164062,
+        57.751014709472656,
+        207.06600952148438,
+        113.5884017944336
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets119_png_jpg.rf.d8e280032be9da88bc65f5ffc8db2e2f.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7672704458236694,
+      "bbox": [
+        136.09536743164062,
+        18.06336212158203,
+        177.43020629882812,
+        87.04456329345703
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.8260048627853394,
+      "bbox": [
+        137.36941528320312,
+        17.52930450439453,
+        178.25906372070312,
+        87.3183364868164
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.9394557977746735
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7914128303527832,
+      "bbox": [
+        341.59576416015625,
+        40.23579025268555,
+        372.21514892578125,
+        99.63505554199219
+      ],
+      "source_index": 3
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7536221146583557,
+      "bbox": [
+        340.6337890625,
+        40.496864318847656,
+        371.8885498046875,
+        103.61748504638672
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": 0.895672814384525
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets135_png_jpg.rf.8133649a63d1955e9867128dd2110f3f.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.5501384735107422,
+      "bbox": [
+        0.15880393981933594,
+        34.69792175292969,
+        23.352304458618164,
+        79.33761596679688
+      ],
+      "source_index": 2
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.362547367811203,
+      "bbox": [
+        0.0,
+        34.027305603027344,
+        21.397449493408203,
+        81.47662353515625
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.8598968969513577
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6405313611030579,
+      "bbox": [
+        189.38711547851562,
+        1.5266571044921875,
+        285.4261474609375,
+        193.25714111328125
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.532696008682251,
+      "bbox": [
+        192.19845581054688,
+        8.545578002929688,
+        281.8733825683594,
+        168.47731018066406
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.7788731434259369
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.2852247357368469,
+      "bbox": [
+        283.0413818359375,
+        1.80316162109375,
+        364.2227783203125,
+        131.7351531982422
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6831382513046265,
+      "bbox": [
+        271.4815673828125,
+        8.324356079101562,
+        360.2449951171875,
+        153.5062255859375
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.6850983352021435
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4706425070762634,
+      "bbox": [
+        382.6396484375,
+        0.0,
+        416.0,
+        107.14968872070312
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets144_png_jpg.rf.56cffa1958f32810e5013d7b85696668.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.4983278512954712,
+      "bbox": [
+        310.29412841796875,
+        30.52433967590332,
+        341.28839111328125,
+        78.20681762695312
+      ],
+      "source_index": 0
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets159_png_jpg.rf.0f16dc27956cf6245f9124ac1ad961a7.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4818773567676544,
+      "bbox": [
+        178.34957885742188,
+        86.9833984375,
+        222.20236206054688,
+        142.5804443359375
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets179_png_jpg.rf.fb6caf6a2264c92d6a6331c03a3220fc.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.49128788709640503,
+      "bbox": [
+        127.80210876464844,
+        82.873779296875,
+        170.6326446533203,
+        151.24346923828125
+      ],
+      "source_index": 2
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4724378287792206,
+      "bbox": [
+        128.07681274414062,
+        82.47599792480469,
+        168.89718627929688,
+        148.7600860595703
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": 0.913384198083094
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets179_png_jpg.rf.fb6caf6a2264c92d6a6331c03a3220fc.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.790339469909668,
+      "bbox": [
+        297.63592529296875,
+        53.54447937011719,
+        331.58734130859375,
+        107.88005065917969
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6391612887382507,
+      "bbox": [
+        294.8106689453125,
+        51.742523193359375,
+        331.76239013671875,
+        107.18974304199219
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.8788912792040244
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets196_png_jpg.rf.993b92d4451c1f3548747afc48c1aec1.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6309638619422913,
+      "bbox": [
+        370.2239685058594,
+        114.72611999511719,
+        387.2728576660156,
+        145.1034698486328
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets196_png_jpg.rf.993b92d4451c1f3548747afc48c1aec1.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6292537450790405,
+      "bbox": [
+        239.27999877929688,
+        101.40174865722656,
+        261.1926574707031,
+        133.72731018066406
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets196_png_jpg.rf.993b92d4451c1f3548747afc48c1aec1.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.38362935185432434,
+      "bbox": [
+        138.7605438232422,
+        97.34718322753906,
+        160.6078338623047,
+        140.72935485839844
+      ],
+      "source_index": 0
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets200_png_jpg.rf.bc166aee2e8c9cfaf2bdbc7aa34c9f4e.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.25322097539901733,
+      "bbox": [
+        134.12503051757812,
+        5.147544860839844,
+        179.08865356445312,
+        86.00408172607422
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets201_png_jpg.rf.d3d77735ce55ca8e62031aed31199502.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.27736419439315796,
+      "bbox": [
+        287.87542724609375,
+        247.5353546142578,
+        414.42071533203125,
+        376.55572509765625
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets216_png_jpg.rf.7dd8bcccb86a703210267db3a6076ab8.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.4939492642879486,
+      "bbox": [
+        186.32850646972656,
+        2.3258819580078125,
+        246.4065704345703,
+        101.24681091308594
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets216_png_jpg.rf.7dd8bcccb86a703210267db3a6076ab8.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4119625985622406,
+      "bbox": [
+        183.24021911621094,
+        0.5901107788085938,
+        230.98487854003906,
+        98.1358642578125
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.6890367865562439,
+      "bbox": [
+        173.6822967529297,
+        32.302459716796875,
+        217.3564910888672,
+        95.17912292480469
+      ],
+      "source_index": 4
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.64433354139328,
+      "bbox": [
+        172.548095703125,
+        30.811370849609375,
+        218.41290283203125,
+        95.98745727539062
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": 0.9186425082939552
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.391279399394989,
+      "bbox": [
+        214.53024291992188,
+        49.51294708251953,
+        234.86978149414062,
+        88.6407699584961
+      ],
+      "source_index": 6
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.30664706230163574,
+      "bbox": [
+        214.7437744140625,
+        48.58372497558594,
+        236.44635009765625,
+        87.26853942871094
+      ],
+      "source_index": 5
+    },
+    "cross_model_iou": 0.8678937473369372
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets236_png_jpg.rf.985716a345f53a21be7f3539a49975f6.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4289992153644562,
+      "bbox": [
+        118.69075775146484,
+        0.23784637451171875,
+        161.43466186523438,
+        63.118507385253906
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets236_png_jpg.rf.985716a345f53a21be7f3539a49975f6.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.32872089743614197,
+      "bbox": [
+        226.41159057617188,
+        0.0,
+        288.3752746582031,
+        47.304229736328125
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets274_png_jpg.rf.3c64dc713e9cd2ec5c5fba74ad145a81.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.5266071557998657,
+      "bbox": [
+        47.053340911865234,
+        81.38322448730469,
+        93.85650634765625,
+        151.34735107421875
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets274_png_jpg.rf.3c64dc713e9cd2ec5c5fba74ad145a81.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.40207639336586,
+      "bbox": [
+        87.78178405761719,
+        91.61770629882812,
+        125.04270935058594,
+        153.29916381835938
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets275_png_jpg.rf.412e59e6f338c1fc299a170ed65b73af.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4585908055305481,
+      "bbox": [
+        259.8546447753906,
+        4.6898040771484375,
+        353.5578918457031,
+        88.79072570800781
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6326701045036316,
+      "bbox": [
+        58.315547943115234,
+        153.82789611816406,
+        73.65658569335938,
+        176.8610382080078
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4018830955028534,
+      "bbox": [
+        96.8140869140625,
+        152.4349822998047,
+        108.99594116210938,
+        174.80018615722656
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.36417362093925476,
+      "bbox": [
+        148.32843017578125,
+        158.34909057617188,
+        167.746826171875,
+        197.02133178710938
+      ],
+      "source_index": 5
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.34168824553489685,
+      "bbox": [
+        143.17727661132812,
+        150.78663635253906,
+        155.57754516601562,
+        175.02659606933594
+      ],
+      "source_index": 6
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.29570844769477844,
+      "bbox": [
+        216.25729370117188,
+        137.31622314453125,
+        237.31387329101562,
+        180.97640991210938
+      ],
+      "source_index": 8
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.2630987763404846,
+      "bbox": [
+        212.29281616210938,
+        133.45166015625,
+        233.97543334960938,
+        171.58383178710938
+      ],
+      "source_index": 9
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.2516248822212219,
+      "bbox": [
+        81.61911010742188,
+        150.85440063476562,
+        94.89518737792969,
+        178.67086791992188
+      ],
+      "source_index": 10
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets297_png_jpg.rf.d8a347907fb2dd0ab811ee5a9a864597.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.4831351637840271,
+      "bbox": [
+        173.47694396972656,
+        160.03182983398438,
+        189.2739715576172,
+        190.52621459960938
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets2_png_jpg.rf.6cffb508f3bfccf75eb640d380bcf019.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7825701236724854,
+      "bbox": [
+        111.47500610351562,
+        0.0,
+        167.89169311523438,
+        106.36700439453125
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets303_png_jpg.rf.98737e78bff401c0e6ea218ee1fa703a.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.2642717659473419,
+      "bbox": [
+        239.13290405273438,
+        198.37554931640625,
+        256.7650451660156,
+        238.2667236328125
+      ],
+      "source_index": 7
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.45508840680122375,
+      "bbox": [
+        240.7156982421875,
+        210.02197265625,
+        257.1800842285156,
+        236.26193237304688
+      ],
+      "source_index": 6
+    },
+    "cross_model_iou": 0.5896112566698628
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets303_png_jpg.rf.98737e78bff401c0e6ea218ee1fa703a.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6776577830314636,
+      "bbox": [
+        113.70484924316406,
+        194.35391235351562,
+        136.65525817871094,
+        234.76492309570312
+      ],
+      "source_index": 5
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets306_png_jpg.rf.cfcf9add06d5d3796d445c6b126f18d5.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7253603935241699,
+      "bbox": [
+        263.7840576171875,
+        37.22395324707031,
+        318.7791748046875,
+        117.99114990234375
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.3144570589065552,
+      "bbox": [
+        260.6277770996094,
+        38.51445007324219,
+        316.3945617675781,
+        120.86213684082031
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.86163565539167
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets30_png_jpg.rf.ae640e8ba7d468d72c1d22388e9826a6.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.6848898530006409,
+      "bbox": [
+        145.8900146484375,
+        62.44900131225586,
+        235.19464111328125,
+        128.38845825195312
+      ],
+      "source_index": 0
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets319_png_jpg.rf.9577ca6cd97c4ac4ea811f9608d9c01d.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.4939526915550232,
+      "bbox": [
+        105.1248779296875,
+        112.80230712890625,
+        142.66127014160156,
+        153.60739135742188
+      ],
+      "source_index": 2
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7076079249382019,
+      "bbox": [
+        106.06423950195312,
+        112.28329467773438,
+        142.96585083007812,
+        155.11343383789062
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.9224830196683529
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.3501167595386505,
+      "bbox": [
+        241.7947540283203,
+        70.97132873535156,
+        255.85145568847656,
+        101.54408264160156
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.3322376310825348,
+      "bbox": [
+        227.55593872070312,
+        50.266319274902344,
+        241.37185668945312,
+        77.19768524169922
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.29174327850341797,
+      "bbox": [
+        72.951171875,
+        82.45802307128906,
+        84.7784423828125,
+        106.61013793945312
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.2834852933883667,
+      "bbox": [
+        242.1508026123047,
+        70.15631866455078,
+        254.9722137451172,
+        93.19324493408203
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets325_png_jpg.rf.2a21ccd12a984e60d8dfdb36284b976e.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.31324905157089233,
+      "bbox": [
+        195.17440795898438,
+        128.93307495117188,
+        217.57650756835938,
+        152.40283203125
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.554084062576294,
+      "bbox": [
+        245.7165069580078,
+        97.27851867675781,
+        272.69635009765625,
+        154.4644317626953
+      ],
+      "source_index": 3
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7332687377929688,
+      "bbox": [
+        245.02761840820312,
+        96.83978271484375,
+        272.5264587402344,
+        156.55982971191406
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.928087386545675
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7499657869338989,
+      "bbox": [
+        318.3345947265625,
+        220.60110473632812,
+        339.860595703125,
+        261.05322265625
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7633039355278015,
+      "bbox": [
+        318.91436767578125,
+        217.28036499023438,
+        339.64471435546875,
+        258.9488525390625
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.8460532159686234
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6933561563491821,
+      "bbox": [
+        49.96189498901367,
+        22.501747131347656,
+        85.72142028808594,
+        80.47238159179688
+      ],
+      "source_index": 2
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6924092769622803,
+      "bbox": [
+        48.99903106689453,
+        13.664817810058594,
+        92.61768341064453,
+        81.30986785888672
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.7025731245239323
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.3753884434700012,
+      "bbox": [
+        162.82412719726562,
+        34.90956115722656,
+        196.70370483398438,
+        131.20443725585938
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets371_png_jpg.rf.a407ffbd0a67927e85bbcde502d34ad2.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.26070383191108704,
+      "bbox": [
+        161.48910522460938,
+        1.4665756225585938,
+        225.55740356445312,
+        123.62452697753906
+      ],
+      "source_index": 5
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets383_png_jpg.rf.8a27829fa4b57b8f171a02ae83f3b963.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.34658125042915344,
+      "bbox": [
+        262.0035400390625,
+        76.204833984375,
+        302.85546875,
+        133.84368896484375
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4785324037075043,
+      "bbox": [
+        262.594970703125,
+        87.54534912109375,
+        302.7608642578125,
+        134.69692993164062
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.7784298897335318
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets383_png_jpg.rf.8a27829fa4b57b8f171a02ae83f3b963.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4125480651855469,
+      "bbox": [
+        189.79690551757812,
+        80.1504135131836,
+        211.06698608398438,
+        113.02616119384766
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets421_png_jpg.rf.c34feada35f00040ad6ab636df30feca.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.8296946883201599,
+      "bbox": [
+        177.77401733398438,
+        103.3857421875,
+        233.2435302734375,
+        151.24392700195312
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.867927074432373,
+      "bbox": [
+        176.38519287109375,
+        101.43235778808594,
+        235.1419677734375,
+        152.0450439453125
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.892674724170249
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets421_png_jpg.rf.c34feada35f00040ad6ab636df30feca.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6709494590759277,
+      "bbox": [
+        300.58673095703125,
+        141.32537841796875,
+        350.46795654296875,
+        187.78521728515625
+      ],
+      "source_index": 2
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.8084204792976379,
+      "bbox": [
+        298.35675048828125,
+        139.5394287109375,
+        349.89959716796875,
+        193.6103515625
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.8143484884531845
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets437_png_jpg.rf.e0a4b9eb508c37faa2309998608bec35.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.5503482818603516,
+      "bbox": [
+        278.5348205566406,
+        10.89715576171875,
+        324.6487121582031,
+        73.7462158203125
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets437_png_jpg.rf.e0a4b9eb508c37faa2309998608bec35.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.31876909732818604,
+      "bbox": [
+        243.19512939453125,
+        34.86012268066406,
+        286.64801025390625,
+        116.54054260253906
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets462_png_jpg.rf.bfdface57094e28e1a99965e4f93dcbb.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.2779488265514374,
+      "bbox": [
+        0.7999343872070312,
+        77.70127868652344,
+        17.972665786743164,
+        113.06275939941406
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets462_png_jpg.rf.bfdface57094e28e1a99965e4f93dcbb.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.3784072697162628,
+      "bbox": [
+        23.909711837768555,
+        79.25697326660156,
+        41.74522399902344,
+        119.35612487792969
+      ],
+      "source_index": 0
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets462_png_jpg.rf.bfdface57094e28e1a99965e4f93dcbb.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.3355650305747986,
+      "bbox": [
+        0.388671875,
+        77.66171264648438,
+        17.818464279174805,
+        112.18293762207031
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets462_png_jpg.rf.bfdface57094e28e1a99965e4f93dcbb.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.2504301965236664,
+      "bbox": [
+        107.52107238769531,
+        64.25311279296875,
+        128.6053009033203,
+        98.93084716796875
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets487_png_jpg.rf.a73ee57df2caeb5f9091ddc3027a15c8.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.4359974265098572,
+      "bbox": [
+        199.71005249023438,
+        71.82640075683594,
+        228.22598266601562,
+        133.0689239501953
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets488_png_jpg.rf.ab04d4ae01470bb601ea5fc5511bff13.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.30529019236564636,
+      "bbox": [
+        63.7326774597168,
+        0.6177139282226562,
+        131.7875213623047,
+        18.034725189208984
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets493_png_jpg.rf.5bd930196441c69d190c844a770c2332.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.34470340609550476,
+      "bbox": [
+        136.32931518554688,
+        58.196868896484375,
+        159.26419067382812,
+        83.53959655761719
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets493_png_jpg.rf.5bd930196441c69d190c844a770c2332.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.2752598226070404,
+      "bbox": [
+        72.54383850097656,
+        42.72892761230469,
+        98.61857604980469,
+        73.24972534179688
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets493_png_jpg.rf.5bd930196441c69d190c844a770c2332.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.3741636276245117,
+      "bbox": [
+        229.52578735351562,
+        22.502601623535156,
+        298.0854797363281,
+        74.48580169677734
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets494_png_jpg.rf.b3833393b34776db4fe486c679b2c604.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.46132081747055054,
+      "bbox": [
+        169.5474395751953,
+        27.16088104248047,
+        225.51243591308594,
+        103.34082794189453
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets494_png_jpg.rf.b3833393b34776db4fe486c679b2c604.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.34316563606262207,
+      "bbox": [
+        79.88160705566406,
+        109.0284423828125,
+        129.69830322265625,
+        162.36212158203125
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets519_png_jpg.rf.4cf67ffd0acc803212b8b081f11ea235.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.3174843192100525,
+      "bbox": [
+        271.10516357421875,
+        90.62554931640625,
+        286.12017822265625,
+        115.67449951171875
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets519_png_jpg.rf.4cf67ffd0acc803212b8b081f11ea235.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.2816382348537445,
+      "bbox": [
+        304.9527893066406,
+        95.47315979003906,
+        322.1827697753906,
+        126.70362854003906
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets527_png_jpg.rf.59ce061e1ee6499e2f76b8929304f847.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.25500208139419556,
+      "bbox": [
+        347.707763671875,
+        43.012840270996094,
+        371.3134765625,
+        73.77236938476562
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets537_png_jpg.rf.561921c7c45c008e974693ba594c5bd7.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.26563501358032227,
+      "bbox": [
+        399.03887939453125,
+        2.9166259765625,
+        416.0,
+        93.17295837402344
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets537_png_jpg.rf.561921c7c45c008e974693ba594c5bd7.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.41480696201324463,
+      "bbox": [
+        403.7584228515625,
+        8.067502975463867,
+        416.0,
+        65.37217712402344
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets537_png_jpg.rf.561921c7c45c008e974693ba594c5bd7.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.2905203700065613,
+      "bbox": [
+        162.50531005859375,
+        0.0,
+        229.915771484375,
+        36.78021240234375
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets537_png_jpg.rf.561921c7c45c008e974693ba594c5bd7.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.2668265104293823,
+      "bbox": [
+        214.2889404296875,
+        0.24767303466796875,
+        247.74395751953125,
+        36.713645935058594
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets554_png_jpg.rf.a722392c3f1bdf867e464e04c56ffeaa.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7974111437797546,
+      "bbox": [
+        266.36126708984375,
+        0.8588790893554688,
+        300.78179931640625,
+        65.67920684814453
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.5864571332931519,
+      "bbox": [
+        261.45086669921875,
+        0.542877197265625,
+        300.50054931640625,
+        68.6494140625
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.8264040553809522
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets554_png_jpg.rf.a722392c3f1bdf867e464e04c56ffeaa.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.5462862849235535,
+      "bbox": [
+        217.30181884765625,
+        30.78565216064453,
+        252.3336181640625,
+        97.79398345947266
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets554_png_jpg.rf.a722392c3f1bdf867e464e04c56ffeaa.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.35187461972236633,
+      "bbox": [
+        10.938958168029785,
+        50.427703857421875,
+        24.57482147216797,
+        72.23332214355469
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets554_png_jpg.rf.a722392c3f1bdf867e464e04c56ffeaa.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.32238805294036865,
+      "bbox": [
+        200.37185668945312,
+        13.527798652648926,
+        217.46511840820312,
+        39.565311431884766
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets566_png_jpg.rf.27f2ff041ce7cea1e661c0829d1355fb.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.26116639375686646,
+      "bbox": [
+        269.21331787109375,
+        203.28993225097656,
+        368.8291015625,
+        379.26611328125
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets573_png_jpg.rf.43635a861083db6ff80381aeb6566974.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.4297757148742676,
+      "bbox": [
+        325.7767333984375,
+        41.479766845703125,
+        368.6627197265625,
+        128.96987915039062
+      ],
+      "source_index": 4
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.6661943793296814,
+      "bbox": [
+        324.221923828125,
+        40.48283386230469,
+        370.1021728515625,
+        126.68865966796875
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.901625476767008
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets573_png_jpg.rf.43635a861083db6ff80381aeb6566974.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6670864224433899,
+      "bbox": [
+        68.57453918457031,
+        88.84077453613281,
+        128.6374969482422,
+        133.35755920410156
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets573_png_jpg.rf.43635a861083db6ff80381aeb6566974.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6230577826499939,
+      "bbox": [
+        325.4526062011719,
+        42.44490051269531,
+        375.1089782714844,
+        128.40655517578125
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets579_png_jpg.rf.1247e500b42ca3cad7d05063713c3a17.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.27485421299934387,
+      "bbox": [
+        297.5566101074219,
+        131.76675415039062,
+        323.8551940917969,
+        171.33444213867188
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets585_png_jpg.rf.ed7da2d9591130f20161192ce225edf2.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.41763678193092346,
+      "bbox": [
+        221.26922607421875,
+        8.090951919555664,
+        264.1967468261719,
+        71.07549285888672
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets585_png_jpg.rf.ed7da2d9591130f20161192ce225edf2.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.3177163302898407,
+      "bbox": [
+        222.47845458984375,
+        7.095588684082031,
+        284.93548583984375,
+        117.34809875488281
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets630_png_jpg.rf.b9f975c8c73e1341fe1ea91954dab9a7.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.4423923194408417,
+      "bbox": [
+        231.19113159179688,
+        14.839317321777344,
+        279.7472839355469,
+        90.09229278564453
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4676581025123596,
+      "bbox": [
+        231.4910888671875,
+        16.974342346191406,
+        277.9410400390625,
+        81.71279907226562
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.8229617726541791
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.32640352845191956,
+      "bbox": [
+        0.131683349609375,
+        135.691650390625,
+        13.495083808898926,
+        174.1619873046875
+      ],
+      "source_index": 4
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.26981955766677856,
+      "bbox": [
+        0.2604961395263672,
+        134.35772705078125,
+        13.674195289611816,
+        173.36813354492188
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": 0.9255610144091003
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.778941810131073,
+      "bbox": [
+        199.06561279296875,
+        101.62701416015625,
+        226.546875,
+        143.2240753173828
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7274523377418518,
+      "bbox": [
+        199.528564453125,
+        102.27836608886719,
+        227.12115478515625,
+        148.14999389648438
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.8493067029124203
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.3587419390678406,
+      "bbox": [
+        389.7804260253906,
+        39.042694091796875,
+        416.0,
+        109.38816833496094
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7060962319374084,
+      "bbox": [
+        284.11480712890625,
+        92.8162841796875,
+        322.96307373046875,
+        144.41555786132812
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.32722118496894836,
+      "bbox": [
+        86.36953735351562,
+        123.3323974609375,
+        111.57821655273438,
+        162.77529907226562
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets631_png_jpg.rf.812c43b1db15a56331d3d3d22c4c7061.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.30097705125808716,
+      "bbox": [
+        34.075836181640625,
+        117.60903930664062,
+        69.43179321289062,
+        161.2952880859375
+      ],
+      "source_index": 5
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets635_png_jpg.rf.ed839591eba6fe18cfc177af78994be8.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.37067821621894836,
+      "bbox": [
+        271.8803405761719,
+        9.514732360839844,
+        331.8998107910156,
+        100.31977844238281
+      ],
+      "source_index": 0
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets635_png_jpg.rf.ed839591eba6fe18cfc177af78994be8.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.2647125720977783,
+      "bbox": [
+        290.70025634765625,
+        24.675132751464844,
+        316.09637451171875,
+        101.37754821777344
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets638_png_jpg.rf.59152793aaf843f46d0d0a40f4d23f67.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.6274093985557556,
+      "bbox": [
+        16.00297737121582,
+        0.07332992553710938,
+        69.81977844238281,
+        39.47266387939453
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.376463919878006,
+      "bbox": [
+        13.890403747558594,
+        0.4305877685546875,
+        68.48526000976562,
+        40.35926055908203
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.9101771861858483
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets638_png_jpg.rf.59152793aaf843f46d0d0a40f4d23f67.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.3226450979709625,
+      "bbox": [
+        18.395980834960938,
+        0.16672897338867188,
+        69.858642578125,
+        37.888893127441406
+      ],
+      "source_index": 3
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6102561354637146,
+      "bbox": [
+        13.73260498046875,
+        0.0,
+        68.88265991210938,
+        37.65419006347656
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.8905193597134458
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets638_png_jpg.rf.59152793aaf843f46d0d0a40f4d23f67.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.4417804777622223,
+      "bbox": [
+        266.39886474609375,
+        21.378616333007812,
+        330.44573974609375,
+        90.29847717285156
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.4683733582496643,
+      "bbox": [
+        376.375,
+        105.1561279296875,
+        388.32696533203125,
+        125.91049194335938
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.25781872868537903,
+      "bbox": [
+        241.46365356445312,
+        114.83442687988281,
+        253.40597534179688,
+        137.23155212402344
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.452968567609787,
+      "bbox": [
+        285.88739013671875,
+        122.39009094238281,
+        302.58123779296875,
+        156.01564025878906
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.42576050758361816,
+      "bbox": [
+        239.32046508789062,
+        114.31965637207031,
+        254.24124145507812,
+        140.76950073242188
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets671_png_jpg.rf.5dce3673024029192d086925a3f498c3.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.2655406892299652,
+      "bbox": [
+        238.60348510742188,
+        113.73001861572266,
+        251.31607055664062,
+        157.44937133789062
+      ],
+      "source_index": 3
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets679_png_jpg.rf.1d30d9b57f586f66e2c50e926c019b8b.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.4453263580799103,
+      "bbox": [
+        218.58108520507812,
+        9.25677490234375,
+        273.33056640625,
+        83.84364318847656
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.5044597387313843,
+      "bbox": [
+        218.11968994140625,
+        9.913154602050781,
+        270.0744934082031,
+        85.09002685546875
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.9102139915963932
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets679_png_jpg.rf.1d30d9b57f586f66e2c50e926c019b8b.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.6542531847953796,
+      "bbox": [
+        275.57684326171875,
+        103.29692077636719,
+        313.09173583984375,
+        175.49534606933594
+      ],
+      "source_index": 0
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.71070796251297,
+      "bbox": [
+        273.57757568359375,
+        103.204833984375,
+        311.35223388671875,
+        176.95840454101562
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.8871143824280547
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets70_png_jpg.rf.f40cfc735a5bf02c1a9864750b8f8775.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.42083480954170227,
+      "bbox": [
+        104.6744155883789,
+        0.092437744140625,
+        165.30355834960938,
+        62.88378143310547
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.5492246747016907,
+      "bbox": [
+        102.18463134765625,
+        0.0,
+        164.91082763671875,
+        73.6490478515625
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": 0.8143867225822772
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets711_png_jpg.rf.8ec1d7a61c2cd9eeed10f2999787e03b.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.6012344360351562,
+      "bbox": [
+        79.09176635742188,
+        25.813568115234375,
+        219.65069580078125,
+        146.57125854492188
+      ],
+      "source_index": 0
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets719_png_jpg.rf.2cb8c56c124444df33d959a05477b3df.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.7070456743240356,
+      "bbox": [
+        268.2059326171875,
+        78.39677429199219,
+        313.098876953125,
+        132.72288513183594
+      ],
+      "source_index": 1
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets720_png_jpg.rf.ab83eb5d496ab5600d8f198eef76db0d.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.31460025906562805,
+      "bbox": [
+        89.20879364013672,
+        4.418527603149414,
+        101.43364715576172,
+        21.47244644165039
+      ],
+      "source_index": 2
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets74_png_jpg.rf.9b55278408bf911b59f13b8b3c718c64.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.46023157238960266,
+      "bbox": [
+        105.62991333007812,
+        101.19064331054688,
+        127.3765869140625,
+        148.1216278076172
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.7495324015617371,
+      "bbox": [
+        105.43818664550781,
+        102.24201965332031,
+        127.57489013671875,
+        148.39959716796875
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": 0.9550929906309934
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6847018599510193,
+      "bbox": [
+        251.23123168945312,
+        96.17045593261719,
+        271.0631408691406,
+        138.2444610595703
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6186816692352295,
+      "bbox": [
+        124.06729125976562,
+        111.59292602539062,
+        145.6558837890625,
+        155.3319091796875
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.5757368803024292,
+      "bbox": [
+        332.4200744628906,
+        100.63734436035156,
+        354.4266052246094,
+        142.72047424316406
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets752_png_jpg.rf.8aca5bcd4ca2a32b7e66ccb7e6d552c3.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.3847062587738037,
+      "bbox": [
+        190.5732421875,
+        105.61700439453125,
+        209.96002197265625,
+        140.85552978515625
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.5284430980682373,
+      "bbox": [
+        14.528141021728516,
+        77.12501525878906,
+        35.21514892578125,
+        115.86195373535156
+      ],
+      "source_index": 5
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.6034529805183411,
+      "bbox": [
+        15.950592041015625,
+        77.07536315917969,
+        35.34244155883789,
+        115.8330078125
+      ],
+      "source_index": 3
+    },
+    "cross_model_iou": 0.923753770279294
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.59505695104599,
+      "bbox": [
+        0.15703868865966797,
+        93.93081665039062,
+        13.875190734863281,
+        137.74465942382812
+      ],
+      "source_index": 4
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.583084225654602,
+      "bbox": [
+        0.10217761993408203,
+        93.14067077636719,
+        15.448101997375488,
+        138.76783752441406
+      ],
+      "source_index": 4
+    },
+    "cross_model_iou": 0.8584013698674596
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.702817976474762,
+      "bbox": [
+        46.329017639160156,
+        83.6937026977539,
+        65.4139175415039,
+        117.1722640991211
+      ],
+      "source_index": 2
+    },
+    "B": {
+      "class_id": 0,
+      "confidence": 0.38686275482177734,
+      "bbox": [
+        47.92164611816406,
+        82.08300018310547,
+        66.35189819335938,
+        117.74169158935547
+      ],
+      "source_index": 6
+    },
+    "cross_model_iou": 0.8242105446095651
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.35474735498428345,
+      "bbox": [
+        90.56423950195312,
+        85.17798614501953,
+        106.30085754394531,
+        127.12232208251953
+      ],
+      "source_index": 7
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.4200717508792877,
+      "bbox": [
+        88.50143432617188,
+        85.46737670898438,
+        107.63336181640625,
+        131.927001953125
+      ],
+      "source_index": 5
+    },
+    "cross_model_iou": 0.7337095045350999
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.26562294363975525,
+      "bbox": [
+        392.2367248535156,
+        29.45177459716797,
+        415.7704772949219,
+        110.56224822998047
+      ],
+      "source_index": 7
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.4687325358390808,
+      "bbox": [
+        128.68692016601562,
+        79.52919006347656,
+        146.21115112304688,
+        115.35234069824219
+      ],
+      "source_index": 6
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.29600468277931213,
+      "bbox": [
+        34.21644592285156,
+        83.25048828125,
+        48.504798889160156,
+        118.23582458496094
+      ],
+      "source_index": 8
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.2926005423069,
+      "bbox": [
+        91.26451873779297,
+        84.93130493164062,
+        106.0206069946289,
+        128.91030883789062
+      ],
+      "source_index": 9
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets757_png_jpg.rf.b10848b08d83e3aa2989a901444e2844.jpg",
+    "category": "REMOVED_FALSE_POSITIVE_IN_B",
+    "A": {
+      "class_id": 0,
+      "confidence": 0.2531760036945343,
+      "bbox": [
+        0.584197998046875,
+        92.58218383789062,
+        10.693960189819336,
+        139.68963623046875
+      ],
+      "source_index": 10
+    },
+    "B": null,
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets758_png_jpg.rf.c04b9c0ea3ad7b6c53ba33db4a557d68.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.3832302689552307,
+      "bbox": [
+        171.320068359375,
+        14.585624694824219,
+        213.648681640625,
+        64.5103988647461
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets75_png_jpg.rf.972f3bb65654b1a1e8daa198711ec730.jpg",
+    "category": "PERSISTENT_FALSE_POSITIVE",
+    "A": {
+      "class_id": 1,
+      "confidence": 0.6242647171020508,
+      "bbox": [
+        90.52265167236328,
+        84.88088989257812,
+        126.52214813232422,
+        131.94976806640625
+      ],
+      "source_index": 1
+    },
+    "B": {
+      "class_id": 1,
+      "confidence": 0.3972938358783722,
+      "bbox": [
+        90.66596984863281,
+        83.33279418945312,
+        124.64729309082031,
+        131.87384033203125
+      ],
+      "source_index": 2
+    },
+    "cross_model_iou": 0.914038773153978
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets87_png_jpg.rf.660ef98dba0e786677472a07ad034144.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 0,
+      "confidence": 0.28208646178245544,
+      "bbox": [
+        374.401123046875,
+        161.07650756835938,
+        396.5947265625,
+        195.64675903320312
+      ],
+      "source_index": 0
+    },
+    "cross_model_iou": null
+  },
+  {
+    "image": "data/curated/v1/valid/images/BikesHelmets87_png_jpg.rf.660ef98dba0e786677472a07ad034144.jpg",
+    "category": "NEW_FALSE_POSITIVE_IN_B",
+    "A": null,
+    "B": {
+      "class_id": 1,
+      "confidence": 0.27588143944740295,
+      "bbox": [
+        90.7447509765625,
+        141.03846740722656,
+        118.25201416015625,
+        184.62648010253906
+      ],
+      "source_index": 1
+    },
+    "cross_model_iou": null
+  }
+]

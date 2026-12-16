@@ -75,4 +75,31 @@ class API(unittest.TestCase):
         create_session.assert_not_called()
         self.assertEqual(self.client.get('/api/monitor/status', headers=self.headers).json()['state'], 'STOPPED')
 
+    def test_pagination_endpoints_and_metrics_reset(self):
+        for i in range(4):
+            self.client.post('/api/cameras', headers=self.headers, json={'name': f'Gate {i}', 'location': 'North', 'kind': 'webcam', 'source': i})
+        full = self.client.get('/api/cameras', headers=self.headers).json()
+        self.assertIsInstance(full, list)
+        self.assertEqual(len(full), 4)
+        paged = self.client.get('/api/cameras?page=2&limit=2', headers=self.headers).json()
+        self.assertEqual((paged['total'], paged['page'], paged['total_pages'], len(paged['items']), paged['has_prev'], paged['has_next']), (4, 2, 2, 2, True, False))
+        logs_res = self.client.get('/api/logs?page=1&limit=10', headers=self.headers).json()
+        self.assertIn('items', logs_res)
+        self.assertIn('total_pages', logs_res)
+        bench_res = self.client.get('/api/benchmark/results?page=1&limit=5', headers=self.headers).json()
+        self.assertEqual((bench_res['page'], bench_res['limit'], bench_res['total']), (1, 5, 0))
+        viol_res = self.client.get('/api/violations?page=1&limit=10', headers=self.headers).json()
+        self.assertEqual((viol_res['limit'], viol_res['total_pages']), (10, 1))
+        metrics = self.client.get('/api/metrics', headers=self.headers).json()
+        self.assertIn('summary', metrics)
+        self.assertIn('breakdown', metrics['summary'])
+        reset = self.client.post('/api/metrics/reset', headers=self.headers)
+        self.assertEqual(reset.status_code, 200)
+        self.assertEqual(reset.json()['statistics'], {})
+        cam_id = full[0]['id']
+        tid_reset = self.client.post(f'/api/cameras/{cam_id}/reset-track-id', headers=self.headers)
+        self.assertEqual(tid_reset.status_code, 200)
+        self.assertEqual(tid_reset.json()['next_track_id'], 1)
+        self.assertEqual(self.client.post('/api/cameras/missing/reset-track-id', headers=self.headers).status_code, 404)
+
 if __name__=='__main__': unittest.main()

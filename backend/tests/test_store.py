@@ -59,4 +59,22 @@ class Persistence(unittest.TestCase):
         self.assertEqual(recovered['reason'],'application_restarted');self.assertEqual(recovered['ended'],12)
         self.assertEqual(recovered['duration'],1)
 
+    def test_pagination_across_events_logs_benchmarks_and_cameras(self):
+        for i in range(12):
+            self.store.persist(dict(event(),id=f'ev-{i:02d}',created_at=f'2026-12-16T00:00:{i:02d}+00:00'),[])
+            self.store.log('INFO' if i%2==0 else 'WARNING',f'log-entry-{i}')
+            self.store.benchmark({'id':f'bench-{i:02d}','model':'best_o2m.onnx'})
+            self.store.save_camera({'id':f'cam-{i:02d}','name':f'Cam {i:02d}','location':'Gate' if i<5 else 'Yard','kind':'webcam','source':i})
+        ev_p1=self.store.list_events(page=1,limit=5)
+        self.assertEqual((ev_p1['total'],ev_p1['total_pages'],len(ev_p1['items']),ev_p1['has_prev'],ev_p1['has_next']),(12,3,5,False,True))
+        ev_clamped=self.store.list_events(page=99,limit=5)
+        self.assertEqual((ev_clamped['page'],len(ev_clamped['items']),ev_clamped['has_next']),(3,2,False))
+        logs_warn=self.store.list_logs(level='WARNING',search='entry-1',page=1,limit=5)
+        self.assertEqual(logs_warn['total'],2)
+        self.assertTrue(all(r['level']=='WARNING' for r in logs_warn['items']))
+        b_p2=self.store.list_benchmarks(page=2,limit=5)
+        self.assertEqual((b_p2['total'],b_p2['total_pages'],len(b_p2['items']),b_p2['has_prev'],b_p2['has_next']),(12,3,5,True,True))
+        c_gate=self.store.list_cameras(page=1,limit=3,search='gate')
+        self.assertEqual((c_gate['total'],c_gate['total_pages'],len(c_gate['items'])),(5,2,3))
+
 if __name__=='__main__': unittest.main()

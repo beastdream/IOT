@@ -1,0 +1,83 @@
+{
+  "overall": {
+    "precision": 0.7799361409796276,
+    "recall": 0.681433607520564,
+    "mAP50": 0.7547054629387709,
+    "mAP50-95": 0.39617514964645417
+  },
+  "per_class": {
+    "0": {
+      "class_name": "With Helmet",
+      "precision": 0.8253933162119661,
+      "recall": 0.8324324324324325,
+      "mAP50": 0.8683005802398504,
+      "mAP50-95": 0.4851359878392625
+    },
+    "1": {
+      "class_name": "Without Helmet",
+      "precision": 0.7344789657472891,
+      "recall": 0.5304347826086957,
+      "mAP50": 0.6411103456376915,
+      "mAP50-95": 0.30721431145364575
+    }
+  },
+  "model": "D:\\IOT\\results\\experiments\\A_baseline\\weights\\best.pt",
+  "checkpoint_sha256": "e8cd4e4446c4e80633befb287ed4b0e573462e8fead7b35da93cc68a7edf6669",
+  "dataset_version": "curated_v1",
+  "dataset_fingerprint": "21aaddca0ce81e712810f849a838d54593bdc6d54b8f92d271454047495f745a",
+  "validation_images": 127,
+  "test_status": "LOCKED / NOT USED",
+  "environment": {
+    "python_version": "3.11.9",
+    "torch_version": "2.13.0+cu126",
+    "ultralytics_version": "8.4.128",
+    "cuda_available": true,
+    "cuda_version": "12.6",
+    "gpu_count": 1,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce GTX 1650",
+        "memory_bytes": 4294639616
+      }
+    ],
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "device": "0",
+    "device_message": "Using the current CUDA device.",
+    "auto_batch_supported": true,
+    "fraction_supported": true,
+    "model_checkpoint": "yolo11n.pt"
+  },
+  "evaluation_args": {
+    "data": "D:\\IOT\\results\\evaluation\\A_baseline_val\\validation_data.yaml",
+    "split": "val",
+    "imgsz": 416,
+    "batch": 4,
+    "workers": 0,
+    "device": "0",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300,
+    "quantize": 32,
+    "plots": true,
+    "save_json": false,
+    "save_txt": false,
+    "cache": false,
+    "augment": false,
+    "project": "D:\\IOT\\results\\evaluation",
+    "name": "A_baseline_val",
+    "exist_ok": true
+  },
+  "precision_policy": "FP32 on CPU/CUDA. Installed Ultralytics disables AMP training on GTX 1650 due to possible zero-mAP/NaN results; evaluation must not force FP16.",
+  "training_comparison": {
+    "absolute_warning_tolerance": 0.03,
+    "differences": {
+      "precision": -5.498111627089131e-07,
+      "recall": 0.0,
+      "mAP50": 0.0,
+      "mAP50-95": 0.0
+    },
+    "warnings": [],
+    "note": "Independent VALID evaluation; precision/recall are framework operating-point metrics, not fixed-0.25 diagnostic counts."
+  }
+}

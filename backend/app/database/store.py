@@ -7,6 +7,13 @@ from uuid import uuid4
 
 def utc(): return datetime.now(timezone.utc).isoformat()
 
+
+def _paginate_meta(total, page, limit):
+    limit = max(1, int(limit))
+    total_pages = max(1, (int(total) + limit - 1) // limit)
+    page = max(1, min(int(page), total_pages))
+    return page, limit, total_pages
+
 class Store:
     def __init__(self,path):
         self.lock=threading.RLock()
@@ -27,6 +34,7 @@ class Store:
         CREATE TABLE IF NOT EXISTS cameras(id TEXT PRIMARY KEY,payload TEXT);
         CREATE TABLE IF NOT EXISTS logs(id INTEGER PRIMARY KEY,level TEXT,message TEXT,at TEXT);
         CREATE TABLE IF NOT EXISTS benchmark_runs(id TEXT PRIMARY KEY,payload TEXT,at TEXT);
+        CREATE TABLE IF NOT EXISTS track_counters(camera_id TEXT PRIMARY KEY,next_id INTEGER NOT NULL);
         ''')
         # Workers may have been interrupted after claiming a delivery.
         self.db.execute("UPDATE outbox SET state='RETRYING' WHERE state='PROCESSING'")
@@ -66,8 +74,17 @@ class Store:
         where=' WHERE '+' AND '.join(clauses) if clauses else ''
         with self.lock:
             total=self.db.execute('SELECT COUNT(*) FROM events'+where,params).fetchone()[0]
+            page,limit,total_pages=_paginate_meta(total,page,limit)
             rows=self.db.execute('SELECT * FROM events'+where+' ORDER BY created_at DESC LIMIT ? OFFSET ?',(*params,limit,(page-1)*limit)).fetchall()
-            return dict(total=total,page=page,items=[self._event(r) for r in rows])
+            return dict(
+                total=total,
+                page=page,
+                limit=limit,
+                total_pages=total_pages,
+                has_prev=page>1,
+                has_next=page<total_pages,
+                items=[self._event(r) for r in rows],
+            )
 
     def _event(self,row):
         event=json.loads(row['payload'])
@@ -115,6 +132,29 @@ class Store:
     def cameras(self):
         with self.lock: return [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM cameras')]
 
+    def list_cameras(self, page=1, limit=10, search=None):
+        items = self.cameras()
+        if search:
+            needle = search.strip().lower()
+            items = [
+                c for c in items
+                if needle in str(c.get('name', '')).lower()
+                or needle in str(c.get('location', '')).lower()
+                or needle in str(c.get('kind', '')).lower()
+            ]
+        total = len(items)
+        page, limit, total_pages = _paginate_meta(total, page, limit)
+        start = (page - 1) * limit
+        return dict(
+            total=total,
+            page=page,
+            limit=limit,
+            total_pages=total_pages,
+            has_prev=page > 1,
+            has_next=page < total_pages,
+            items=items[start:start + limit],
+        )
+
     def camera(self,camera_id): return next((c for c in self.cameras() if c['id']==camera_id),None)
 
     def save_camera(self,payload):
@@ -123,7 +163,27 @@ class Store:
         return payload
 
     def delete_camera(self,camera_id):
-        with self.lock,self.db: self.db.execute('DELETE FROM cameras WHERE id=?',(camera_id,))
+        with self.lock,self.db:
+            self.db.execute('DELETE FROM cameras WHERE id=?',(camera_id,))
+            self.db.execute('DELETE FROM track_counters WHERE camera_id=?',(camera_id,))
+
+    def get_next_track_id(self,camera_id):
+        with self.lock:
+            row=self.db.execute('SELECT next_id FROM track_counters WHERE camera_id=?',(camera_id,)).fetchone()
+            return max(1,int(row[0])) if row else 1
+
+    def set_next_track_id(self,camera_id,next_id):
+        value=max(1,int(next_id))
+        with self.lock,self.db:
+            self.db.execute(
+                'INSERT INTO track_counters(camera_id,next_id) VALUES(?,?) '
+                'ON CONFLICT(camera_id) DO UPDATE SET next_id=MAX(track_counters.next_id,excluded.next_id)',
+                (camera_id,value),
+            )
+
+    def reset_track_id(self,camera_id):
+        with self.lock,self.db:
+            self.db.execute('DELETE FROM track_counters WHERE camera_id=?',(camera_id,))
 
     def log(self,level,message):
         with self.lock,self.db:
@@ -135,11 +195,55 @@ class Store:
             if level: return [dict(r) for r in self.db.execute('SELECT * FROM logs WHERE level=? ORDER BY id DESC LIMIT 200',(level,))]
             return [dict(r) for r in self.db.execute('SELECT * FROM logs ORDER BY id DESC LIMIT 200')]
 
+    def list_logs(self, level=None, search=None, page=1, limit=25):
+        clauses, params = [], []
+        if level:
+            clauses.append('level=?')
+            params.append(level)
+        if search:
+            clauses.append('message LIKE ?')
+            params.append('%' + search.strip() + '%')
+        where = ' WHERE ' + ' AND '.join(clauses) if clauses else ''
+        with self.lock:
+            total = self.db.execute('SELECT COUNT(*) FROM logs' + where, params).fetchone()[0]
+            page, limit, total_pages = _paginate_meta(total, page, limit)
+            rows = self.db.execute(
+                'SELECT * FROM logs' + where + ' ORDER BY id DESC LIMIT ? OFFSET ?',
+                (*params, limit, (page - 1) * limit),
+            ).fetchall()
+            return dict(
+                total=total,
+                page=page,
+                limit=limit,
+                total_pages=total_pages,
+                has_prev=page > 1,
+                has_next=page < total_pages,
+                items=[dict(r) for r in rows],
+            )
+
     def benchmark(self,result):
         with self.lock,self.db: self.db.execute('INSERT INTO benchmark_runs VALUES(?,?,?)',(result['id'],json.dumps(result),utc()))
 
     def benchmarks(self):
         with self.lock: return [json.loads(r[0]) for r in self.db.execute('SELECT payload FROM benchmark_runs ORDER BY at DESC LIMIT 100')]
+
+    def list_benchmarks(self, page=1, limit=10):
+        with self.lock:
+            total = self.db.execute('SELECT COUNT(*) FROM benchmark_runs').fetchone()[0]
+            page, limit, total_pages = _paginate_meta(total, page, limit)
+            rows = self.db.execute(
+                'SELECT payload FROM benchmark_runs ORDER BY at DESC LIMIT ? OFFSET ?',
+                (limit, (page - 1) * limit),
+            ).fetchall()
+            return dict(
+                total=total,
+                page=page,
+                limit=limit,
+                total_pages=total_pages,
+                has_prev=page > 1,
+                has_next=page < total_pages,
+                items=[json.loads(r[0]) for r in rows],
+            )
 
     def retention_candidates(self,cutoff):
         with self.lock:

@@ -30,13 +30,16 @@ export function LiveProcessingControls({settings,models,disabled,isFile,onChange
 export function MonitoringDiagnostics({monitor}:{monitor:any}){
   if(!monitor?.backend)return null
   const q=monitor.queue||{}
+  const t=monitor.tracking||{}
   const providers=monitor.backend.active_providers||[]
   return <section className="panel monitoring-diagnostics">
     <div className="toolbar"><strong>{monitor.backend.model||monitor.backend.backend} · {providers.includes('CUDAExecutionProvider')?'NVIDIA CUDA':providers.join(', ')}</strong>
       <span className="chip">{monitor.lossless?'ALL FRAMES':'LATEST / SAMPLING'}</span>
+      {t.reid_enabled!==undefined&&<span className="chip">{t.reid_enabled?'ByteTrack + Re-ID':'ByteTrack only'}</span>}
       <span>Video: {typeof monitor.source_info?.reported_fps==='number'?monitor.source_info.reported_fps.toFixed(2):'N/A'} FPS</span>
     </div>
     <p>AI đã xử lý <strong>{q.processed_frames??0}/{q.received_frames??0}</strong> frame đã đọc · Bỏ do quá tải: <strong>{q.dropped_frames??0}</strong> · Bỏ theo sampling: <strong>{q.skipped_frames??0}</strong> · Đang đợi: {q.queue_backlog??0}</p>
+    {t.total_unique_ids!==undefined&&<p>Theo dõi ID: Đang hoạt động <strong>{t.active_tracks??0}</strong> · Bộ nhớ vật cản (Gallery): <strong>{t.gallery_size??0}</strong> · Tổng ID phiên: <strong>{t.total_unique_ids??0}</strong> · ID kế tiếp: <strong>#{t.next_track_id??1}</strong> · Re-ID: <strong className="good">{t.reidentified_count??0}</strong> · Chống đổi ID: <strong>{t.swap_corrections??0}</strong> · Cắt cảnh: <strong>{t.scene_cuts??0}</strong></p>}
     {monitor.backend.warning&&<p className="warning">{monitor.backend.warning}</p>}
     {providers.length===1&&providers[0]==='CPUExecutionProvider'&&<p className="warning">Đang dùng CPU. Chọn Auto hoặc NVIDIA GPU trước khi Start để tận dụng CUDA nếu có.</p>}
     <small className="muted">BBox đầu/mũ là detection của frame hiện tại; trạng thái người được ổn định qua voting. Khi không phát hiện đầu/mũ, hệ thống không vẽ bbox giả.</small>

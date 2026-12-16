@@ -1,0 +1,74 @@
+{
+  "video": "D:\\IOT\\results\\predictions\\video_sources\\demo_val.mp4",
+  "split": "val",
+  "fps": 15.0,
+  "size": [
+    416,
+    416
+  ],
+  "max_zoom": 1.1,
+  "frames_per_image": 15,
+  "total_frames": 75,
+  "segments": [
+    {
+      "image": "D:\\IOT\\data\\curated\\v1\\valid\\images\\BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.jpg",
+      "label": "D:\\IOT\\data\\curated\\v1\\valid\\labels\\BikesHelmets140_png_jpg.rf.c6f315f5bc81a0edcfe1559c93a5d225.txt",
+      "start_frame": 0,
+      "frames": 15,
+      "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 416,
+        "height": 416
+      }
+    },
+    {
+      "image": "D:\\IOT\\data\\curated\\v1\\valid\\images\\BikesHelmets596_png_jpg.rf.840e2ed61294e86ad2dc0a79e36de7a8.jpg",
+      "label": "D:\\IOT\\data\\curated\\v1\\valid\\labels\\BikesHelmets596_png_jpg.rf.840e2ed61294e86ad2dc0a79e36de7a8.txt",
+      "start_frame": 15,
+      "frames": 15,
+      "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 416,
+        "height": 416
+      }
+    },
+    {
+      "image": "D:\\IOT\\data\\curated\\v1\\valid\\images\\BikesHelmets661_png_jpg.rf.e5b9e41ce6348776bd3606ee98699f8a.jpg",
+      "label": "D:\\IOT\\data\\curated\\v1\\valid\\labels\\BikesHelmets661_png_jpg.rf.e5b9e41ce6348776bd3606ee98699f8a.txt",
+      "start_frame": 30,
+      "frames": 15,
+      "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 416,
+        "height": 416
+      }
+    },
+    {
+      "image": "D:\\IOT\\data\\curated\\v1\\valid\\images\\BikesHelmets519_png_jpg.rf.4cf67ffd0acc803212b8b081f11ea235.jpg",
+      "label": "D:\\IOT\\data\\curated\\v1\\valid\\labels\\BikesHelmets519_png_jpg.rf.4cf67ffd0acc803212b8b081f11ea235.txt",
+      "start_frame": 45,
+      "frames": 15,
+      "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 416,
+        "height": 416
+      }
+    },
+    {
+      "image": "D:\\IOT\\data\\curated\\v1\\valid\\images\\BikesHelmets312_png_jpg.rf.926959009bdc95c8793b7be897d85246.jpg",
+      "label": "D:\\IOT\\data\\curated\\v1\\valid\\labels\\BikesHelmets312_png_jpg.rf.926959009bdc95c8793b7be897d85246.txt",
+      "start_frame": 60,
+      "frames": 15,
+      "placement": {
+        "left": 0,
+        "top": 0,
+        "width": 416,
+        "height": 416
+      }
+    }
+  ]
+}

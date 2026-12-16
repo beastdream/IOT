@@ -1,0 +1,27 @@
+experiment_name: A_baseline
+data: D:\IOT\configs\data.curated.v1.yaml
+model: yolo11n.pt
+imgsz: 416
+epochs: 100
+patience: 20
+seed: 42
+deterministic: true
+device: '0'
+workers: 0
+cache: false
+pretrained: true
+batch: 4
+smoke_epochs: 2
+smoke_fraction: 0.02
+batch_strategy: Explicit fixed batch 4.
+fraction: 1.0
+output: D:\IOT\results\experiments\A_baseline
+experiment_type: baseline
+cli_overrides:
+  batch: '4'
+  workers: 0
+augmentation_policy: Baseline uses Ultralytics framework-default training augmentation
+  for the installed version.
+test_status: LOCKED
+validation_scope: Full VALID split
+dataset_fingerprint: 21aaddca0ce81e712810f849a838d54593bdc6d54b8f92d271454047495f745a

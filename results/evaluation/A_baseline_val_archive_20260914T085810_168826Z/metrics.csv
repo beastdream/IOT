@@ -1,0 +1,4 @@
+scope,class_id,class_name,precision,recall,mAP50,mAP50-95
+overall,,All,0.0,0.0,0.0,0.0
+class,0,With Helmet,0.0,0.0,0.0,0.0
+class,1,Without Helmet,0.0,0.0,0.0,0.0

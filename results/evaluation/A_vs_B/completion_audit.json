@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "validation_images": 127,
+  "ground_truth_objects": 300,
+  "recovery_rows": 50,
+  "metric_rows": 12,
+  "example_images": 12,
+  "checkpoint_and_training_artifact_immutability": "PASS",
+  "validation_image_and_label_hashes": "PASS",
+  "required_artifacts": {
+    "comparison_metrics.csv": "5d09d57b78dce38ca54ce185572a94a7a9c1c91885a4eb10f75c14d093d916e8",
+    "comparison_metrics.json": "f769f949bf8d33e70caffa4a4a379d82c1395c541eab7561d30ebfd26f7ca84f",
+    "without_helmet_recovery.csv": "d145da07e10205decbb3ae20b1852d8c785fbe4e3cad1d177381653cd3201dfa",
+    "object_transitions.csv": "59422d7cb6b5f48e4e40b83157f49f524b97a92544844bebf34760d563756839",
+    "false_positive_transitions.json": "77408db29ae3fd6489cf910c6c630e29b13fd395af61198619b936f0bdc8ad68",
+    "transition_summary.json": "3636f2b062b0e5b366d9247797bd16bd063418d0bb3a4d09d7fb7e50710e35b4",
+    "training_comparison.json": "3af0c7588137c520b82dd9ddddb5310e900f1502ff75df3c838ea5194d9d915b",
+    "training_curves.png": "f435fa39fe1d797be2392bad5d19afa1fc14a05352970cdd3f9fdf92b04381a2",
+    "A_vs_B_report.md": "c34bed0f6e7988634ef3eb4285607525eee74e3e4375ef57b583dee9a9d22785",
+    "provenance.json": "7f3979fe09ae23b20ebe4d9a717967c264e3b69976ba9ab44fede17d51be5893",
+    "model_decision.json": "cd78aeb4af71c540865a694d0d70b57462244d27d2f5350b8cc5d944ca49c769",
+    "comparison_status.json": "fb4ac81154594fb73387726d47ad561778c5de6a365597fbce775f7c33d2a1d0",
+    "A_metrics.json": "95c64a4768fa3c46cac3c270f3760469535d52e6faa4cf8d88245e629e4d5371",
+    "B_metrics.json": "5bfe8ea91e57857005dfe1573e4fb39de7f9ebacf9f9838fb7d6349321f2f072",
+    "A_validation_predictions.json": "80facebc281ba9110491f60c58204279bb2f855e32b84df24ac43a41cbdc2915",
+    "B_validation_predictions.json": "a06101ee92cdb32cc7b37ed980b62ec0d18d0c4154bf95182e5aaaa915711418",
+    "new_false_positive_examples/manifest.json": "0fdcd8c4098812a5e1a481272fd109522cbacc3d748723dbf932c0e4fb91851b"
+  },
+  "analysis_source_sha256": "39bb73a176dc6361a7eb32b9fecbf607b0bee59f64738b68ebcbb3e15cde862f",
+  "tests": "233 passed before report expansion; 19 comparison tests passed after report expansion",
+  "training_executed": false,
+  "test_status": "LOCKED / NOT USED"
+}
