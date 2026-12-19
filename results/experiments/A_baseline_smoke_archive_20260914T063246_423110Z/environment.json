@@ -1,0 +1,21 @@
+{
+  "python_version": "3.11.9",
+  "torch_version": "2.13.0+cu126",
+  "ultralytics_version": "8.4.128",
+  "cuda_available": true,
+  "cuda_version": "12.6",
+  "gpu_count": 1,
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce GTX 1650",
+      "memory_bytes": 4294639616
+    }
+  ],
+  "gpu_name": "NVIDIA GeForce GTX 1650",
+  "device": "0",
+  "device_message": "Using the current CUDA device.",
+  "auto_batch_supported": true,
+  "fraction_supported": true,
+  "model_checkpoint": "yolo11n.pt"
+}

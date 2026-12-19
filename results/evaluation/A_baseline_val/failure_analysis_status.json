@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "test_status": "LOCKED / NOT USED",
+  "validation_images": 127,
+  "samples": 20,
+  "immutability": {
+    "raw": "PASS",
+    "curated": "PASS",
+    "training_artifacts": "PASS",
+    "test_status": "LOCKED / NOT USED"
+  }
+}

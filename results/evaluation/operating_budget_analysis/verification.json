@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "saved_metric_rows_verified": 6030,
+  "policy_optima_verified": 6,
+  "pareto_groups_verified": 8,
+  "source_hashes_unchanged": true,
+  "frozen_policy_verified": true,
+  "matched_cost_selections_verified": 3,
+  "residual_objects_verified": 50,
+  "required_artifacts": [
+    "operating_policy.yaml",
+    "policy_results.csv",
+    "policy_results.json",
+    "pareto_operating_points.csv",
+    "operating_budget_report.md",
+    "reproducibility.json"
+  ],
+  "test_status": "LOCKED / NOT USED"
+}

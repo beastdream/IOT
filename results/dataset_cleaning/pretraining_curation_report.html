@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PRE-TRAINING CURATION SANITY CHECK</title>
+    <style>body{font:16px/1.5 system-ui;max-width:1250px;margin:auto;padding:24px;background:#f4f6f8}article{background:white;border:1px solid #ccd3dc;padding:16px;margin:16px 0}img{max-width:100%}pre,p{overflow-wrap:anywhere;white-space:pre-wrap}.warning{color:#a33200}</style>
+  </head>
+  <body>
+    <h1>PRE-TRAINING CURATION SANITY CHECK</h1>
+    <p>No decisions or datasets were changed. Review direction independently of numeric integrity.</p>
+    <pre>{
+  &quot;total_p0_decisions&quot;: 27,
+  &quot;unique_exclusions&quot;: 27,
+  &quot;exclusion_by_split&quot;: {
+    &quot;train&quot;: 27,
+    &quot;valid&quot;: 0,
+    &quot;test&quot;: 0
+  },
+  &quot;policy_ok&quot;: 27,
+  &quot;policy_mismatch&quot;: 0,
+  &quot;needs_review&quot;: 0,
+  &quot;evidence_rows&quot;: 27,
+  &quot;mismatch_review_ids&quot;: [],
+  &quot;count_definition&quot;: &quot;Counts are unique excluded images. policy_mismatch counts reversed directions; needs_review counts unresolved evidence, so these counts can overlap.&quot;,
+  &quot;status&quot;: &quot;PASS&quot;,
+  &quot;raw_immutability&quot;: &quot;PASS&quot;,
+  &quot;curated_fingerprint_unchanged&quot;: &quot;PASS&quot;,
+  &quot;curated_dataset_modified&quot;: false
+}</pre>
+    <section>
+      <h2>TEST EXCLUSIONS</h2>
+    </section>
+    <section>
+      <h2>POLICY MISMATCHES</h2>
+    </section>
+    <section>
+      <h2>ALL EXCLUSIONS</h2>
+      <article>
+        <h3>P0_f986002fc8ce739a</h3>
+        <p>EXCLUDED: train/images/BikesHelmets233_png_jpg.rf.5b2da0edd73018519305cfa359143d64.jpg
+RETAINED: test/images/BikesHelmets18_png_jpg.rf.773c51459f0ed3f9f9af9727180c3956.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_A_EXCLUDE_B | Notes: Confirmed same scene/image; preserve TEST over TRAIN.</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_f986002fc8ce739a --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_4f8a3250029bea8c</h3>
+        <p>EXCLUDED: train/images/BikesHelmets233_png_jpg.rf.6c249ba8392d6609fc5e2fa7b57271cb.jpg
+RETAINED: test/images/BikesHelmets18_png_jpg.rf.773c51459f0ed3f9f9af9727180c3956.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_A_EXCLUDE_B | Notes: Confirmed same scene/image; preserve TEST over TRAIN.</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_4f8a3250029bea8c --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_9a40316a107e59ff</h3>
+        <p>EXCLUDED: train/images/BikesHelmets233_png_jpg.rf.72a007dd5fc8dd55017e785547cd638e.jpg
+RETAINED: test/images/BikesHelmets18_png_jpg.rf.773c51459f0ed3f9f9af9727180c3956.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_A_EXCLUDE_B | Notes: Confirmed same scene/image; preserve TEST over TRAIN.</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_9a40316a107e59ff --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_2de7a2539e9877a6</h3>
+        <p>EXCLUDED: train/images/BikesHelmets290_png_jpg.rf.9201ae435fc1b802b36144dc46bf1363.jpg
+RETAINED: valid/images/BikesHelmets501_png_jpg.rf.c9a5e4e18b8b5232c3c9b081dc2f7ac3.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_2de7a2539e9877a6 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_7d036f5d7b3acdcf</h3>
+        <p>EXCLUDED: train/images/BikesHelmets290_png_jpg.rf.b48476dc4c21251a531388cb84f9c13e.jpg
+RETAINED: valid/images/BikesHelmets501_png_jpg.rf.c9a5e4e18b8b5232c3c9b081dc2f7ac3.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_7d036f5d7b3acdcf --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_1cbbe898ccc89cb2</h3>
+        <p>EXCLUDED: train/images/BikesHelmets290_png_jpg.rf.ca845d7ccf5b4bf196cf462f11a6f61f.jpg
+RETAINED: valid/images/BikesHelmets501_png_jpg.rf.c9a5e4e18b8b5232c3c9b081dc2f7ac3.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_1cbbe898ccc89cb2 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_7976e447eee959b6</h3>
+        <p>EXCLUDED: train/images/BikesHelmets328_png_jpg.rf.04dc8322891b3a95bdd12548e28b659e.jpg
+RETAINED: test/images/BikesHelmets296_png_jpg.rf.9528b3be57a22a251e43fc5a2234e073.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_A_EXCLUDE_B | Notes: Confirmed same scene/image; preserve TEST over TRAIN.</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_7976e447eee959b6 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_51188fc8f0345042</h3>
+        <p>EXCLUDED: train/images/BikesHelmets328_png_jpg.rf.c920baea3e8f09b8bf53487820418a2f.jpg
+RETAINED: test/images/BikesHelmets296_png_jpg.rf.9528b3be57a22a251e43fc5a2234e073.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_A_EXCLUDE_B | Notes: ACCET</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_51188fc8f0345042 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_f032b19e62f06cf4</h3>
+        <p>EXCLUDED: train/images/BikesHelmets328_png_jpg.rf.f3694748f98d07c7592e6819c74bdd49.jpg
+RETAINED: test/images/BikesHelmets296_png_jpg.rf.9528b3be57a22a251e43fc5a2234e073.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_A_EXCLUDE_B | Notes: SAVE</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_f032b19e62f06cf4 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_9018a29c7402b033</h3>
+        <p>EXCLUDED: train/images/BikesHelmets336_png_jpg.rf.0e8d2cf9ea9c442b54814ed9beb93283.jpg
+RETAINED: valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_9018a29c7402b033 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_4cf013e48bbfbba3</h3>
+        <p>EXCLUDED: train/images/BikesHelmets336_png_jpg.rf.878d92a44965591d785c273b2ef717a9.jpg
+RETAINED: valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_4cf013e48bbfbba3 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_8467ee6bfdd03f96</h3>
+        <p>EXCLUDED: train/images/BikesHelmets336_png_jpg.rf.e58dce01d72457e2789c2ce8c2b6f2e3.jpg
+RETAINED: valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_8467ee6bfdd03f96 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_d4f32984c9b3ba49</h3>
+        <p>EXCLUDED: train/images/BikesHelmets45_png_jpg.rf.b455c2d34e9481265279a8c90cb96b73.jpg
+RETAINED: valid/images/BikesHelmets723_png_jpg.rf.6ec537d3e6de98f83ef140765d6be1f5.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_d4f32984c9b3ba49 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_cdd2fbce240e60e3</h3>
+        <p>EXCLUDED: train/images/BikesHelmets45_png_jpg.rf.b67b247754f58cda0e7c0733273b730b.jpg
+RETAINED: valid/images/BikesHelmets723_png_jpg.rf.6ec537d3e6de98f83ef140765d6be1f5.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_cdd2fbce240e60e3 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_76cd82580db3d686</h3>
+        <p>EXCLUDED: train/images/BikesHelmets45_png_jpg.rf.eb44c6efe2927e656aeb4a9aacaf9131.jpg
+RETAINED: valid/images/BikesHelmets723_png_jpg.rf.6ec537d3e6de98f83ef140765d6be1f5.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_76cd82580db3d686 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_bc711b47fa2e0ad4</h3>
+        <p>EXCLUDED: train/images/BikesHelmets558_png_jpg.rf.199180cff5403403d3f388c5b585e66c.jpg
+RETAINED: valid/images/BikesHelmets8_png_jpg.rf.0661f7878e84cb7da479b4649c51c246.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_bc711b47fa2e0ad4 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_43b7794eadf1a3a6</h3>
+        <p>EXCLUDED: train/images/BikesHelmets558_png_jpg.rf.c11945366fbfa6981d56aef8f9bbd09a.jpg
+RETAINED: valid/images/BikesHelmets8_png_jpg.rf.0661f7878e84cb7da479b4649c51c246.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_43b7794eadf1a3a6 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_8aa6548a872cebb2</h3>
+        <p>EXCLUDED: train/images/BikesHelmets558_png_jpg.rf.c3d3f3a1cf41ec58068e0939cc7f4619.jpg
+RETAINED: valid/images/BikesHelmets8_png_jpg.rf.0661f7878e84cb7da479b4649c51c246.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_8aa6548a872cebb2 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_cc62659c320966a5</h3>
+        <p>EXCLUDED: train/images/BikesHelmets648_png_jpg.rf.14123bb4b59d60fb3a61570062059f61.jpg
+RETAINED: valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_cc62659c320966a5 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_2db4db8aeee14ba7</h3>
+        <p>EXCLUDED: train/images/BikesHelmets648_png_jpg.rf.e3bee6f3ff000a1b884d1971a80fbfa2.jpg
+RETAINED: valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_2db4db8aeee14ba7 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_d6175ab7870912de</h3>
+        <p>EXCLUDED: train/images/BikesHelmets648_png_jpg.rf.fe3bbcb942e37b66d902d516df3c3070.jpg
+RETAINED: valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_d6175ab7870912de --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_4f453c0820d75267</h3>
+        <p>EXCLUDED: train/images/BikesHelmets693_png_jpg.rf.7963d3b50e8f3f0739289eaed5d1fb97.jpg
+RETAINED: valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_4f453c0820d75267 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_9d2ed41b5858f550</h3>
+        <p>EXCLUDED: train/images/BikesHelmets693_png_jpg.rf.b46f0ea8a9f65c302738cc6d1ef57448.jpg
+RETAINED: valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_9d2ed41b5858f550 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_2988db2502010017</h3>
+        <p>EXCLUDED: train/images/BikesHelmets693_png_jpg.rf.ba5f432b1886c5545aa5fd8f58affadb.jpg
+RETAINED: valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_2988db2502010017 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_e9d070594b6c4341</h3>
+        <p>EXCLUDED: train/images/BikesHelmets97_png_jpg.rf.1235dee8d7e479b6f852bd6896fb3c2c.jpg
+RETAINED: valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_e9d070594b6c4341 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_952928526d4ed2f9</h3>
+        <p>EXCLUDED: train/images/BikesHelmets97_png_jpg.rf.d3aaa3c27ece95da4eaf4d6535000dde.jpg
+RETAINED: valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_952928526d4ed2f9 --open-image</pre>
+      </article>
+      <article>
+        <h3>P0_25a601f2861fd1d6</h3>
+        <p>EXCLUDED: train/images/BikesHelmets97_png_jpg.rf.d6c99c073f8a997cdb550a29b07321e5.jpg
+RETAINED: valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg</p>
+        <p class="warning">OK / OK — Excluded lower-priority split; direction follows test &gt; valid &gt; train.</p>
+        <p>Decision: KEEP_B_EXCLUDE_A | Notes: (empty)</p>
+        <pre>.venv\Scripts\python.exe scripts/review_cleaning_cases.py --review-id P0_25a601f2861fd1d6 --open-image</pre>
+      </article>
+    </section>
+  </body>
+</html>

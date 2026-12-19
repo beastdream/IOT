@@ -1,0 +1,380 @@
+import asyncio
+import csv
+import io
+import json
+import os
+import secrets
+import time
+from contextlib import asynccontextmanager
+from pathlib import Path
+from typing import Literal
+from uuid import uuid4
+import cv2
+from fastapi import FastAPI,Depends,HTTPException,UploadFile,File,Request,WebSocket,WebSocketDisconnect,Query
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse,FileResponse,Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel,Field,model_validator
+from .core.config import ROOT,DATA,MODEL_DIR,Settings,load_settings,save_settings
+from .database.store import Store
+from .inference.engine import CudaUnavailableError
+from .metrics.monitor import PerformanceMonitor
+from .workers.runtime import Runtime
+from .workers.benchmark import BenchmarkEngine
+from .services.delivery import DeliveryWorkers
+from .capture.manager import probe
+
+class CameraInput(BaseModel):
+    name: str=Field(min_length=1,max_length=100)
+    location: str=Field('',max_length=200)
+    kind: Literal['webcam','stream','file']
+    source: str | int
+
+    @model_validator(mode='after')
+    def source_validation(self):
+        if self.kind=='webcam':
+            if not isinstance(self.source,int) or not 0<=self.source<=16: raise ValueError('Webcam index must be 0–16')
+        elif self.kind=='stream':
+            if not isinstance(self.source,str) or not self.source.startswith(('rtsp://','rtsps://','http://','https://')): raise ValueError('Unsupported stream URL')
+        else:
+            path=Path(str(self.source)).resolve()
+            if path.suffix.lower() not in {'.mp4','.avi','.mkv','.mov'} or not path.is_file(): raise ValueError('Select an existing video file')
+            self.source=str(path)
+        return self
+
+class StartInput(BaseModel):
+    camera_id: str
+    mode: Literal['realtime','playback','analysis']='realtime'
+
+class BenchmarkVariant(BaseModel):
+    scheduler: Literal['fifo','latest']='fifo'
+    tracking: bool=True
+    temporal: bool=True
+    adaptive: bool=False
+    @model_validator(mode='after')
+    def valid_ablation(self):
+        if self.temporal and not self.tracking: raise ValueError('Temporal voting requires persistent person tracking')
+        if self.adaptive and self.scheduler=='fifo': raise ValueError('FIFO full analysis must remain lossless; adaptive applies to latest playback')
+        return self
+
+class BenchmarkInput(BaseModel):
+    camera_id: str
+    models: list[str]=Field(default_factory=lambda:['best_o2m.onnx','best_o2o.onnx'],min_length=1,max_length=5)
+    provider: Literal['CPUExecutionProvider','CUDAExecutionProvider']='CPUExecutionProvider'
+    warmup: int=Field(3,ge=0,le=100)
+    frames: int=Field(100,ge=1,le=10000)
+    variants: list[BenchmarkVariant]=Field(default_factory=lambda:[BenchmarkVariant()],min_length=1,max_length=12)
+
+def get_state(request: Request): return request.app.state
+
+def authorized(request: Request):
+    expected=os.getenv('SHSMS_API_TOKEN','')
+    token=request.headers.get('Authorization','').removeprefix('Bearer ')
+    cookie=request.cookies.get('shsms_session','')
+    if not expected or not (secure_match(expected,token) or secure_match(expected,cookie)):
+        raise HTTPException(401,'Configure SHSMS_API_TOKEN in .env and authenticate')
+
+def secure_match(expected,provided): return secrets.compare_digest(expected.encode('utf-8'),provided.encode('utf-8'))
+
+@asynccontextmanager
+async def lifespan(app):
+    app.state.settings=load_settings()
+    app.state.store=Store(DATA/'shsms.sqlite3')
+    app.state.metrics=PerformanceMonitor()
+    getter=lambda:app.state.settings
+    app.state.runtime=Runtime(app.state.store,app.state.metrics,getter)
+    app.state.deliveries=DeliveryWorkers(app.state.store,DATA,app.state.metrics,getter,app.state.runtime.status)
+    def retain_or_purge(event):
+        if any(d['destination']=='supabase' and d['state']=='SUCCESS' for d in event.get('deliveries',[])):
+            service=app.state.deliveries.services['supabase']
+            if not getter().supabase_enabled or not service.configured(): return False
+            service.purge(event)
+        return True
+    app.state.runtime.retention_callback=retain_or_purge
+    app.state.benchmark=BenchmarkEngine(app.state.runtime,app.state.store,getter)
+    app.state.deliveries.start()
+    try: yield
+    finally:
+        await asyncio.to_thread(app.state.benchmark.close)
+        await asyncio.to_thread(app.state.runtime.close)
+        await asyncio.to_thread(app.state.deliveries.close)
+        app.state.store.close()
+
+app=FastAPI(title='Smart Helmet Safety Monitoring System',version='0.1.0',lifespan=lifespan)
+app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],
+                   allow_credentials=True,allow_methods=['GET','POST','PUT','DELETE'],allow_headers=['Authorization','Content-Type'])
+
+@app.middleware('http')
+async def protect_cookie_requests(request,call_next):
+    # SameSite cookies support MJPEG/WS. Mutations from foreign origins are rejected.
+    origin=request.headers.get('origin')
+    if request.method=='POST' and request.url.path=='/api/videos/upload':
+        length=request.headers.get('content-length')
+        if length is None: return Response('Content-Length required for bounded video uploads',411)
+        try:
+            if int(length)>1024*1024*1024+128*1024: return Response('Video limit is 1 GiB',413)
+        except ValueError: return Response('Invalid Content-Length',400)
+    if request.method in {'POST','PUT','DELETE','PATCH'} and origin:
+        allowed={'http://localhost:5173','http://127.0.0.1:5173',str(request.base_url).rstrip('/')}
+        if origin not in allowed: return Response('Origin denied',403)
+    return await call_next(request)
+
+@app.get('/api/health')
+def health(): return {'status':'ok','version':'0.1.0'}
+
+@app.get('/api/auth/session')
+def session_status(request:Request):
+    expected=os.getenv('SHSMS_API_TOKEN','')
+    return {'authenticated':bool(expected and secure_match(expected,request.cookies.get('shsms_session',''))),
+            'configured':bool(expected)}
+
+@app.post('/api/auth/session',dependencies=[Depends(authorized)])
+def login(request:Request):
+    response=Response(status_code=204)
+    response.set_cookie('shsms_session',os.environ['SHSMS_API_TOKEN'],httponly=True,samesite='strict',secure=request.url.scheme=='https',max_age=28800)
+    return response
+
+@app.get('/api/system/status',dependencies=[Depends(authorized)])
+def system(s=Depends(get_state)):
+    return dict(monitor=s.runtime.status(),services=s.deliveries.states,devices=s.deliveries.services['mqtt'].status(),
+                benchmark={'state':s.benchmark.state,'error':s.benchmark.error},scope_verification=s.settings.scope_verification)
+
+@app.get('/api/models',dependencies=[Depends(authorized)])
+def models():
+    import onnx
+    output=[]
+    for path in MODEL_DIR.glob('*'):
+        if path.suffix=='.onnx':
+            model=onnx.load(str(path),load_external_data=False)
+            output.append(dict(name=path.name,size_bytes=path.stat().st_size,metadata={x.key:x.value for x in model.metadata_props},
+                outputs=[dict(name=x.name,shape=[d.dim_value or d.dim_param for d in x.type.tensor_type.shape.dim]) for x in model.graph.output]))
+        elif path.suffix=='.pt': output.append(dict(name=path.name,size_bytes=path.stat().st_size))
+    return output
+
+def public_camera(camera):
+    # Stream credentials are never returned to dashboard or logs.
+    result=camera.copy()
+    if result['kind']=='stream':
+        from urllib.parse import urlsplit,urlunsplit
+        parsed=urlsplit(result['source'])
+        host=parsed.hostname or ''
+        result['source']=urlunsplit((parsed.scheme,host+(':'+str(parsed.port) if parsed.port else ''),parsed.path,'',''))
+    return result
+
+@app.get('/api/cameras',dependencies=[Depends(authorized)])
+def cameras(page:int|None=Query(None,ge=1),limit:int=Query(10,ge=1,le=100),search:str|None=None,s=Depends(get_state)):
+    if page is None and not search:
+        return [public_camera(c) for c in s.store.cameras()]
+    res=s.store.list_cameras(page=page or 1,limit=limit,search=search)
+    res['items']=[public_camera(c) for c in res['items']]
+    return res
+
+@app.post('/api/cameras',dependencies=[Depends(authorized)])
+def add_camera(camera:CameraInput,s=Depends(get_state)): return public_camera(s.store.save_camera(camera.model_dump()))
+
+@app.delete('/api/cameras/{camera_id}',dependencies=[Depends(authorized)])
+def delete_camera(camera_id:str,s=Depends(get_state)):
+    if s.runtime.camera and s.runtime.camera['id']==camera_id and s.runtime.state in {'RUNNING','PAUSED'}: raise HTTPException(409,'Stop this camera first')
+    s.store.delete_camera(camera_id); return {'deleted':True}
+
+@app.post('/api/cameras/{camera_id}/reset-track-id',dependencies=[Depends(authorized)])
+def reset_camera_track_id(camera_id:str,s=Depends(get_state)):
+    if not s.store.camera(camera_id): raise HTTPException(404,'Camera not found')
+    if s.runtime.camera and s.runtime.camera['id']==camera_id and s.runtime.state in {'RUNNING','PAUSED'}: raise HTTPException(409,'Stop this camera before resetting Track ID counter')
+    s.store.reset_track_id(camera_id)
+    return {'camera_id':camera_id,'next_track_id':1}
+
+@app.post('/api/cameras/test',dependencies=[Depends(authorized)])
+def camera_test(camera:CameraInput): return probe(camera.source,camera.kind=='file')
+
+@app.get('/api/cameras/webcams',dependencies=[Depends(authorized)])
+def webcams(): return [dict(index=i,**probe(i)) for i in range(5)]
+
+@app.post('/api/videos/upload',dependencies=[Depends(authorized)])
+async def upload(file:UploadFile=File(...),s=Depends(get_state)):
+    suffix=Path(file.filename or '').suffix.lower()
+    if suffix not in {'.mp4','.avi','.mkv','.mov'}: raise HTTPException(422,'Unsupported video extension')
+    directory=DATA/'uploads'; directory.mkdir(exist_ok=True)
+    path=directory/(str(uuid4())+suffix)
+    size=0
+    try:
+        with path.open('wb') as output:
+            while chunk:=await file.read(1024*1024):
+                size+=len(chunk)
+                if size>1024*1024*1024: raise HTTPException(413,'Video limit is 1 GiB')
+                await asyncio.to_thread(output.write,chunk)
+        result=await asyncio.to_thread(probe,str(path),True)
+        if not result['connected']: raise HTTPException(422,'Not a readable video')
+        return public_camera(s.store.save_camera(dict(name=Path(file.filename).stem[:100],location='',kind='file',source=str(path))))
+    except Exception:
+        path.unlink(missing_ok=True); raise
+    finally: await file.close()
+
+@app.post('/api/monitor/start',dependencies=[Depends(authorized)])
+def start(body:StartInput,s=Depends(get_state)):
+    camera=s.store.camera(body.camera_id)
+    if not camera: raise HTTPException(404,'Camera not found')
+    if camera['kind']!='file' and body.mode!='realtime': raise HTTPException(422,'Playback/analysis require file input')
+    try: return s.runtime.start(camera,body.mode)
+    except CudaUnavailableError as exc:
+        raise HTTPException(503,str(exc)) from None
+    except (ValueError,RuntimeError,FileNotFoundError) as exc: raise HTTPException(409,str(exc)) from None
+    except Exception as exc:
+        s.store.log('ERROR','Model initialization failed: '+type(exc).__name__)
+        raise HTTPException(422,'Model initialization failed; check execution provider, file and class mapping') from None
+
+@app.post('/api/monitor/stop',dependencies=[Depends(authorized)])
+def stop(s=Depends(get_state)): return s.runtime.stop()
+
+@app.post('/api/monitor/pause',dependencies=[Depends(authorized)])
+def pause(s=Depends(get_state)):
+    with s.runtime.operation_lock:
+        if s.runtime.state!='RUNNING': raise HTTPException(409,'Monitor is not running')
+        s.runtime.pause.clear(); s.runtime.state='PAUSED'; s.metrics.mark_pause(); return s.runtime.status()
+
+@app.post('/api/monitor/resume',dependencies=[Depends(authorized)])
+def resume(s=Depends(get_state)):
+    with s.runtime.operation_lock:
+        if s.runtime.state!='PAUSED': raise HTTPException(409,'Monitor is not paused')
+        s.metrics.mark_resume(); s.runtime.pause.set(); s.runtime.state='RUNNING'; return s.runtime.status()
+
+@app.get('/api/monitor/status',dependencies=[Depends(authorized)])
+def status(s=Depends(get_state)): return s.runtime.status()
+
+@app.get('/api/metrics',dependencies=[Depends(authorized)])
+def metrics(s=Depends(get_state)): return s.metrics.snapshot()
+
+@app.post('/api/metrics/reset',dependencies=[Depends(authorized)])
+def reset_metrics(s=Depends(get_state)):
+    s.metrics.reset_samples()
+    return s.metrics.snapshot()
+
+@app.get('/api/metrics/export',dependencies=[Depends(authorized)])
+def metric_csv(s=Depends(get_state)):
+    rows=s.metrics.snapshot()['history']
+    buffer=io.StringIO()
+    keys=sorted({k for r in rows for k in r})
+    writer=csv.DictWriter(buffer,fieldnames=keys); writer.writeheader(); writer.writerows(rows)
+    return Response(buffer.getvalue(),media_type='text/csv',headers={'Content-Disposition':'attachment; filename=metrics.csv'})
+
+@app.get('/api/violations',dependencies=[Depends(authorized)])
+def violations(page:int=Query(1,ge=1),limit:int=Query(25,ge=1,le=100),camera:str|None=None,kind:str|None=None,
+               mode:str|None='LIVE',search:str|None=None,start:str|None=None,end:str|None=None,s=Depends(get_state)):
+    return s.store.list_events(page,limit,camera,kind,mode,search,start,end)
+
+@app.get('/api/violations/{event_id}',dependencies=[Depends(authorized)])
+def violation(event_id:str,s=Depends(get_state)):
+    event=s.store.get_event(event_id)
+    if not event: raise HTTPException(404,'Event not found')
+    return event
+
+@app.get('/api/statistics/violations',dependencies=[Depends(authorized)])
+def violation_statistics(mode:Literal['LIVE','SIMULATION']='LIVE',s=Depends(get_state)):
+    return s.store.violation_summary(mode)
+
+@app.post('/api/violations/{event_id}/acknowledge',dependencies=[Depends(authorized)])
+def acknowledge(event_id:str,false_alarm:bool=False,s=Depends(get_state)):
+    if not s.store.acknowledge(event_id,false_alarm): raise HTTPException(404,'Event not found')
+    return {'acknowledged':True}
+
+@app.post('/api/violations/{event_id}/retry',dependencies=[Depends(authorized)])
+def retry(event_id:str,s=Depends(get_state)): return {'retried':s.store.retry(event_id)}
+
+@app.get('/api/violations/{event_id}/signed-url',dependencies=[Depends(authorized)])
+def signed_evidence_url(event_id:str,s=Depends(get_state)):
+    event=s.store.get_event(event_id)
+    path=event.get('evidence',{}).get('external') if event else None
+    service=s.deliveries.services['supabase']
+    if not path or not service.configured(): raise HTTPException(404,'Cloud evidence not available')
+    try: return {'url':service.signed_url(path),'expires_in':300}
+    except Exception: raise HTTPException(502,'Cannot create signed evidence URL') from None
+
+@app.get('/api/evidence/{event_id}/{kind}',dependencies=[Depends(authorized)])
+def evidence(event_id:str,kind:Literal['original','annotated','person','external'],s=Depends(get_state)):
+    event=s.store.get_event(event_id)
+    path=event.get('evidence',{}).get(kind) if event else None
+    if not path or not (DATA/path).is_file(): raise HTTPException(404,'Evidence unavailable')
+    resolved=(DATA/path).resolve()
+    if not resolved.is_relative_to(DATA/'evidence'): raise HTTPException(403,'Invalid evidence path')
+    return FileResponse(resolved,media_type='image/jpeg')
+
+@app.get('/api/settings',dependencies=[Depends(authorized)])
+def settings(s=Depends(get_state)): return s.settings
+
+@app.put('/api/settings',dependencies=[Depends(authorized)])
+def update_settings(body:Settings,s=Depends(get_state)):
+    with s.runtime.operation_lock:
+        if s.runtime.state in {'RUNNING','PAUSED'} or s.runtime.busy_benchmark: raise HTTPException(409,'Stop processing before changing settings')
+        save_settings(body); s.settings=body
+    return body
+
+@app.post('/api/benchmark/start',dependencies=[Depends(authorized)])
+def benchmark(body:BenchmarkInput,s=Depends(get_state)):
+    camera=s.store.camera(body.camera_id)
+    if not camera or camera['kind']!='file': raise HTTPException(422,'Select uploaded/file video')
+    try: return s.benchmark.start(camera['source'],body.models,body.provider,body.warmup,body.frames,[v.model_dump() for v in body.variants])
+    except ValueError as exc: raise HTTPException(409,str(exc)) from None
+
+@app.get('/api/benchmark/results',dependencies=[Depends(authorized)])
+def benchmark_results(page:int=Query(1,ge=1),limit:int=Query(10,ge=1,le=100),s=Depends(get_state)):
+    res=s.store.list_benchmarks(page=page,limit=limit)
+    return {'state':s.benchmark.state,'error':s.benchmark.error,**res}
+
+@app.post('/api/services/{name}/test',dependencies=[Depends(authorized)])
+def service_test(name:Literal['supabase','telegram','mqtt'],s=Depends(get_state)):
+    service=s.deliveries.services[name]
+    if not service.configured(): return {'status':'NOT_CONFIGURED'}
+    try:
+        result=service.test(); s.deliveries.states[name]=result; return result
+    except Exception: return {'status':'OFFLINE','error':name+' connection test failed'}
+
+@app.post('/api/services/telegram/notify-test',dependencies=[Depends(authorized)])
+def telegram_notify(s=Depends(get_state)):
+    service=s.deliveries.services['telegram']
+    if not service.configured(): raise HTTPException(409,'Telegram not configured')
+    try: service.send_message('SHSMS explicit test notification'); return {'accepted':True}
+    except Exception: raise HTTPException(502,'Telegram test delivery failed') from None
+
+@app.get('/api/logs',dependencies=[Depends(authorized)])
+def logs(level:str|None=None,search:str|None=None,page:int=Query(1,ge=1),limit:int=Query(25,ge=1,le=100),s=Depends(get_state)):
+    return s.store.list_logs(level=level,search=search,page=page,limit=limit)
+
+@app.get('/api/video/mjpeg',dependencies=[Depends(authorized)])
+def mjpeg(request:Request):
+    runtime=request.app.state.runtime
+    def next_frame(seq):
+        with runtime.frame_condition:
+            runtime.frame_condition.wait_for(lambda:(runtime.jpeg is not None and runtime.jpeg_seq!=seq) or runtime.shutdown.is_set(),timeout=1)
+            return runtime.jpeg_seq,runtime.jpeg
+    async def generate():
+        seq=-1
+        while not runtime.shutdown.is_set():
+            if await request.is_disconnected(): break
+            next_seq,jpeg=await asyncio.to_thread(next_frame,seq)
+            if jpeg is None or next_seq==seq: continue
+            seq=next_seq
+            runtime.metrics.tick('display_fps')
+            yield b'--frame\r\nContent-Type: image/jpeg\r\nContent-Length: '+str(len(jpeg)).encode()+b'\r\n\r\n'+jpeg+b'\r\n'
+    return StreamingResponse(generate(),media_type='multipart/x-mixed-replace; boundary=frame')
+
+@app.websocket('/ws/{channel}')
+async def websocket(websocket:WebSocket,channel:str):
+    expected=os.getenv('SHSMS_API_TOKEN','')
+    token=websocket.cookies.get('shsms_session','')
+    origin=websocket.headers.get('origin','')
+    from urllib.parse import urlsplit
+    allowed={'localhost','127.0.0.1'}
+    if not expected or not secure_match(token,expected) or channel not in {'metrics','events','status'} or (origin and urlsplit(origin).hostname not in allowed):
+        await websocket.close(code=1008); return
+    await websocket.accept()
+    s=websocket.app.state
+    try:
+        while True:
+            payload=(s.metrics.snapshot() if channel=='metrics' else s.runtime.status() if channel=='status' else s.store.list_events(limit=10))
+            await websocket.send_json(payload)
+            await asyncio.sleep(1)
+    except (WebSocketDisconnect,RuntimeError): pass
+
+dist=ROOT/'frontend'/'dist'
+if dist.exists():
+    app.mount('/',StaticFiles(directory=dist,html=True),name='dashboard')

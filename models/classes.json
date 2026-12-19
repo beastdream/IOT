@@ -1,0 +1,8 @@
+{
+  "source": "User confirmed training class mapping, 2026-11-30",
+  "names": {"0":"blue","1":"white","2":"yellow","3":"red","4":"none","5":"correct","6":"person","7":"orange","8":"wrong"},
+  "scopes": {"blue":"head","white":"head","yellow":"head","red":"head","none":"head","correct":"head","person":"person","orange":"head","wrong":"head"},
+  "scope_verification": {"none":"user_checked_ground_truth","wrong":"user_checked_ground_truth","person":"user_checked_ground_truth","correct":"unverified","blue":"unverified","white":"unverified","yellow":"unverified","red":"unverified","orange":"unverified"},
+  "head_region_fraction": 0.55,
+  "minimum_match_score": 0.55
+}

@@ -1,0 +1,19 @@
+.video-shell.monitor-player{display:flex;flex-direction:column;min-height:0;color:#e2eaf2;background:#05090e}
+.monitor-player:focus-visible{outline:2px solid #32c8ad;outline-offset:3px}
+.monitor-player .video-top{flex:0 0 auto;gap:12px}
+.monitor-player .video-top>span:first-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.monitor-player .video-viewport{position:relative;height:clamp(240px,56vh,720px);min-height:0;overflow:hidden;background:#05090e;flex:0 0 auto}
+.monitor-player .video-viewport img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;object-fit:contain;transform-origin:center;pointer-events:none;user-select:none;will-change:transform}
+.monitor-player .video-empty{height:100%;padding:20px;text-align:center}
+.monitor-player .video-viewport.can-pan{cursor:grab;touch-action:none}
+.monitor-player .video-viewport.is-dragging{cursor:grabbing}
+.monitor-player .video-view-controls{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#101b26;border-top:1px solid #253343;flex:0 0 auto;flex-wrap:wrap}
+.video-view-controls button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #364657;border-radius:6px;min-height:38px;min-width:38px;padding:8px 10px;background:#172431;color:#e2eaf2;font-size:14px}
+.video-view-controls button:hover:not(:disabled){background:#23394a}.video-view-controls button:focus-visible{outline:2px solid #32c8ad;outline-offset:2px}
+.video-view-controls output{min-width:54px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+.video-view-controls .video-pan-hint{font-size:12px;color:#8b9bad;margin-left:8px}
+.video-view-controls .video-fullscreen-toggle{margin-left:auto}
+.monitor-player .video-view-error{font-size:14px;color:#ffb5bf;background:#321c26;padding:12px}
+.monitor-player:fullscreen{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;margin:0}
+.monitor-player:fullscreen .video-viewport{height:auto;flex:1 1 0;min-height:0}
+@media(max-width:760px){.video-view-controls .video-pan-hint{display:none}.video-view-controls button span{display:none}.monitor-player .video-viewport{height:clamp(200px,45vh,480px)}}

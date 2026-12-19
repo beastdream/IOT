@@ -1,0 +1,274 @@
+{
+  "objects": 50,
+  "images": 28,
+  "categories": {
+    "LOW_CONFIDENCE": {
+      "count": 30,
+      "percentage": 60.0
+    },
+    "CLASS_CONFUSION": {
+      "count": 18,
+      "percentage": 36.0
+    },
+    "OCCLUSION_CANDIDATE": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "BLUR_CANDIDATE": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "LOW_LIGHT_CANDIDATE": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "SIDE_OR_BACK_VIEW_CANDIDATE": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "SMALL_OBJECT": {
+      "count": 30,
+      "percentage": 60.0
+    },
+    "CROWDED_SCENE": {
+      "count": 34,
+      "percentage": 68.0
+    },
+    "BACKGROUND_COMPLEXITY": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "ANNOTATION_REVIEW": {
+      "count": 0,
+      "percentage": 0.0
+    },
+    "UNKNOWN": {
+      "count": 2,
+      "percentage": 4.0
+    }
+  },
+  "sizes": {
+    "medium": 20,
+    "small": 30
+  },
+  "multiple_object_objects": 46,
+  "scene_objects": {
+    "single": 4,
+    "two": 12,
+    "three_or_more": 34
+  },
+  "manual_review_required": 50,
+  "manual_visual_confirmed": 0,
+  "category_counts_overlap": true,
+  "train_distribution": {
+    "images": 1158,
+    "image_composition": {
+      "with_helmet_only": 708,
+      "without_helmet_only": 295,
+      "both": 155
+    },
+    "objects": {
+      "With Helmet": 2009,
+      "Without Helmet": 1038
+    },
+    "without_helmet_sizes": {
+      "tiny": 11,
+      "small": 612,
+      "medium": 415,
+      "large": 0
+    },
+    "without_helmet_scene_objects": {
+      "single": 115,
+      "two": 239,
+      "three_or_more": 684
+    }
+  },
+  "validation_distribution": {
+    "images": 127,
+    "image_composition": {
+      "with_helmet_only": 74,
+      "without_helmet_only": 38,
+      "both": 15
+    },
+    "objects": {
+      "With Helmet": 185,
+      "Without Helmet": 115
+    },
+    "without_helmet_sizes": {
+      "tiny": 0,
+      "small": 64,
+      "medium": 51,
+      "large": 0
+    },
+    "without_helmet_scene_objects": {
+      "single": 20,
+      "two": 20,
+      "three_or_more": 75
+    }
+  },
+  "metrics": {
+    "overall": {
+      "precision": 0.7799361409796276,
+      "recall": 0.681433607520564,
+      "mAP50": 0.7547054629387709,
+      "mAP50-95": 0.39617514964645417
+    },
+    "per_class": {
+      "0": {
+        "class_name": "With Helmet",
+        "precision": 0.8253933162119661,
+        "recall": 0.8324324324324325,
+        "mAP50": 0.8683005802398504,
+        "mAP50-95": 0.4851359878392625
+      },
+      "1": {
+        "class_name": "Without Helmet",
+        "precision": 0.7344789657472891,
+        "recall": 0.5304347826086957,
+        "mAP50": 0.6411103456376915,
+        "mAP50-95": 0.30721431145364575
+      }
+    },
+    "model": "D:\\IOT\\results\\experiments\\A_baseline\\weights\\best.pt",
+    "checkpoint_sha256": "e8cd4e4446c4e80633befb287ed4b0e573462e8fead7b35da93cc68a7edf6669",
+    "dataset_version": "curated_v1",
+    "dataset_fingerprint": "21aaddca0ce81e712810f849a838d54593bdc6d54b8f92d271454047495f745a",
+    "validation_images": 127,
+    "test_status": "LOCKED / NOT USED",
+    "environment": {
+      "python_version": "3.11.9",
+      "torch_version": "2.13.0+cu126",
+      "ultralytics_version": "8.4.128",
+      "cuda_available": true,
+      "cuda_version": "12.6",
+      "gpu_count": 1,
+      "gpus": [
+        {
+          "index": 0,
+          "name": "NVIDIA GeForce GTX 1650",
+          "memory_bytes": 4294639616
+        }
+      ],
+      "gpu_name": "NVIDIA GeForce GTX 1650",
+      "device": "0",
+      "device_message": "Using the current CUDA device.",
+      "auto_batch_supported": true,
+      "fraction_supported": true,
+      "model_checkpoint": "yolo11n.pt"
+    },
+    "evaluation_args": {
+      "data": "D:\\IOT\\results\\evaluation\\A_baseline_val\\validation_data.yaml",
+      "split": "val",
+      "imgsz": 416,
+      "batch": 4,
+      "workers": 0,
+      "device": "0",
+      "conf": 0.001,
+      "iou": 0.7,
+      "max_det": 300,
+      "quantize": 32,
+      "plots": true,
+      "save_json": false,
+      "save_txt": false,
+      "cache": false,
+      "augment": false,
+      "project": "D:\\IOT\\results\\evaluation",
+      "name": "A_baseline_val",
+      "exist_ok": true
+    },
+    "precision_policy": "FP32 on CPU/CUDA. Installed Ultralytics disables AMP training on GTX 1650 due to possible zero-mAP/NaN results; evaluation must not force FP16.",
+    "training_comparison": {
+      "absolute_warning_tolerance": 0.03,
+      "differences": {
+        "precision": -5.498111627089131e-07,
+        "recall": 0.0,
+        "mAP50": 0.0,
+        "mAP50-95": 0.0
+      },
+      "warnings": [],
+      "note": "Independent VALID evaluation; precision/recall are framework operating-point metrics, not fixed-0.25 diagnostic counts."
+    }
+  },
+  "test_used": false,
+  "test_status": "LOCKED / NOT USED",
+  "status": "PASS",
+  "policy": {
+    "confidence": 0.25,
+    "prediction_floor": 0.001,
+    "match_iou": 0.5,
+    "nearest": "Maximum IoU across retained post-NMS predictions; confidence breaks ties; zero overlap is not a match",
+    "small": "normalized area <0.01; tiny <0.001",
+    "crowded": "3 or more GT objects; descriptive only",
+    "manual": "All visual candidates unconfirmed; zero assigned is not absence"
+  },
+  "provenance": {
+    "best.pt": "e8cd4e4446c4e80633befb287ed4b0e573462e8fead7b35da93cc68a7edf6669",
+    "validation_predictions.json": "91e6d751db122e7c13a933e008972c28c7a21c580016a789362ad5d479eaf17f",
+    "failure_cases.csv": "3b98650866d12f421942521eed2bfee40cd50bdf044def58db31065c8eefbc34",
+    "baseline_evaluation_report.md": "48a9b51349570fe0e23b64e7a43887c83c6d5e5589681ebb1b300ef60a91b34d"
+  },
+  "gallery_verified_images": 28,
+  "distribution_comparison": {
+    "size": {
+      "tiny": {
+        "train_objects": 11,
+        "train_percentage": 1.0597302504816957,
+        "validation_objects": 0,
+        "missed_objects": 0,
+        "failure_percentage": 0.0,
+        "validation_miss_rate": null
+      },
+      "small": {
+        "train_objects": 612,
+        "train_percentage": 58.959537572254334,
+        "validation_objects": 64,
+        "missed_objects": 30,
+        "failure_percentage": 60.0,
+        "validation_miss_rate": 0.46875
+      },
+      "medium": {
+        "train_objects": 415,
+        "train_percentage": 39.98073217726397,
+        "validation_objects": 51,
+        "missed_objects": 20,
+        "failure_percentage": 40.0,
+        "validation_miss_rate": 0.39215686274509803
+      },
+      "large": {
+        "train_objects": 0,
+        "train_percentage": 0.0,
+        "validation_objects": 0,
+        "missed_objects": 0,
+        "failure_percentage": 0.0,
+        "validation_miss_rate": null
+      }
+    },
+    "scene": {
+      "single": {
+        "train_objects": 115,
+        "train_percentage": 11.078998073217726,
+        "validation_objects": 20,
+        "missed_objects": 4,
+        "failure_percentage": 8.0,
+        "validation_miss_rate": 0.2
+      },
+      "two": {
+        "train_objects": 239,
+        "train_percentage": 23.02504816955684,
+        "validation_objects": 20,
+        "missed_objects": 12,
+        "failure_percentage": 24.0,
+        "validation_miss_rate": 0.6
+      },
+      "three_or_more": {
+        "train_objects": 684,
+        "train_percentage": 65.89595375722543,
+        "validation_objects": 75,
+        "missed_objects": 34,
+        "failure_percentage": 68.0,
+        "validation_miss_rate": 0.4533333333333333
+      }
+    }
+  },
+  "read_input_immutability": "PASS"
+}

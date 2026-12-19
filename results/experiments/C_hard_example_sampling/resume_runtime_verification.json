@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "optimizer_state": "RESTORED",
+  "scaler_state": "RESTORED",
+  "scheduler_state": {
+    "base_lrs": [
+      0.001667,
+      0.001667,
+      0.001667
+    ],
+    "last_epoch": 9,
+    "_step_count": 11,
+    "_is_initial": false,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      0.0015184703000000002,
+      0.0015184703000000002,
+      0.0015184703000000002
+    ],
+    "lr_lambdas": [
+      null,
+      null,
+      null
+    ]
+  },
+  "early_stopping": {
+    "best_fitness": 0.36563,
+    "best_epoch": 9,
+    "patience": 20,
+    "possible_stop": false
+  },
+  "start_epoch_zero_based": 10,
+  "sampler_seed_policy": "seed + zero_based_epoch",
+  "baseline_arguments": "PASS",
+  "test_status": "LOCKED"
+}
