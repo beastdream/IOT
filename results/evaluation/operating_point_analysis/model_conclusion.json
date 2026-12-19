@@ -1,0 +1,58 @@
+{
+  "model_conclusion": "B_HAS_USEFUL_OPERATING_POINT",
+  "reference_model": "A",
+  "B_promoted": false,
+  "B_has_recall_advantage_after_cost_control": true,
+  "selected_fp_budget": {
+    "fp_budget": 4,
+    "A": {
+      "model": "A",
+      "threshold": 0.606045663356781,
+      "scope": "Without Helmet",
+      "TP": 26,
+      "FP": 4,
+      "FN": 89,
+      "precision": 0.8666666666666667,
+      "recall": 0.22608695652173913,
+      "F1": 0.3586206896551724,
+      "fp_per_image": 0.031496062992125984
+    },
+    "B": {
+      "model": "B",
+      "threshold": 0.494064599275589,
+      "scope": "Without Helmet",
+      "TP": 32,
+      "FP": 4,
+      "FN": 83,
+      "precision": 0.8888888888888888,
+      "recall": 0.2782608695652174,
+      "F1": 0.423841059602649,
+      "fp_per_image": 0.031496062992125984
+    },
+    "slack": {
+      "A": 0,
+      "B": 0
+    }
+  },
+  "selected_historical_recovery": {
+    "A": {
+      "model": "A",
+      "threshold": 0.606045663356781,
+      "recovered": 0,
+      "still_missed": 39,
+      "wrong_class": 11,
+      "still_not_correct": 50
+    },
+    "B": {
+      "model": "B",
+      "threshold": 0.494064599275589,
+      "recovered": 2,
+      "still_missed": 36,
+      "wrong_class": 12,
+      "still_not_correct": 48
+    }
+  },
+  "next_direction": "Investigate calibration/threshold behavior further",
+  "ready_for_experiment_c_design": false,
+  "experiment_c_trained": false
+}

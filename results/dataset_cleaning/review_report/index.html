@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DATASET CLEANING REVIEW</title>
+    <style>
+      body { font: 16px/1.5 system-ui,sans-serif; background: #edf1f5; color: #172536; margin: 0; }
+      main { max-width: 1250px; margin: auto; padding: 24px; }
+      h1, h2 { line-height: 1.2; }
+      .cards { display: flex; flex-wrap: wrap; gap: 12px; }
+      .card, article { background: white; border: 1px solid #ccd5df; border-radius: 8px; padding: 18px; }
+      .card { flex: 1; min-width: 180px; color: inherit; text-decoration: none; }
+      .card strong { display: block; font-size: 32px; }
+      article { margin: 18px 0; }
+      img { max-width: 100%; height: auto; display: block; }
+      .files { overflow-wrap: anywhere; font: 13px monospace; }
+      .notice { border-left: 5px solid #c67c00; padding: 12px; background: #fff4da; }
+      section { scroll-margin-top: 12px; }
+      a { color: #155ca5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>DATASET CLEANING REVIEW</h1>
+      <p class="notice">
+        Review preparation only. No dataset changes have been applied. P0 is blocking.
+        pHash similarity is not proof of identical pixels. Click any comparison to inspect the full image.
+      </p>
+      <p>
+        <a href="../review_decisions.csv">Decision CSV</a> |
+        <a href="../review_queue.csv">Review queue</a> |
+        <a href="../cleaning_policy.md">Cleaning policy</a>
+      </p>
+      <p>
+        Use scripts/review_cleaning_cases.py for interactive P0 decisions, then run the validator.
+        This static report does not edit or apply decisions. P3 is informational for same-split groups.
+      </p>
+      <div class="cards">
+        <a class="card" href="#P0"><strong>27</strong>P0 CROSS-SPLIT</a>
+        <a class="card" href="#P1"><strong>23</strong>P1 TINY BBOX</a>
+        <a class="card" href="#P2"><strong>5</strong>P2 RESOLUTION</a>
+        <a class="card" href="#P3"><strong>40</strong>P3 SOURCE VARIANT SAMPLE</a>
+      </div>
+      <section id="P0">
+        <h2>P0 CROSS-SPLIT</h2>
+        <article id="P0_1cbbe898ccc89cb2">
+          <h3>P0_1cbbe898ccc89cb2</h3>
+          <p class="files">
+            train/images/BikesHelmets290_png_jpg.rf.ca845d7ccf5b4bf196cf462f11a6f61f.jpg<br>
+            valid/images/BikesHelmets501_png_jpg.rf.c9a5e4e18b8b5232c3c9b081dc2f7ac3.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_1cbbe898ccc89cb2.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_1cbbe898ccc89cb2.png"
+                 alt="P0_1cbbe898ccc89cb2 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_25a601f2861fd1d6">
+          <h3>P0_25a601f2861fd1d6</h3>
+          <p class="files">
+            train/images/BikesHelmets97_png_jpg.rf.d6c99c073f8a997cdb550a29b07321e5.jpg<br>
+            valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_25a601f2861fd1d6.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_25a601f2861fd1d6.png"
+                 alt="P0_25a601f2861fd1d6 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_2988db2502010017">
+          <h3>P0_2988db2502010017</h3>
+          <p class="files">
+            train/images/BikesHelmets693_png_jpg.rf.ba5f432b1886c5545aa5fd8f58affadb.jpg<br>
+            valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_2988db2502010017.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_2988db2502010017.png"
+                 alt="P0_2988db2502010017 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_2db4db8aeee14ba7">
+          <h3>P0_2db4db8aeee14ba7</h3>
+          <p class="files">
+            train/images/BikesHelmets648_png_jpg.rf.e3bee6f3ff000a1b884d1971a80fbfa2.jpg<br>
+            valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_2db4db8aeee14ba7.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_2db4db8aeee14ba7.png"
+                 alt="P0_2db4db8aeee14ba7 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_2de7a2539e9877a6">
+          <h3>P0_2de7a2539e9877a6</h3>
+          <p class="files">
+            train/images/BikesHelmets290_png_jpg.rf.9201ae435fc1b802b36144dc46bf1363.jpg<br>
+            valid/images/BikesHelmets501_png_jpg.rf.c9a5e4e18b8b5232c3c9b081dc2f7ac3.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_2de7a2539e9877a6.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_2de7a2539e9877a6.png"
+                 alt="P0_2de7a2539e9877a6 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_43b7794eadf1a3a6">
+          <h3>P0_43b7794eadf1a3a6</h3>
+          <p class="files">
+            train/images/BikesHelmets558_png_jpg.rf.c11945366fbfa6981d56aef8f9bbd09a.jpg<br>
+            valid/images/BikesHelmets8_png_jpg.rf.0661f7878e84cb7da479b4649c51c246.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_43b7794eadf1a3a6.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_43b7794eadf1a3a6.png"
+                 alt="P0_43b7794eadf1a3a6 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_4cf013e48bbfbba3">
+          <h3>P0_4cf013e48bbfbba3</h3>
+          <p class="files">
+            train/images/BikesHelmets336_png_jpg.rf.878d92a44965591d785c273b2ef717a9.jpg<br>
+            valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_4cf013e48bbfbba3.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_4cf013e48bbfbba3.png"
+                 alt="P0_4cf013e48bbfbba3 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_4f453c0820d75267">
+          <h3>P0_4f453c0820d75267</h3>
+          <p class="files">
+            train/images/BikesHelmets693_png_jpg.rf.7963d3b50e8f3f0739289eaed5d1fb97.jpg<br>
+            valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_4f453c0820d75267.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_4f453c0820d75267.png"
+                 alt="P0_4f453c0820d75267 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_4f8a3250029bea8c">
+          <h3>P0_4f8a3250029bea8c</h3>
+          <p class="files">
+            test/images/BikesHelmets18_png_jpg.rf.773c51459f0ed3f9f9af9727180c3956.jpg<br>
+            train/images/BikesHelmets233_png_jpg.rf.6c249ba8392d6609fc5e2fa7b57271cb.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_A_EXCLUDE_B.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_4f8a3250029bea8c.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_4f8a3250029bea8c.png"
+                 alt="P0_4f8a3250029bea8c ground-truth review">
+          </a>
+        </article>
+        <article id="P0_51188fc8f0345042">
+          <h3>P0_51188fc8f0345042</h3>
+          <p class="files">
+            test/images/BikesHelmets296_png_jpg.rf.9528b3be57a22a251e43fc5a2234e073.jpg<br>
+            train/images/BikesHelmets328_png_jpg.rf.c920baea3e8f09b8bf53487820418a2f.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_A_EXCLUDE_B.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_51188fc8f0345042.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_51188fc8f0345042.png"
+                 alt="P0_51188fc8f0345042 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_76cd82580db3d686">
+          <h3>P0_76cd82580db3d686</h3>
+          <p class="files">
+            train/images/BikesHelmets45_png_jpg.rf.eb44c6efe2927e656aeb4a9aacaf9131.jpg<br>
+            valid/images/BikesHelmets723_png_jpg.rf.6ec537d3e6de98f83ef140765d6be1f5.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_76cd82580db3d686.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_76cd82580db3d686.png"
+                 alt="P0_76cd82580db3d686 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_7976e447eee959b6">
+          <h3>P0_7976e447eee959b6</h3>
+          <p class="files">
+            test/images/BikesHelmets296_png_jpg.rf.9528b3be57a22a251e43fc5a2234e073.jpg<br>
+            train/images/BikesHelmets328_png_jpg.rf.04dc8322891b3a95bdd12548e28b659e.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_A_EXCLUDE_B.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_7976e447eee959b6.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_7976e447eee959b6.png"
+                 alt="P0_7976e447eee959b6 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_7d036f5d7b3acdcf">
+          <h3>P0_7d036f5d7b3acdcf</h3>
+          <p class="files">
+            train/images/BikesHelmets290_png_jpg.rf.b48476dc4c21251a531388cb84f9c13e.jpg<br>
+            valid/images/BikesHelmets501_png_jpg.rf.c9a5e4e18b8b5232c3c9b081dc2f7ac3.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_7d036f5d7b3acdcf.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_7d036f5d7b3acdcf.png"
+                 alt="P0_7d036f5d7b3acdcf ground-truth review">
+          </a>
+        </article>
+        <article id="P0_8467ee6bfdd03f96">
+          <h3>P0_8467ee6bfdd03f96</h3>
+          <p class="files">
+            train/images/BikesHelmets336_png_jpg.rf.e58dce01d72457e2789c2ce8c2b6f2e3.jpg<br>
+            valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_8467ee6bfdd03f96.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_8467ee6bfdd03f96.png"
+                 alt="P0_8467ee6bfdd03f96 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_8aa6548a872cebb2">
+          <h3>P0_8aa6548a872cebb2</h3>
+          <p class="files">
+            train/images/BikesHelmets558_png_jpg.rf.c3d3f3a1cf41ec58068e0939cc7f4619.jpg<br>
+            valid/images/BikesHelmets8_png_jpg.rf.0661f7878e84cb7da479b4649c51c246.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_8aa6548a872cebb2.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_8aa6548a872cebb2.png"
+                 alt="P0_8aa6548a872cebb2 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_9018a29c7402b033">
+          <h3>P0_9018a29c7402b033</h3>
+          <p class="files">
+            train/images/BikesHelmets336_png_jpg.rf.0e8d2cf9ea9c442b54814ed9beb93283.jpg<br>
+            valid/images/BikesHelmets219_png_jpg.rf.5f9594e12620d8c9716337482473c94b.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_9018a29c7402b033.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_9018a29c7402b033.png"
+                 alt="P0_9018a29c7402b033 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_952928526d4ed2f9">
+          <h3>P0_952928526d4ed2f9</h3>
+          <p class="files">
+            train/images/BikesHelmets97_png_jpg.rf.d3aaa3c27ece95da4eaf4d6535000dde.jpg<br>
+            valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_952928526d4ed2f9.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_952928526d4ed2f9.png"
+                 alt="P0_952928526d4ed2f9 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_9a40316a107e59ff">
+          <h3>P0_9a40316a107e59ff</h3>
+          <p class="files">
+            test/images/BikesHelmets18_png_jpg.rf.773c51459f0ed3f9f9af9727180c3956.jpg<br>
+            train/images/BikesHelmets233_png_jpg.rf.72a007dd5fc8dd55017e785547cd638e.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_A_EXCLUDE_B.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_9a40316a107e59ff.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_9a40316a107e59ff.png"
+                 alt="P0_9a40316a107e59ff ground-truth review">
+          </a>
+        </article>
+        <article id="P0_9d2ed41b5858f550">
+          <h3>P0_9d2ed41b5858f550</h3>
+          <p class="files">
+            train/images/BikesHelmets693_png_jpg.rf.b46f0ea8a9f65c302738cc6d1ef57448.jpg<br>
+            valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_9d2ed41b5858f550.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_9d2ed41b5858f550.png"
+                 alt="P0_9d2ed41b5858f550 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_bc711b47fa2e0ad4">
+          <h3>P0_bc711b47fa2e0ad4</h3>
+          <p class="files">
+            train/images/BikesHelmets558_png_jpg.rf.199180cff5403403d3f388c5b585e66c.jpg<br>
+            valid/images/BikesHelmets8_png_jpg.rf.0661f7878e84cb7da479b4649c51c246.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_bc711b47fa2e0ad4.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_bc711b47fa2e0ad4.png"
+                 alt="P0_bc711b47fa2e0ad4 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_cc62659c320966a5">
+          <h3>P0_cc62659c320966a5</h3>
+          <p class="files">
+            train/images/BikesHelmets648_png_jpg.rf.14123bb4b59d60fb3a61570062059f61.jpg<br>
+            valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_cc62659c320966a5.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_cc62659c320966a5.png"
+                 alt="P0_cc62659c320966a5 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_cdd2fbce240e60e3">
+          <h3>P0_cdd2fbce240e60e3</h3>
+          <p class="files">
+            train/images/BikesHelmets45_png_jpg.rf.b67b247754f58cda0e7c0733273b730b.jpg<br>
+            valid/images/BikesHelmets723_png_jpg.rf.6ec537d3e6de98f83ef140765d6be1f5.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_cdd2fbce240e60e3.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_cdd2fbce240e60e3.png"
+                 alt="P0_cdd2fbce240e60e3 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_d4f32984c9b3ba49">
+          <h3>P0_d4f32984c9b3ba49</h3>
+          <p class="files">
+            train/images/BikesHelmets45_png_jpg.rf.b455c2d34e9481265279a8c90cb96b73.jpg<br>
+            valid/images/BikesHelmets723_png_jpg.rf.6ec537d3e6de98f83ef140765d6be1f5.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_d4f32984c9b3ba49.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_d4f32984c9b3ba49.png"
+                 alt="P0_d4f32984c9b3ba49 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_d6175ab7870912de">
+          <h3>P0_d6175ab7870912de</h3>
+          <p class="files">
+            train/images/BikesHelmets648_png_jpg.rf.fe3bbcb942e37b66d902d516df3c3070.jpg<br>
+            valid/images/BikesHelmets104_png_jpg.rf.c2afa0eec6d73ad9ef2e85d307df6085.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_d6175ab7870912de.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_d6175ab7870912de.png"
+                 alt="P0_d6175ab7870912de ground-truth review">
+          </a>
+        </article>
+        <article id="P0_e9d070594b6c4341">
+          <h3>P0_e9d070594b6c4341</h3>
+          <p class="files">
+            train/images/BikesHelmets97_png_jpg.rf.1235dee8d7e479b6f852bd6896fb3c2c.jpg<br>
+            valid/images/BikesHelmets11_png_jpg.rf.20dfe9935322eb460a6b3eeb081d717f.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_B_EXCLUDE_A.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_e9d070594b6c4341.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_e9d070594b6c4341.png"
+                 alt="P0_e9d070594b6c4341 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_f032b19e62f06cf4">
+          <h3>P0_f032b19e62f06cf4</h3>
+          <p class="files">
+            test/images/BikesHelmets296_png_jpg.rf.9528b3be57a22a251e43fc5a2234e073.jpg<br>
+            train/images/BikesHelmets328_png_jpg.rf.f3694748f98d07c7592e6819c74bdd49.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_A_EXCLUDE_B.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_f032b19e62f06cf4.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_f032b19e62f06cf4.png"
+                 alt="P0_f032b19e62f06cf4 ground-truth review">
+          </a>
+        </article>
+        <article id="P0_f986002fc8ce739a">
+          <h3>P0_f986002fc8ce739a</h3>
+          <p class="files">
+            test/images/BikesHelmets18_png_jpg.rf.773c51459f0ed3f9f9af9727180c3956.jpg<br>
+            train/images/BikesHelmets233_png_jpg.rf.5b2da0edd73018519305cfa359143d64.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_A_EXCLUDE_B.
+            Only if human confirms genuine leakage: preserve the higher-priority evaluation split (test &gt; valid &gt; train). Otherwise KEEP_BOTH or REVIEW_MORE.</p>
+          <p>CROSS_SPLIT_SIMILARITY; MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P0_cross_split/P0_f986002fc8ce739a.png">
+            <img loading="lazy" src="../review_images/P0_cross_split/P0_f986002fc8ce739a.png"
+                 alt="P0_f986002fc8ce739a ground-truth review">
+          </a>
+        </article>
+      </section>
+      <section id="P1">
+        <h2>P1 TINY BBOX</h2>
+        <article id="P1_0cb0393396d9fead">
+          <h3>P1_0cb0393396d9fead</h3>
+          <p class="files">
+            train/images/BikesHelmets110_png_jpg.rf.b6f26cf9d39f50ab5f8008540dea5ec6.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_0cb0393396d9fead.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_0cb0393396d9fead.png"
+                 alt="P1_0cb0393396d9fead ground-truth review">
+          </a>
+        </article>
+        <article id="P1_1bef9053be2e63d0">
+          <h3>P1_1bef9053be2e63d0</h3>
+          <p class="files">
+            train/images/BikesHelmets403_png_jpg.rf.a51e507a7e54c08796c661fe81cfb894.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_1bef9053be2e63d0.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_1bef9053be2e63d0.png"
+                 alt="P1_1bef9053be2e63d0 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_22c86cd665ee8c36">
+          <h3>P1_22c86cd665ee8c36</h3>
+          <p class="files">
+            train/images/BikesHelmets403_png_jpg.rf.a51e507a7e54c08796c661fe81cfb894.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_22c86cd665ee8c36.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_22c86cd665ee8c36.png"
+                 alt="P1_22c86cd665ee8c36 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_24323375d59a718b">
+          <h3>P1_24323375d59a718b</h3>
+          <p class="files">
+            test/images/BikesHelmets176_png_jpg.rf.6ca65e96808b1dbc6f3ad1deab91bb33.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_24323375d59a718b.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_24323375d59a718b.png"
+                 alt="P1_24323375d59a718b ground-truth review">
+          </a>
+        </article>
+        <article id="P1_3e75102f28ca8f8f">
+          <h3>P1_3e75102f28ca8f8f</h3>
+          <p class="files">
+            train/images/BikesHelmets344_png_jpg.rf.2d62c3e0f9e59de7d3d0077ed0e9dc8e.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_3e75102f28ca8f8f.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_3e75102f28ca8f8f.png"
+                 alt="P1_3e75102f28ca8f8f ground-truth review">
+          </a>
+        </article>
+        <article id="P1_42ab431e8b89544a">
+          <h3>P1_42ab431e8b89544a</h3>
+          <p class="files">
+            train/images/BikesHelmets110_png_jpg.rf.03eeaa5c87123b2a0e35a6ee26e2ff06.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_42ab431e8b89544a.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_42ab431e8b89544a.png"
+                 alt="P1_42ab431e8b89544a ground-truth review">
+          </a>
+        </article>
+        <article id="P1_676da99ffded5ee8">
+          <h3>P1_676da99ffded5ee8</h3>
+          <p class="files">
+            train/images/BikesHelmets403_png_jpg.rf.86a5513ca81dddd2375ee75cf14e6671.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_676da99ffded5ee8.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_676da99ffded5ee8.png"
+                 alt="P1_676da99ffded5ee8 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_69e6faa8e9eeba5c">
+          <h3>P1_69e6faa8e9eeba5c</h3>
+          <p class="files">
+            train/images/BikesHelmets700_png_jpg.rf.6cbe890b210fe5bab68b62a277ee66a7.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_69e6faa8e9eeba5c.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_69e6faa8e9eeba5c.png"
+                 alt="P1_69e6faa8e9eeba5c ground-truth review">
+          </a>
+        </article>
+        <article id="P1_6b4140bd34debc7d">
+          <h3>P1_6b4140bd34debc7d</h3>
+          <p class="files">
+            test/images/BikesHelmets220_png_jpg.rf.7b77a102a15eb1034a9608f65211bbe2.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_6b4140bd34debc7d.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_6b4140bd34debc7d.png"
+                 alt="P1_6b4140bd34debc7d ground-truth review">
+          </a>
+        </article>
+        <article id="P1_8d96dc3dba7fc3cd">
+          <h3>P1_8d96dc3dba7fc3cd</h3>
+          <p class="files">
+            train/images/BikesHelmets700_png_jpg.rf.f46effc955c20a788ce453944dd68ce2.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_8d96dc3dba7fc3cd.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_8d96dc3dba7fc3cd.png"
+                 alt="P1_8d96dc3dba7fc3cd ground-truth review">
+          </a>
+        </article>
+        <article id="P1_907be8a9f6ed8927">
+          <h3>P1_907be8a9f6ed8927</h3>
+          <p class="files">
+            train/images/BikesHelmets403_png_jpg.rf.86a5513ca81dddd2375ee75cf14e6671.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_907be8a9f6ed8927.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_907be8a9f6ed8927.png"
+                 alt="P1_907be8a9f6ed8927 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_98b2899aace15645">
+          <h3>P1_98b2899aace15645</h3>
+          <p class="files">
+            train/images/BikesHelmets338_png_jpg.rf.f274223a48454148541d1b2358b98f2b.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_98b2899aace15645.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_98b2899aace15645.png"
+                 alt="P1_98b2899aace15645 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_9e71c1663018e4ec">
+          <h3>P1_9e71c1663018e4ec</h3>
+          <p class="files">
+            train/images/BikesHelmets403_png_jpg.rf.fcae61333e627c2abb4650ebf1a5439d.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_9e71c1663018e4ec.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_9e71c1663018e4ec.png"
+                 alt="P1_9e71c1663018e4ec ground-truth review">
+          </a>
+        </article>
+        <article id="P1_a6fc4ca4faf9fdae">
+          <h3>P1_a6fc4ca4faf9fdae</h3>
+          <p class="files">
+            train/images/BikesHelmets338_png_jpg.rf.8c5d94c20f216e4324b2289e3ac1fb03.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_a6fc4ca4faf9fdae.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_a6fc4ca4faf9fdae.png"
+                 alt="P1_a6fc4ca4faf9fdae ground-truth review">
+          </a>
+        </article>
+        <article id="P1_b842d1ab0c2f3998">
+          <h3>P1_b842d1ab0c2f3998</h3>
+          <p class="files">
+            train/images/BikesHelmets338_png_jpg.rf.d9398444a7a27f094af407c36f0b2b49.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_b842d1ab0c2f3998.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_b842d1ab0c2f3998.png"
+                 alt="P1_b842d1ab0c2f3998 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_bd59be328fa4803b">
+          <h3>P1_bd59be328fa4803b</h3>
+          <p class="files">
+            train/images/BikesHelmets137_png_jpg.rf.e9f720ee6b848e8fa8088228d3a66794.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_bd59be328fa4803b.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_bd59be328fa4803b.png"
+                 alt="P1_bd59be328fa4803b ground-truth review">
+          </a>
+        </article>
+        <article id="P1_be1896014cfc29bf">
+          <h3>P1_be1896014cfc29bf</h3>
+          <p class="files">
+            test/images/BikesHelmets176_png_jpg.rf.6ca65e96808b1dbc6f3ad1deab91bb33.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_be1896014cfc29bf.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_be1896014cfc29bf.png"
+                 alt="P1_be1896014cfc29bf ground-truth review">
+          </a>
+        </article>
+        <article id="P1_c4ef7dda74714b0d">
+          <h3>P1_c4ef7dda74714b0d</h3>
+          <p class="files">
+            train/images/BikesHelmets137_png_jpg.rf.011f1b7ce7c02661e67c06db7da699ee.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_c4ef7dda74714b0d.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_c4ef7dda74714b0d.png"
+                 alt="P1_c4ef7dda74714b0d ground-truth review">
+          </a>
+        </article>
+        <article id="P1_d97b0c0ca899a7f7">
+          <h3>P1_d97b0c0ca899a7f7</h3>
+          <p class="files">
+            train/images/BikesHelmets137_png_jpg.rf.bfe2b53b851d35e00640bacdda8591b0.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_d97b0c0ca899a7f7.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_d97b0c0ca899a7f7.png"
+                 alt="P1_d97b0c0ca899a7f7 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_df8e763f63c5ffe6">
+          <h3>P1_df8e763f63c5ffe6</h3>
+          <p class="files">
+            train/images/BikesHelmets403_png_jpg.rf.fcae61333e627c2abb4650ebf1a5439d.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_df8e763f63c5ffe6.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_df8e763f63c5ffe6.png"
+                 alt="P1_df8e763f63c5ffe6 ground-truth review">
+          </a>
+        </article>
+        <article id="P1_f93571d425831a1d">
+          <h3>P1_f93571d425831a1d</h3>
+          <p class="files">
+            train/images/BikesHelmets344_png_jpg.rf.e10e3dbffa39974ff6f81d58c1297e59.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_f93571d425831a1d.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_f93571d425831a1d.png"
+                 alt="P1_f93571d425831a1d ground-truth review">
+          </a>
+        </article>
+        <article id="P1_fce35e9533b09aaa">
+          <h3>P1_fce35e9533b09aaa</h3>
+          <p class="files">
+            train/images/BikesHelmets700_png_jpg.rf.bcfdbcae0050999716b8705e377ca1e2.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_fce35e9533b09aaa.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_fce35e9533b09aaa.png"
+                 alt="P1_fce35e9533b09aaa ground-truth review">
+          </a>
+        </article>
+        <article id="P1_ff9cf409066d54cf">
+          <h3>P1_ff9cf409066d54cf</h3>
+          <p class="files">
+            train/images/BikesHelmets344_png_jpg.rf.63cab7b9a36e59167af28ecd839a7eb8.jpg
+          </p>
+          <p><b>Suggestion only:</b> CHECK_BBOX.
+            Inspect head context and box placement. Small area alone is never a reason to delete.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P1_tiny_bbox/P1_ff9cf409066d54cf.png">
+            <img loading="lazy" src="../review_images/P1_tiny_bbox/P1_ff9cf409066d54cf.png"
+                 alt="P1_ff9cf409066d54cf ground-truth review">
+          </a>
+        </article>
+      </section>
+      <section id="P2">
+        <h2>P2 RESOLUTION</h2>
+        <article id="P2_2d68d12171e9f0ca">
+          <h3>P2_2d68d12171e9f0ca</h3>
+          <p class="files">
+            train/images/download-2-_jpeg.rf.101bd21e7ea838483a5d8c909f04324c.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_IF_ANNOTATION_CORRECT.
+            Resolution 474x344; no resize or exclusion suggested solely for dimensions.</p>
+          <p>UNUSUAL_RESOLUTION</p>
+          <a href="../review_images/P2_unusual_resolution/P2_2d68d12171e9f0ca.png">
+            <img loading="lazy" src="../review_images/P2_unusual_resolution/P2_2d68d12171e9f0ca.png"
+                 alt="P2_2d68d12171e9f0ca ground-truth review">
+          </a>
+        </article>
+        <article id="P2_467d04d8c0759805">
+          <h3>P2_467d04d8c0759805</h3>
+          <p class="files">
+            train/images/download_jpeg.rf.1e307ee9fb7ffe17e74eeba6bfaff9d2.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_IF_ANNOTATION_CORRECT.
+            Resolution 474x660; no resize or exclusion suggested solely for dimensions.</p>
+          <p>UNUSUAL_RESOLUTION</p>
+          <a href="../review_images/P2_unusual_resolution/P2_467d04d8c0759805.png">
+            <img loading="lazy" src="../review_images/P2_unusual_resolution/P2_467d04d8c0759805.png"
+                 alt="P2_467d04d8c0759805 ground-truth review">
+          </a>
+        </article>
+        <article id="P2_9f41ef9ce878b5ca">
+          <h3>P2_9f41ef9ce878b5ca</h3>
+          <p class="files">
+            valid/images/download-1-_jpeg.rf.2865a704a662eecec8a2aafa962f8bf0.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_IF_ANNOTATION_CORRECT.
+            Resolution 474x316; no resize or exclusion suggested solely for dimensions.</p>
+          <p>UNUSUAL_RESOLUTION</p>
+          <a href="../review_images/P2_unusual_resolution/P2_9f41ef9ce878b5ca.png">
+            <img loading="lazy" src="../review_images/P2_unusual_resolution/P2_9f41ef9ce878b5ca.png"
+                 alt="P2_9f41ef9ce878b5ca ground-truth review">
+          </a>
+        </article>
+        <article id="P2_d861df1a4784e076">
+          <h3>P2_d861df1a4784e076</h3>
+          <p class="files">
+            test/images/download-3-_jpeg.rf.f797e95ed1bce93793284ef6d6a44b37.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_IF_ANNOTATION_CORRECT.
+            Resolution 474x315; no resize or exclusion suggested solely for dimensions.</p>
+          <p>UNUSUAL_RESOLUTION</p>
+          <a href="../review_images/P2_unusual_resolution/P2_d861df1a4784e076.png">
+            <img loading="lazy" src="../review_images/P2_unusual_resolution/P2_d861df1a4784e076.png"
+                 alt="P2_d861df1a4784e076 ground-truth review">
+          </a>
+        </article>
+        <article id="P2_f4d3c973e79589f4">
+          <h3>P2_f4d3c973e79589f4</h3>
+          <p class="files">
+            train/images/download-4-_jpeg.rf.93c8a73ac5dad8c1c662a43bb8cd2bc6.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_IF_ANNOTATION_CORRECT.
+            Resolution 474x316; no resize or exclusion suggested solely for dimensions.</p>
+          <p>UNUSUAL_RESOLUTION</p>
+          <a href="../review_images/P2_unusual_resolution/P2_f4d3c973e79589f4.png">
+            <img loading="lazy" src="../review_images/P2_unusual_resolution/P2_f4d3c973e79589f4.png"
+                 alt="P2_f4d3c973e79589f4 ground-truth review">
+          </a>
+        </article>
+      </section>
+      <section id="P3">
+        <h2>P3 SOURCE VARIANT SAMPLE</h2>
+        <article id="P3_04dd165d57a4ff3e">
+          <h3>P3_04dd165d57a4ff3e</h3>
+          <p class="files">
+            train/images/BikesHelmets632_png_jpg.rf.4af4333f3da386a24cd54bd50aa6aa11.jpg<br>
+            train/images/BikesHelmets632_png_jpg.rf.57dd31ff824af29b948756ec3cc20027.jpg<br>
+            train/images/BikesHelmets632_png_jpg.rf.6012f7e349cce58cbbec3f619fc5621e.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_04dd165d57a4ff3e.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_04dd165d57a4ff3e.png"
+                 alt="P3_04dd165d57a4ff3e ground-truth review">
+          </a>
+        </article>
+        <article id="P3_05dad8daaf9d22ce">
+          <h3>P3_05dad8daaf9d22ce</h3>
+          <p class="files">
+            train/images/BikesHelmets160_png_jpg.rf.0b7ee364a9a63cf7dd9bbe3cf2d8aa59.jpg<br>
+            train/images/BikesHelmets160_png_jpg.rf.17c318c8bdab206d1fc4f2adfa8b4bec.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_05dad8daaf9d22ce.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_05dad8daaf9d22ce.png"
+                 alt="P3_05dad8daaf9d22ce ground-truth review">
+          </a>
+        </article>
+        <article id="P3_16f44f0a38d9650a">
+          <h3>P3_16f44f0a38d9650a</h3>
+          <p class="files">
+            train/images/BikesHelmets382_png_jpg.rf.17ccfd96cfd43a265702fcf32d4bcddc.jpg<br>
+            train/images/BikesHelmets382_png_jpg.rf.30b65968430ee42ce138649708a57075.jpg<br>
+            train/images/BikesHelmets382_png_jpg.rf.7964895ca7b96d447d186354c46e166c.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_16f44f0a38d9650a.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_16f44f0a38d9650a.png"
+                 alt="P3_16f44f0a38d9650a ground-truth review">
+          </a>
+        </article>
+        <article id="P3_18315284be18edbe">
+          <h3>P3_18315284be18edbe</h3>
+          <p class="files">
+            train/images/BikesHelmets349_png_jpg.rf.0dfc0da253d1d1418edbde35fb26fe5a.jpg<br>
+            train/images/BikesHelmets349_png_jpg.rf.1442240d696886c96b7da27fc3aa466a.jpg<br>
+            train/images/BikesHelmets349_png_jpg.rf.b219470c45c8c4f992796296585baf86.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_18315284be18edbe.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_18315284be18edbe.png"
+                 alt="P3_18315284be18edbe ground-truth review">
+          </a>
+        </article>
+        <article id="P3_249476b24bf35bb2">
+          <h3>P3_249476b24bf35bb2</h3>
+          <p class="files">
+            train/images/BikesHelmets356_png_jpg.rf.91b744368c0507628b48e6e1b3b3355e.jpg<br>
+            train/images/BikesHelmets356_png_jpg.rf.b6d5ff23f3f077a9677494c62918db0a.jpg<br>
+            train/images/BikesHelmets356_png_jpg.rf.cde81917b2f7d1bde2c6e8acaf277aa3.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_249476b24bf35bb2.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_249476b24bf35bb2.png"
+                 alt="P3_249476b24bf35bb2 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_2b33630f1e0abfd4">
+          <h3>P3_2b33630f1e0abfd4</h3>
+          <p class="files">
+            train/images/BikesHelmets425_png_jpg.rf.3d8546843d329f76409543713a6256d1.jpg<br>
+            train/images/BikesHelmets425_png_jpg.rf.81a3e28926f0c37e6340e655c5efa54d.jpg<br>
+            train/images/BikesHelmets425_png_jpg.rf.f27e486cab84b9472062bf23a10bc16a.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_2b33630f1e0abfd4.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_2b33630f1e0abfd4.png"
+                 alt="P3_2b33630f1e0abfd4 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_3103f5dcad3ac79b">
+          <h3>P3_3103f5dcad3ac79b</h3>
+          <p class="files">
+            train/images/BikesHelmets86_png_jpg.rf.0dab54478418302dd1bd7cf8ad797f48.jpg<br>
+            train/images/BikesHelmets86_png_jpg.rf.da4ca9db12c737ab45b4edbb7f6760b3.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_3103f5dcad3ac79b.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_3103f5dcad3ac79b.png"
+                 alt="P3_3103f5dcad3ac79b ground-truth review">
+          </a>
+        </article>
+        <article id="P3_338bc28e62ab317a">
+          <h3>P3_338bc28e62ab317a</h3>
+          <p class="files">
+            train/images/BikesHelmets291_png_jpg.rf.9baebdfef6e4b2845491e7030eb0aa5e.jpg<br>
+            train/images/BikesHelmets291_png_jpg.rf.b482c502dbe3a4c9870f042f363ec395.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_338bc28e62ab317a.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_338bc28e62ab317a.png"
+                 alt="P3_338bc28e62ab317a ground-truth review">
+          </a>
+        </article>
+        <article id="P3_3e60b04b74cdaad4">
+          <h3>P3_3e60b04b74cdaad4</h3>
+          <p class="files">
+            train/images/BikesHelmets197_png_jpg.rf.20efa3a6bf05f013f47c851782e1a4e6.jpg<br>
+            train/images/BikesHelmets197_png_jpg.rf.4bf3d8d86389eca4a7204206dfe8d91a.jpg<br>
+            train/images/BikesHelmets197_png_jpg.rf.ad3145292db20785800d72dee7ecb3cc.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_3e60b04b74cdaad4.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_3e60b04b74cdaad4.png"
+                 alt="P3_3e60b04b74cdaad4 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_3ef2329fc36180b1">
+          <h3>P3_3ef2329fc36180b1</h3>
+          <p class="files">
+            train/images/BikesHelmets281_png_jpg.rf.a00fbe34e79d59ab310ade3e12c9eaf9.jpg<br>
+            train/images/BikesHelmets281_png_jpg.rf.c2a28ab6f7d3b238c86d8ad145e5e31d.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_3ef2329fc36180b1.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_3ef2329fc36180b1.png"
+                 alt="P3_3ef2329fc36180b1 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_40162520f5314d22">
+          <h3>P3_40162520f5314d22</h3>
+          <p class="files">
+            train/images/BikesHelmets231_png_jpg.rf.28e14f6de5252dd51d1bc16acca9e6d1.jpg<br>
+            train/images/BikesHelmets231_png_jpg.rf.4cafbf92a6eb15d052e43ac6473a6939.jpg<br>
+            train/images/BikesHelmets231_png_jpg.rf.f86cedde8653d9420f7723012152dfb8.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_40162520f5314d22.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_40162520f5314d22.png"
+                 alt="P3_40162520f5314d22 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_4295950d6282e4eb">
+          <h3>P3_4295950d6282e4eb</h3>
+          <p class="files">
+            train/images/BikesHelmets468_png_jpg.rf.0c9e27544a508c23ceb195d380930ff9.jpg<br>
+            train/images/BikesHelmets468_png_jpg.rf.503ce69e60e55cbf12cbfd22651384a9.jpg<br>
+            train/images/BikesHelmets468_png_jpg.rf.68a2d5741696bcc12b43f2dd1b8d9c7c.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_4295950d6282e4eb.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_4295950d6282e4eb.png"
+                 alt="P3_4295950d6282e4eb ground-truth review">
+          </a>
+        </article>
+        <article id="P3_465a64b640d07a75">
+          <h3>P3_465a64b640d07a75</h3>
+          <p class="files">
+            train/images/BikesHelmets13_png_jpg.rf.1a0568aa3f743a381c316fbc24df01cd.jpg<br>
+            train/images/BikesHelmets13_png_jpg.rf.3c29461a83d7a595a92725426f662f55.jpg<br>
+            train/images/BikesHelmets13_png_jpg.rf.52038f8bc504dfc46b3852ae964254d0.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_465a64b640d07a75.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_465a64b640d07a75.png"
+                 alt="P3_465a64b640d07a75 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_577c656a8c203e93">
+          <h3>P3_577c656a8c203e93</h3>
+          <p class="files">
+            train/images/BikesHelmets84_png_jpg.rf.7d2dfe96953c09186b579daf0441b830.jpg<br>
+            train/images/BikesHelmets84_png_jpg.rf.96835dc6a9dc635201b251bbd07fd31b.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_577c656a8c203e93.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_577c656a8c203e93.png"
+                 alt="P3_577c656a8c203e93 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_57ec07ac6cb4e605">
+          <h3>P3_57ec07ac6cb4e605</h3>
+          <p class="files">
+            train/images/BikesHelmets34_png_jpg.rf.c5ea7abec85c5d99c1ee54df39a9b232.jpg<br>
+            train/images/BikesHelmets34_png_jpg.rf.f6a58470e517d044ec723b8b50c3227e.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_57ec07ac6cb4e605.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_57ec07ac6cb4e605.png"
+                 alt="P3_57ec07ac6cb4e605 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_5ecdfc923f9222ab">
+          <h3>P3_5ecdfc923f9222ab</h3>
+          <p class="files">
+            train/images/BikesHelmets183_png_jpg.rf.5705543b6e51d35ede9b8fbb33db464e.jpg<br>
+            train/images/BikesHelmets183_png_jpg.rf.5e1d009870e63cc2f425b693f591a43d.jpg<br>
+            train/images/BikesHelmets183_png_jpg.rf.87144dfd619f70c599f2ca2695c0e3a4.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_5ecdfc923f9222ab.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_5ecdfc923f9222ab.png"
+                 alt="P3_5ecdfc923f9222ab ground-truth review">
+          </a>
+        </article>
+        <article id="P3_61a81eaf30b1b81b">
+          <h3>P3_61a81eaf30b1b81b</h3>
+          <p class="files">
+            train/images/BikesHelmets550_png_jpg.rf.317d840ee0a38493c7ad3eb89c815bb5.jpg<br>
+            train/images/BikesHelmets550_png_jpg.rf.37bf20931a9ad876ba8ff909acea507d.jpg<br>
+            train/images/BikesHelmets550_png_jpg.rf.7ad1e52d344556f5cbc1bee8da8f2663.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_61a81eaf30b1b81b.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_61a81eaf30b1b81b.png"
+                 alt="P3_61a81eaf30b1b81b ground-truth review">
+          </a>
+        </article>
+        <article id="P3_63b2ef3d2d3bb397">
+          <h3>P3_63b2ef3d2d3bb397</h3>
+          <p class="files">
+            train/images/BikesHelmets314_png_jpg.rf.10d6edab4fb7d85414fc3840e2ba7e4e.jpg<br>
+            train/images/BikesHelmets314_png_jpg.rf.77a6223dde6515fb8272686d72058ac8.jpg<br>
+            train/images/BikesHelmets314_png_jpg.rf.77f29ff38c05cc1401fd261ab96848c0.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_63b2ef3d2d3bb397.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_63b2ef3d2d3bb397.png"
+                 alt="P3_63b2ef3d2d3bb397 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_63c923365df809cc">
+          <h3>P3_63c923365df809cc</h3>
+          <p class="files">
+            train/images/BikesHelmets659_png_jpg.rf.6b4297d553d4bd76ad2aaac82d54e750.jpg<br>
+            train/images/BikesHelmets659_png_jpg.rf.71195e150a865e07b45c09e611bc7821.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_63c923365df809cc.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_63c923365df809cc.png"
+                 alt="P3_63c923365df809cc ground-truth review">
+          </a>
+        </article>
+        <article id="P3_6476865a34256dca">
+          <h3>P3_6476865a34256dca</h3>
+          <p class="files">
+            train/images/BikesHelmets227_png_jpg.rf.6cdc92bb42c33625b8cbc8d6e0860866.jpg<br>
+            train/images/BikesHelmets227_png_jpg.rf.75eacf9b04e9137eced7d2e6e9a82016.jpg<br>
+            train/images/BikesHelmets227_png_jpg.rf.ee6662cc3a806c66a46f027aa876968e.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_6476865a34256dca.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_6476865a34256dca.png"
+                 alt="P3_6476865a34256dca ground-truth review">
+          </a>
+        </article>
+        <article id="P3_64e6a746fa31ad45">
+          <h3>P3_64e6a746fa31ad45</h3>
+          <p class="files">
+            train/images/BikesHelmets341_png_jpg.rf.2af56c3c391e7d0c6b86eea6594ebe24.jpg<br>
+            train/images/BikesHelmets341_png_jpg.rf.c47406d43f25aa31f52f53216ca44812.jpg<br>
+            train/images/BikesHelmets341_png_jpg.rf.d1c4b17a5e847cf24c727d79249c1243.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_64e6a746fa31ad45.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_64e6a746fa31ad45.png"
+                 alt="P3_64e6a746fa31ad45 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_65e7fcafcd3498a1">
+          <h3>P3_65e7fcafcd3498a1</h3>
+          <p class="files">
+            train/images/BikesHelmets480_png_jpg.rf.7321120c50dfa35cd37eed8bda94fe3d.jpg<br>
+            train/images/BikesHelmets480_png_jpg.rf.7af6310d617e102eb0cec7c1796799fe.jpg<br>
+            train/images/BikesHelmets480_png_jpg.rf.bce51df59b9fae2dff022f3bcde57387.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_65e7fcafcd3498a1.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_65e7fcafcd3498a1.png"
+                 alt="P3_65e7fcafcd3498a1 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_784fff7271c1eb13">
+          <h3>P3_784fff7271c1eb13</h3>
+          <p class="files">
+            train/images/BikesHelmets572_png_jpg.rf.57e564fb1b271b9dfc52c622adf2e0db.jpg<br>
+            train/images/BikesHelmets572_png_jpg.rf.858742061d717bb3565381e6b806a859.jpg<br>
+            train/images/BikesHelmets572_png_jpg.rf.f1935e9910966ed40bec33ee9995ae15.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_784fff7271c1eb13.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_784fff7271c1eb13.png"
+                 alt="P3_784fff7271c1eb13 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_7ead6f71c215fad1">
+          <h3>P3_7ead6f71c215fad1</h3>
+          <p class="files">
+            train/images/BikesHelmets510_png_jpg.rf.182fc3991f7e8729e5c8e94e59a8d24a.jpg<br>
+            train/images/BikesHelmets510_png_jpg.rf.19265b92dbb203aef4e9bf610ba0e781.jpg<br>
+            train/images/BikesHelmets510_png_jpg.rf.bfedee266a679e7d5b0b5ae31564e777.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_7ead6f71c215fad1.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_7ead6f71c215fad1.png"
+                 alt="P3_7ead6f71c215fad1 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_83ab6c97343a128e">
+          <h3>P3_83ab6c97343a128e</h3>
+          <p class="files">
+            train/images/BikesHelmets735_png_jpg.rf.691f70d6d0cfe507d5b6eafe3a7bba17.jpg<br>
+            train/images/BikesHelmets735_png_jpg.rf.874ca71f3de33b925d895d168f2b4d27.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_83ab6c97343a128e.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_83ab6c97343a128e.png"
+                 alt="P3_83ab6c97343a128e ground-truth review">
+          </a>
+        </article>
+        <article id="P3_8d738e5aac239bc5">
+          <h3>P3_8d738e5aac239bc5</h3>
+          <p class="files">
+            train/images/BikesHelmets650_png_jpg.rf.86025f1e304e9ea132a98e19dc8d0484.jpg<br>
+            train/images/BikesHelmets650_png_jpg.rf.e62a9c62867c566732429f4419f463aa.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_8d738e5aac239bc5.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_8d738e5aac239bc5.png"
+                 alt="P3_8d738e5aac239bc5 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_8ee66ef12395b677">
+          <h3>P3_8ee66ef12395b677</h3>
+          <p class="files">
+            train/images/BikesHelmets702_png_jpg.rf.0b136e4da1fa657e8b4051e412601ea7.jpg<br>
+            train/images/BikesHelmets702_png_jpg.rf.1d9942e758f56aeb7ae2fc3174d3efc9.jpg<br>
+            train/images/BikesHelmets702_png_jpg.rf.4b883084d92a504a233ba6ebb1d2944c.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_8ee66ef12395b677.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_8ee66ef12395b677.png"
+                 alt="P3_8ee66ef12395b677 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_99a7882251343b73">
+          <h3>P3_99a7882251343b73</h3>
+          <p class="files">
+            train/images/BikesHelmets439_png_jpg.rf.abd46616bf5c4e25cf3c014b5ee1b7a2.jpg<br>
+            train/images/BikesHelmets439_png_jpg.rf.b2a40c15da41fcf6c58ff1cdb5fadba2.jpg<br>
+            train/images/BikesHelmets439_png_jpg.rf.d1e57021a8980a5d31a77372183fec66.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by annotation_difference; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_99a7882251343b73.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_99a7882251343b73.png"
+                 alt="P3_99a7882251343b73 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_9d30bac75d8b64f3">
+          <h3>P3_9d30bac75d8b64f3</h3>
+          <p class="files">
+            train/images/BikesHelmets324_png_jpg.rf.6af0a31e840f57057e0eecbdf9ed61a0.jpg<br>
+            train/images/BikesHelmets324_png_jpg.rf.abcd8187c3cfdd4c17880744bcb50806.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_9d30bac75d8b64f3.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_9d30bac75d8b64f3.png"
+                 alt="P3_9d30bac75d8b64f3 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_9dc6d37388b43e82">
+          <h3>P3_9dc6d37388b43e82</h3>
+          <p class="files">
+            train/images/BikesHelmets57_png_jpg.rf.f3018b54b5a40b08e33533548e635fa3.jpg<br>
+            train/images/BikesHelmets57_png_jpg.rf.f883f407bac5542e45bd9ecfb13ee5f8.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_9dc6d37388b43e82.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_9dc6d37388b43e82.png"
+                 alt="P3_9dc6d37388b43e82 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_a98840020cfb9e00">
+          <h3>P3_a98840020cfb9e00</h3>
+          <p class="files">
+            train/images/BikesHelmets686_png_jpg.rf.4b2d7929839ddac8677ab3458b5e9535.jpg<br>
+            train/images/BikesHelmets686_png_jpg.rf.67ee158ed6a3399e525ca8fd39a63783.jpg<br>
+            train/images/BikesHelmets686_png_jpg.rf.c958e8474831801c0344ec50ad9ee429.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by annotation_difference; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_a98840020cfb9e00.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_a98840020cfb9e00.png"
+                 alt="P3_a98840020cfb9e00 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_b0ae821b5b876a97">
+          <h3>P3_b0ae821b5b876a97</h3>
+          <p class="files">
+            train/images/BikesHelmets351_png_jpg.rf.6e425739cb24aa972f0b30926ab9bdb1.jpg<br>
+            train/images/BikesHelmets351_png_jpg.rf.7379bc99c043adbe9beda0c7476e29fc.jpg<br>
+            train/images/BikesHelmets351_png_jpg.rf.b5f4cb0d5439caed63bc605c53fc4191.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_b0ae821b5b876a97.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_b0ae821b5b876a97.png"
+                 alt="P3_b0ae821b5b876a97 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_ba2c0be90af95137">
+          <h3>P3_ba2c0be90af95137</h3>
+          <p class="files">
+            train/images/BikesHelmets502_png_jpg.rf.524d76b21a3ab14029b3b1774653bb14.jpg<br>
+            train/images/BikesHelmets502_png_jpg.rf.b04bfa8c80daf7e2ccddd8213fa8ce5d.jpg<br>
+            train/images/BikesHelmets502_png_jpg.rf.d3bab91fe1c1cb2c18e2cc88904e99db.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_ba2c0be90af95137.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_ba2c0be90af95137.png"
+                 alt="P3_ba2c0be90af95137 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_c47934f1f67af453">
+          <h3>P3_c47934f1f67af453</h3>
+          <p class="files">
+            train/images/BikesHelmets337_png_jpg.rf.0237bb9df81f484dc3fb24a2428fc6aa.jpg<br>
+            train/images/BikesHelmets337_png_jpg.rf.8be54365801326b289734fa16b237fc6.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_c47934f1f67af453.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_c47934f1f67af453.png"
+                 alt="P3_c47934f1f67af453 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_c8110c157b27e8ba">
+          <h3>P3_c8110c157b27e8ba</h3>
+          <p class="files">
+            train/images/BikesHelmets656_png_jpg.rf.674eb1ef99b9630f98fe2531abd2a4d6.jpg<br>
+            train/images/BikesHelmets656_png_jpg.rf.d8c4fef8f62579ea1dc651abfe8a7d31.jpg<br>
+            train/images/BikesHelmets656_png_jpg.rf.e0857f1e2b6518050fe2ff774872edea.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_c8110c157b27e8ba.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_c8110c157b27e8ba.png"
+                 alt="P3_c8110c157b27e8ba ground-truth review">
+          </a>
+        </article>
+        <article id="P3_cb99ff55bc42e8ec">
+          <h3>P3_cb99ff55bc42e8ec</h3>
+          <p class="files">
+            train/images/BikesHelmets489_png_jpg.rf.5652142a0ceb42d370dc854b710017f6.jpg<br>
+            train/images/BikesHelmets489_png_jpg.rf.98a1383cbe29c3dd5a38070725dd00a7.jpg<br>
+            train/images/BikesHelmets489_png_jpg.rf.ba76f0bebe5934efca2ac60c3fa1e87b.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_cb99ff55bc42e8ec.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_cb99ff55bc42e8ec.png"
+                 alt="P3_cb99ff55bc42e8ec ground-truth review">
+          </a>
+        </article>
+        <article id="P3_d807fb5517e591a0">
+          <h3>P3_d807fb5517e591a0</h3>
+          <p class="files">
+            train/images/BikesHelmets114_png_jpg.rf.48ef59befa07ecd5a61ed8e17cde34d5.jpg<br>
+            train/images/BikesHelmets114_png_jpg.rf.da59758142ad31da34afdb2bca49c275.jpg<br>
+            train/images/BikesHelmets114_png_jpg.rf.fd3ef7999c33967960df996be8cacb0c.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_d807fb5517e591a0.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_d807fb5517e591a0.png"
+                 alt="P3_d807fb5517e591a0 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_d880de9943521382">
+          <h3>P3_d880de9943521382</h3>
+          <p class="files">
+            train/images/BikesHelmets103_png_jpg.rf.2e4463bbdbcbbd6a45fc27cb9e9edbf6.jpg<br>
+            train/images/BikesHelmets103_png_jpg.rf.ade2a76d68d34f51823a360e72c0498e.jpg<br>
+            train/images/BikesHelmets103_png_jpg.rf.c2656e34a3db0bb0ecb15b722666da12.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by largest_groups; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_d880de9943521382.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_d880de9943521382.png"
+                 alt="P3_d880de9943521382 ground-truth review">
+          </a>
+        </article>
+        <article id="P3_e6ceec3505aaa17d">
+          <h3>P3_e6ceec3505aaa17d</h3>
+          <p class="files">
+            train/images/BikesHelmets110_png_jpg.rf.03eeaa5c87123b2a0e35a6ee26e2ff06.jpg<br>
+            train/images/BikesHelmets110_png_jpg.rf.a64c2bc4042aac761f796644cc590230.jpg<br>
+            train/images/BikesHelmets110_png_jpg.rf.b6f26cf9d39f50ab5f8008540dea5ec6.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by annotation_difference; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS; TINY_BBOX</p>
+          <a href="../review_images/P3_source_variants/P3_e6ceec3505aaa17d.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_e6ceec3505aaa17d.png"
+                 alt="P3_e6ceec3505aaa17d ground-truth review">
+          </a>
+        </article>
+        <article id="P3_e7396a26c16d97f0">
+          <h3>P3_e7396a26c16d97f0</h3>
+          <p class="files">
+            train/images/BikesHelmets175_png_jpg.rf.331408561134146ada8e9fa0feb38449.jpg<br>
+            train/images/BikesHelmets175_png_jpg.rf.cfcfd4aea2ac2c573af6640b418b8591.jpg<br>
+            train/images/BikesHelmets175_png_jpg.rf.d5c5983a43d2ccf79c2983587b8920d8.jpg
+          </p>
+          <p><b>Suggestion only:</b> KEEP_ALL.
+            Informational same-split sample selected by lowest_phash_distance; do not automatically remove variants.</p>
+          <p>MULTIPLE_OBJECT_COMPLEX_SCENE; NEAR_DUPLICATE; SOURCE_VARIANTS</p>
+          <a href="../review_images/P3_source_variants/P3_e7396a26c16d97f0.png">
+            <img loading="lazy" src="../review_images/P3_source_variants/P3_e7396a26c16d97f0.png"
+                 alt="P3_e7396a26c16d97f0 ground-truth review">
+          </a>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

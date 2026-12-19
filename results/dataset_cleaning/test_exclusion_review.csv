@@ -1,0 +1,1 @@
+review_id,test_image,paired_image,paired_split,decision,phash_distance,annotation_count_test,annotation_count_pair,classes_test,classes_pair,policy_status,direction_status,visualization_path,notes

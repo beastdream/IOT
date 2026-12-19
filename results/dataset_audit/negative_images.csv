@@ -1,0 +1,5 @@
+split,images_with_zero_objects,images_with_one_object,images_with_multiple_objects,images_with_unknown_or_invalid_labels
+train,0,468,717,0
+valid,0,54,73,0
+test,0,22,42,0
+overall,0,544,832,0

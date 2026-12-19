@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "unit_tests": 74,
+  "artifact_consistency": "PASS",
+  "protected_inputs_unchanged": "PASS",
+  "curves": 6,
+  "metric_rows": 6030,
+  "historical_object_rows": 100500,
+  "test_status": "LOCKED / NOT USED"
+}

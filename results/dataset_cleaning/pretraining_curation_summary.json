@@ -1,0 +1,19 @@
+{
+  "total_p0_decisions": 27,
+  "unique_exclusions": 27,
+  "exclusion_by_split": {
+    "train": 27,
+    "valid": 0,
+    "test": 0
+  },
+  "policy_ok": 27,
+  "policy_mismatch": 0,
+  "needs_review": 0,
+  "evidence_rows": 27,
+  "mismatch_review_ids": [],
+  "count_definition": "Counts are unique excluded images. policy_mismatch counts reversed directions; needs_review counts unresolved evidence, so these counts can overlap.",
+  "status": "PASS",
+  "raw_immutability": "PASS",
+  "curated_fingerprint_unchanged": "PASS",
+  "curated_dataset_modified": false
+}

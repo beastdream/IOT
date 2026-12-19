@@ -1,0 +1,41 @@
+{
+  "train_images": 1158,
+  "gt_objects": 3047,
+  "class_counts": {
+    "With Helmet": 2009,
+    "Without Helmet": 1038
+  },
+  "tier_counts": {
+    "TIER_0_EASY": 1001,
+    "TIER_1_MODERATE": 120,
+    "TIER_2_HARD": 35,
+    "TIER_3_CRITICAL": 2
+  },
+  "without_helmet_difficulty": {
+    "EASY_CORRECT": 963,
+    "LOW_CONFIDENCE_CORRECT": 60,
+    "CLASS_CONFUSION": 11,
+    "MISSED_NO_CORRECT_CLASS_PROPOSAL": 1,
+    "LOCALIZATION_FAILURE": 3,
+    "MATCH_COMPETITION": 0
+  },
+  "all_object_difficulty": {
+    "EASY_CORRECT": 2859,
+    "LOW_CONFIDENCE_CORRECT": 141,
+    "CLASS_CONFUSION": 37,
+    "MISSED_NO_CORRECT_CLASS_PROPOSAL": 2,
+    "LOCALIZATION_FAILURE": 8,
+    "MATCH_COMPETITION": 0
+  },
+  "without_helmet_hard_images": 71,
+  "critical_no_proposal_images": 2,
+  "valid_images_used": 0,
+  "test_images_used": 0,
+  "mining_source": "TRAIN ONLY",
+  "manual_review_required": true,
+  "manual_review_queue_size": 30,
+  "status": "REVIEW_REQUIRED",
+  "checkpoint_provenance": "PASS",
+  "raw_integrity": "PASS",
+  "curated_integrity": "PASS"
+}

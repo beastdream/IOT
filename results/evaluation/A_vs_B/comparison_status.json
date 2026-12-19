@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "test_status": "LOCKED / NOT USED",
+  "training_executed": false,
+  "validation_images": 127,
+  "primary_target_improved": true,
+  "precision_safeguard": "FAIL",
+  "overall_map_safeguard": "FAIL",
+  "without_helmet_map50_safeguard": "FAIL",
+  "model_decision": "A_REMAINS_REFERENCE",
+  "policy": "Conservative descriptive non-degradation safeguards (delta >= 0); no pre-registered tolerance or significance claim. Candidate requires recall gain and all safeguards. Recall gain with both precision and overall AP loss keeps A as reference.",
+  "dataset_immutability": "PASS",
+  "training_artifact_immutability": "PASS"
+}

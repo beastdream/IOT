@@ -1,0 +1,7 @@
+path: D:\IOT\data\curated\v1
+train: D:\IOT\data\curated\v1\train\images
+val: D:\IOT\data\curated\v1\valid\images
+nc: 2
+names:
+  0: With Helmet
+  1: Without Helmet

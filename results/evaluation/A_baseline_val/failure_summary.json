@@ -1,0 +1,62 @@
+{
+  "validation_images": 127,
+  "counts": {
+    "FALSE_NEGATIVE": 84,
+    "FALSE_POSITIVE": 81,
+    "CLASS_CONFUSION": 20,
+    "LOW_CONFIDENCE": 97,
+    "TINY_OBJECT_FAILURE": 0,
+    "MULTIPLE_OBJECT_SCENE": 73
+  },
+  "per_class": {
+    "0": {
+      "ground_truth_count": 185,
+      "true_positive_count": 151,
+      "false_negative_count": 34,
+      "false_positive_count": 47,
+      "precision": 0.7626262626262627,
+      "recall": 0.8162162162162162
+    },
+    "1": {
+      "ground_truth_count": 115,
+      "true_positive_count": 65,
+      "false_negative_count": 50,
+      "false_positive_count": 34,
+      "precision": 0.6565656565656566,
+      "recall": 0.5652173913043478
+    }
+  },
+  "without_helmet": {
+    "ground_truth_count": 115,
+    "true_positive_count": 65,
+    "false_negative_count": 50,
+    "false_positive_count": 34,
+    "precision": 0.6565656565656566,
+    "recall": 0.5652173913043478,
+    "false_negative_groups": {
+      "tiny_bbox": 0,
+      "low_confidence": 30,
+      "multiple_objects": 46,
+      "occlusion_candidate": null
+    },
+    "group_counts_overlap": true,
+    "manual_review_required": true,
+    "note": "Occlusion is not inferred from geometry. Groups are associations, not established causes.",
+    "confidence_threshold": 0.25,
+    "matching_iou": 0.5
+  },
+  "confidence_distribution": {
+    "<0.25": 2261,
+    "0.25-0.50": 95,
+    "0.50-0.75": 101,
+    ">=0.75": 101
+  },
+  "matching_policy": "Confidence-ordered, class-aware, one-to-one greedy IoU >=0.5; unmatched wrong-class overlaps tagged as confusion and remain FN+FP.",
+  "confidence_threshold": 0.25,
+  "prediction_floor": 0.001,
+  "nms_iou": 0.7,
+  "max_det": 300,
+  "tiny_normalized_area_threshold": 0.001,
+  "category_counts_overlap": true,
+  "test_status": "LOCKED / NOT USED"
+}

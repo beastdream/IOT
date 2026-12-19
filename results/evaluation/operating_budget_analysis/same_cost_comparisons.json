@@ -1,0 +1,269 @@
+{
+  "STRICT": {
+    "status": "MATCHED_PAIR",
+    "pair_counts": {
+      "A_PREFERRED": 806,
+      "B_PREFERRED_UNDER_THIS_BUDGET": 0,
+      "NO_CLEAR_ADVANTAGE": 40
+    },
+    "A": {
+      "model": "A",
+      "threshold": 0.6590073108673096,
+      "Overall": {
+        "model": "A",
+        "threshold": 0.6590073108673096,
+        "scope": "Overall",
+        "TP": 142,
+        "FP": 17,
+        "FN": 158,
+        "precision": 0.8930817610062893,
+        "recall": 0.47333333333333333,
+        "F1": 0.6187363834422658,
+        "fp_per_image": 0.13385826771653545
+      },
+      "With Helmet": {
+        "model": "A",
+        "threshold": 0.6590073108673096,
+        "scope": "With Helmet",
+        "TP": 122,
+        "FP": 15,
+        "FN": 63,
+        "precision": 0.8905109489051095,
+        "recall": 0.6594594594594595,
+        "F1": 0.7577639751552795,
+        "fp_per_image": 0.11811023622047244
+      },
+      "Without Helmet": {
+        "model": "A",
+        "threshold": 0.6590073108673096,
+        "scope": "Without Helmet",
+        "TP": 20,
+        "FP": 2,
+        "FN": 95,
+        "precision": 0.9090909090909091,
+        "recall": 0.17391304347826086,
+        "F1": 0.291970802919708,
+        "fp_per_image": 0.015748031496062992
+      }
+    },
+    "B": {
+      "model": "B",
+      "threshold": 0.6497223377227783,
+      "Overall": {
+        "model": "B",
+        "threshold": 0.6497223377227783,
+        "scope": "Overall",
+        "TP": 134,
+        "FP": 16,
+        "FN": 166,
+        "precision": 0.8933333333333333,
+        "recall": 0.44666666666666666,
+        "F1": 0.5955555555555555,
+        "fp_per_image": 0.12598425196850394
+      },
+      "With Helmet": {
+        "model": "B",
+        "threshold": 0.6497223377227783,
+        "scope": "With Helmet",
+        "TP": 124,
+        "FP": 15,
+        "FN": 61,
+        "precision": 0.8920863309352518,
+        "recall": 0.6702702702702703,
+        "F1": 0.7654320987654321,
+        "fp_per_image": 0.11811023622047244
+      },
+      "Without Helmet": {
+        "model": "B",
+        "threshold": 0.6497223377227783,
+        "scope": "Without Helmet",
+        "TP": 10,
+        "FP": 1,
+        "FN": 105,
+        "precision": 0.9090909090909091,
+        "recall": 0.08695652173913043,
+        "F1": 0.15873015873015872,
+        "fp_per_image": 0.007874015748031496
+      }
+    },
+    "decision": "A_PREFERRED"
+  },
+  "BALANCED": {
+    "status": "MATCHED_PAIR",
+    "pair_counts": {
+      "A_PREFERRED": 951,
+      "B_PREFERRED_UNDER_THIS_BUDGET": 0,
+      "NO_CLEAR_ADVANTAGE": 44
+    },
+    "A": {
+      "model": "A",
+      "threshold": 0.46554505825042725,
+      "Overall": {
+        "model": "A",
+        "threshold": 0.46554505825042725,
+        "scope": "Overall",
+        "TP": 180,
+        "FP": 33,
+        "FN": 120,
+        "precision": 0.8450704225352113,
+        "recall": 0.6,
+        "F1": 0.7017543859649122,
+        "fp_per_image": 0.25984251968503935
+      },
+      "With Helmet": {
+        "model": "A",
+        "threshold": 0.46554505825042725,
+        "scope": "With Helmet",
+        "TP": 140,
+        "FP": 27,
+        "FN": 45,
+        "precision": 0.8383233532934131,
+        "recall": 0.7567567567567568,
+        "F1": 0.7954545454545454,
+        "fp_per_image": 0.2125984251968504
+      },
+      "Without Helmet": {
+        "model": "A",
+        "threshold": 0.46554505825042725,
+        "scope": "Without Helmet",
+        "TP": 40,
+        "FP": 6,
+        "FN": 75,
+        "precision": 0.8695652173913043,
+        "recall": 0.34782608695652173,
+        "F1": 0.4968944099378882,
+        "fp_per_image": 0.047244094488188976
+      }
+    },
+    "B": {
+      "model": "B",
+      "threshold": 0.4939492642879486,
+      "Overall": {
+        "model": "B",
+        "threshold": 0.4939492642879486,
+        "scope": "Overall",
+        "TP": 180,
+        "FP": 34,
+        "FN": 120,
+        "precision": 0.8411214953271028,
+        "recall": 0.6,
+        "F1": 0.7003891050583657,
+        "fp_per_image": 0.2677165354330709
+      },
+      "With Helmet": {
+        "model": "B",
+        "threshold": 0.4939492642879486,
+        "scope": "With Helmet",
+        "TP": 148,
+        "FP": 29,
+        "FN": 37,
+        "precision": 0.8361581920903954,
+        "recall": 0.8,
+        "F1": 0.8176795580110497,
+        "fp_per_image": 0.2283464566929134
+      },
+      "Without Helmet": {
+        "model": "B",
+        "threshold": 0.4939492642879486,
+        "scope": "Without Helmet",
+        "TP": 32,
+        "FP": 5,
+        "FN": 83,
+        "precision": 0.8648648648648649,
+        "recall": 0.2782608695652174,
+        "F1": 0.42105263157894735,
+        "fp_per_image": 0.03937007874015748
+      }
+    },
+    "decision": "A_PREFERRED"
+  },
+  "RECALL_ORIENTED": {
+    "status": "MATCHED_PAIR",
+    "pair_counts": {
+      "A_PREFERRED": 951,
+      "B_PREFERRED_UNDER_THIS_BUDGET": 0,
+      "NO_CLEAR_ADVANTAGE": 44
+    },
+    "A": {
+      "model": "A",
+      "threshold": 0.46554505825042725,
+      "Overall": {
+        "model": "A",
+        "threshold": 0.46554505825042725,
+        "scope": "Overall",
+        "TP": 180,
+        "FP": 33,
+        "FN": 120,
+        "precision": 0.8450704225352113,
+        "recall": 0.6,
+        "F1": 0.7017543859649122,
+        "fp_per_image": 0.25984251968503935
+      },
+      "With Helmet": {
+        "model": "A",
+        "threshold": 0.46554505825042725,
+        "scope": "With Helmet",
+        "TP": 140,
+        "FP": 27,
+        "FN": 45,
+        "precision": 0.8383233532934131,
+        "recall": 0.7567567567567568,
+        "F1": 0.7954545454545454,
+        "fp_per_image": 0.2125984251968504
+      },
+      "Without Helmet": {
+        "model": "A",
+        "threshold": 0.46554505825042725,
+        "scope": "Without Helmet",
+        "TP": 40,
+        "FP": 6,
+        "FN": 75,
+        "precision": 0.8695652173913043,
+        "recall": 0.34782608695652173,
+        "F1": 0.4968944099378882,
+        "fp_per_image": 0.047244094488188976
+      }
+    },
+    "B": {
+      "model": "B",
+      "threshold": 0.4939492642879486,
+      "Overall": {
+        "model": "B",
+        "threshold": 0.4939492642879486,
+        "scope": "Overall",
+        "TP": 180,
+        "FP": 34,
+        "FN": 120,
+        "precision": 0.8411214953271028,
+        "recall": 0.6,
+        "F1": 0.7003891050583657,
+        "fp_per_image": 0.2677165354330709
+      },
+      "With Helmet": {
+        "model": "B",
+        "threshold": 0.4939492642879486,
+        "scope": "With Helmet",
+        "TP": 148,
+        "FP": 29,
+        "FN": 37,
+        "precision": 0.8361581920903954,
+        "recall": 0.8,
+        "F1": 0.8176795580110497,
+        "fp_per_image": 0.2283464566929134
+      },
+      "Without Helmet": {
+        "model": "B",
+        "threshold": 0.4939492642879486,
+        "scope": "Without Helmet",
+        "TP": 32,
+        "FP": 5,
+        "FN": 83,
+        "precision": 0.8648648648648649,
+        "recall": 0.2782608695652174,
+        "F1": 0.42105263157894735,
+        "fp_per_image": 0.03937007874015748
+      }
+    },
+    "decision": "A_PREFERRED"
+  }
+}
