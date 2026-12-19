@@ -221,7 +221,7 @@ class Runtime:
                 self.buffer.mark_processed()
                 with self.lock:
                     self.people=people
-                    self.tracking_stats=tracker.stats()
+                    self.tracking_stats={**tracker.stats(),**machine.stats()}
                 if self.display.full():
                     try:
                         self.display.get_nowait()

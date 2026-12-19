@@ -347,6 +347,64 @@ class Decisions(unittest.TestCase):
         self.assertEqual(len(created), 1)
         self.assertEqual(created[0]['action'], 'created')
 
+    def test_fsm_reentry_merge_prevents_duplicate_event_and_keeps_truthful_duration(self):
+        machine = ViolationMachine(Settings(confirmation_seconds=1.0, max_observation_gap=0.75, lost_seconds=2.0, reentry_merge_seconds=10.0))
+        machine.update(1, 0.0, 'NONE')
+        machine.update(1, 0.5, 'NONE')
+        created = machine.update(1, 1.0, 'NONE')
+        self.assertEqual(len(created), 1)
+        event_id = created[0]['id']
+        machine.update(1, 1.5, 'NONE')
+        machine.update(1, 2.0, 'NONE')  # total active duration = 2.0s before obstacle
+        # Track lost behind obstacle (t=2.0..5.0); expire at t=4.5 closes event at 2.0s.
+        lost = machine.expire(set(), 4.5)
+        self.assertEqual(lost[0]['reason'], 'lost')
+        self.assertAlmostEqual(lost[0]['duration'], 2.0, places=5)
+        # Same track_id re-emerges still NONE at t=5.0..6.0 (within 10s merge window).
+        self.assertEqual(machine.update(1, 5.0, 'NONE'), [])
+        self.assertEqual(machine.update(1, 5.5, 'NONE'), [])
+        reopened = machine.update(1, 6.0, 'NONE')
+        self.assertEqual(len(reopened), 1)
+        self.assertEqual(reopened[0]['action'], 'reopened')
+        self.assertEqual(reopened[0]['id'], event_id)
+        self.assertEqual(reopened[0]['reentry_count'], 1)
+        self.assertAlmostEqual(reopened[0]['duration'], 3.0, places=5)  # 2.0s prior + 1.0s new (3s occlusion NOT invented!)
+        self.assertEqual(machine.stats()['reentry_merges'], 1)
+        # Continues to t=7.0 then puts helmet on -> total real duration = 2.0 + 2.0 = 4.0s.
+        machine.update(1, 6.5, 'NONE')
+        resolved = machine.update(1, 7.0, 'CORRECT')
+        self.assertEqual(resolved[0]['action'], 'ended')
+        self.assertEqual(resolved[0]['id'], event_id)
+        self.assertEqual(resolved[0]['reason'], 'resolved')
+        self.assertAlmostEqual(resolved[0]['duration'], 4.0, places=5)
+
+    def test_fsm_reentry_does_not_merge_after_resolved_type_change_or_window_expiry(self):
+        machine = ViolationMachine(Settings(confirmation_seconds=0.2, max_observation_gap=0.75, lost_seconds=1.0, reentry_merge_seconds=5.0))
+        # 1) Resolved compliance followed by re-offence -> must create NEW event ID.
+        machine.update(1, 0.0, 'NONE')
+        ev1 = machine.update(1, 0.25, 'NONE')[0]
+        machine.update(1, 0.5, 'CORRECT')  # resolved
+        machine.update(1, 0.8, 'NONE')
+        ev1_reoffend = machine.update(1, 1.05, 'NONE')[0]
+        self.assertEqual(ev1_reoffend['action'], 'created')
+        self.assertNotEqual(ev1_reoffend['id'], ev1['id'])
+        # 2) Lost as NONE, re-emerges quickly as WRONG -> different violation type, must NOT merge.
+        machine.update(2, 0.0, 'NONE')
+        ev2 = machine.update(2, 0.25, 'NONE')[0]
+        machine.expire({1}, 1.5)  # track 2 lost
+        machine.update(2, 2.0, 'WRONG')
+        ev2_wrong = machine.update(2, 2.25, 'WRONG')[0]
+        self.assertEqual(ev2_wrong['action'], 'created')
+        self.assertNotEqual(ev2_wrong['id'], ev2['id'])
+        # 3) Lost as NONE, re-emerges AFTER reentry_merge_seconds (5.0s) -> must create NEW event ID.
+        machine.update(3, 0.0, 'NONE')
+        ev3 = machine.update(3, 0.25, 'NONE')[0]
+        machine.expire({1, 2}, 1.5)  # track 3 lost at 0.25
+        machine.update(3, 6.0, 'NONE')  # 6.0 - 0.25 = 5.75 > 5.0
+        ev3_late = machine.update(3, 6.25, 'NONE')[0]
+        self.assertEqual(ev3_late['action'], 'created')
+        self.assertNotEqual(ev3_late['id'], ev3['id'])
+
     def test_person_dedupe_prevents_duplicate_tracks(self):
         tracker = TrackingManager(6, person_dedupe_iou=0.75)
         dets = [

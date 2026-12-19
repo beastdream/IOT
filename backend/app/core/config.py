@@ -47,6 +47,7 @@ class Settings(BaseModel):
     confirmation_seconds: float = Field(1, ge=.1, le=60)
     max_observation_gap: float = Field(.75, ge=.05, le=10)
     lost_seconds: float = Field(2, ge=.1, le=60)
+    reentry_merge_seconds: float = Field(10.0, ge=0, le=300)
     cooldown_seconds: float = Field(60, ge=1, le=86400)
     reminders_enabled: bool = False
     retention_days: int = Field(30, ge=1, le=3650)
