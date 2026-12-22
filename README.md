@@ -29,6 +29,26 @@ Vite proxy REST/WebSocket về backend; URL frontend là http://127.0.0.1:5173. 
 
 Khi chưa đăng nhập, giao diện hiển thị SIGN IN REQUIRED và không polling API giám sát. Nhập `SHSMS_API_TOKEN` từ `.env` vào ô Backend API token rồi chọn Sign in. Nếu phiên hết hạn, polling dừng cho đến khi đăng nhập lại. Sau khi cập nhật mã backend, hãy khởi động lại backend và tải lại trang bằng Ctrl+F5.
 
+## Chạy bằng Docker
+
+Cần Docker Desktop và file `.env` (lấy `SHSMS_API_TOKEN` và Telegram từ đây).
+
+```powershell
+docker compose up -d --build                                                      # CPU, http://127.0.0.1:8002
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build      # NVIDIA GPU (Docker Desktop + WSL2)
+docker compose logs -f                                                            # xem log; docker compose down để dừng
+```
+
+Image đã có dashboard. Dữ liệu (lịch sử vi phạm, ảnh bằng chứng, video đã tải lên, settings) nằm trong volume `shsms-data` nên còn sau khi dừng hoặc build lại. Container không thấy webcam USB của Windows; dùng video tải lên hoặc camera RTSP. Cần webcam thì chạy `scripts\run.ps1`. Ứng dụng trong Docker chạy ở cổng 8002 nên có thể chạy song song với bản `run.ps1` ở cổng 8001.
+
+## Đưa lên Render
+
+`render.yaml` là Blueprint. Đẩy code lên GitHub, rồi vào Render: **New → Blueprint**, chọn repo và nhánh, nhập `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` khi được hỏi (có thể bỏ trống), bấm **Deploy**. Token đăng nhập dashboard do Render tạo: mở service → **Environment** → `SHSMS_API_TOKEN`.
+
+Gói Free chỉ có 0,1 CPU. Image đã được chạy thử với đúng giới hạn 0,1 CPU và 512 MB: RAM cao nhất khoảng 440 MB, không bị tràn, nhưng AI mất khoảng 2,8 giây cho mỗi khung hình, nên video demo 18 giây (444 khung) cần khoảng 20 phút. Gói Free đủ để xem dashboard, lịch sử và thử cảnh báo Telegram với video ngắn. Muốn phân tích nhanh hơn thì chọn gói nhiều CPU hơn (Starter 0,5 CPU: khoảng 0,4 giây/khung) hoặc chạy trên máy có GPU. Trong `render.yaml`, `SHSMS_INFERENCE_THREADS=1` và `SHSMS_CPU_MEM_ARENA=0` được chỉnh cho CPU nhỏ; nếu đổi sang gói có nhiều CPU thì đặt số luồng bằng số CPU.
+
+Các giới hạn khác của gói Free: 512 MB RAM, không GPU, ngủ sau 15 phút không có truy cập (lần mở đầu chậm khoảng một phút), và ổ đĩa bị xóa mỗi lần khởi động lại nên lịch sử, video và settings sẽ mất (settings quay về `SHSMS_DEFAULT_SETTINGS`). Server không có camera; chỉ dùng được video tải lên. Muốn giám sát thật bằng camera thì chạy ở máy có camera (`run.ps1` hoặc Docker). Dashboard công khai trên Internet chỉ được bảo vệ bằng `SHSMS_API_TOKEN`; không chia sẻ token này.
+
 ## Sử dụng
 
 Demo nhanh: tại Overview hoặc Camera Management, nhấn **Chọn video từ máy**, duyệt đến thư mục chứa video rồi chọn file. Ứng dụng tải file lên backend, tự chuyển sang Live Monitoring và chọn chế độ Video playback; nhấn **Start** để chạy. Không cần nhập đường dẫn thủ công. File demo mặc định là SIMULATION. Có thể chọn lại cùng một file để chạy lại; hãy Stop phiên hiện tại trước khi chọn video khác.
@@ -71,7 +91,7 @@ python scripts\make_test_video.py
 Ứng dụng hoạt động khi chưa cấu hình dịch vụ ngoài. Cấu hình secret trong `.env`, bật từng dịch vụ trong Settings. `.env` và runtime data được gitignore. Không đưa key/token vào React.
 
 - **Supabase:** chạy `migrations/001_initial.sql` bằng SQL editor. Bucket `helmet-evidence` private; backend dùng service-role key. Các bảng bật RLS, không cấp truy cập anon/authenticated chung. Ảnh ngoài được blur vùng đầu người đã track khi bật `blur_external`; đây không phải bảo đảm che mọi khuôn mặt trong cảnh. Cần kiểm tra bằng chứng trước khi bật gửi thực tế.
-- **Telegram:** nhập bot token/chat ID; Test connection dùng getMe, không gửi tin. Nút test notification gửi tin rõ ràng. Sự kiện gửi sendPhoto với caption. Retry có thể gây trùng nếu API đã nhận nhưng response thất lạc; không hứa exactly-once. Reminders chỉ bật khi `reminders_enabled=true`, dùng event UUID cũ và cooldown.
+- **Telegram:** tạo bot bằng @BotFather (`/newbot`), rồi chạy `.\.venv\Scripts\python.exe scripts\setup_telegram.py`. Script kiểm tra token, tự tìm chat ID (cá nhân hoặc nhóm), ghi vào `.env` và gửi tin thử; sau đó khởi động lại backend. Bật/tắt cảnh báo tại Settings → External services. Test connection dùng getMe và getChat, không gửi tin. Nút test notification gửi tin rõ ràng. Sự kiện gửi sendPhoto với caption. Retry có thể gây trùng nếu API đã nhận nhưng response thất lạc; không hứa exactly-once. Reminders chỉ bật khi `reminders_enabled=true`, dùng event UUID cũ và cooldown.
 - **MQTT:** cài Mosquitto riêng; xem `firmware/mosquitto.conf.example`. `paho-mqtt` tùy chọn, chỉ import khi cần. ESP32 sample ở `firmware/esp32`, copy config.example.h thành config.h, cấu hình chân GPIO. Firmware chưa được compile/flash trên thiết bị thực tế trong môi trường này. ACK có correlation ID chỉ được ghi nhận khi payload xác nhận executed. Lệnh hết hạn, lịch sử cũ không được biến thành cảnh báo vật lý mới. Mất broker hoặc hết TTL chuyển UNKNOWN, không bật xanh.
 
 Simulation không gửi ra ngoài trừ khi người dùng bật `external_simulation`. Bật dịch vụ không tự gửi lại các sự kiện simulation đã tạo trước đó. Benchmark không tạo violation vận hành.

@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from fastapi import WebSocketDisconnect
 from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.core.config import Settings
@@ -38,6 +39,11 @@ class API(unittest.TestCase):
         self.assertEqual(self.client.post('/api/monitor/stop',headers={'Origin':'https://evil.test'}).status_code,403)
         with self.client.websocket_connect('/ws/status',headers={'Origin':'http://127.0.0.1:8000'}) as ws:
             self.assertEqual(ws.receive_json()['state'],'STOPPED')
+        # Deployed behind a public host name: its own page may connect, any other site may not.
+        with self.client.websocket_connect('/ws/status',headers={'Origin':'https://testserver'}) as ws:
+            self.assertEqual(ws.receive_json()['state'],'STOPPED')
+        with self.assertRaises(WebSocketDisconnect):
+            with self.client.websocket_connect('/ws/status',headers={'Origin':'https://evil.test'}) as ws: ws.receive_json()
     def test_camera_validation_and_redaction(self):
         self.assertEqual(self.client.post('/api/cameras',headers=self.headers,json={'name':'bad','kind':'webcam','source':-1}).status_code,422)
         result=self.client.post('/api/cameras',headers=self.headers,json={'name':'Gate','kind':'stream','source':'rtsp://user:password@127.0.0.1:554/live?key=secret'})
@@ -52,6 +58,11 @@ class API(unittest.TestCase):
     def test_upload_rejects_unsafe_and_invalid_video(self):
         self.assertEqual(self.client.post('/api/videos/upload',headers=self.headers,files={'file':('test.exe',b'bad')}).status_code,422)
         self.assertEqual(self.client.post('/api/videos/upload',headers=self.headers,files={'file':('test.mp4',b'bad')}).status_code,422)
+    def test_environment_defaults_apply_until_settings_are_saved(self):
+        from backend.app.core import config
+        with patch.object(config,'DATA',Path(self.temp.name)),patch.dict(os.environ,{'SHSMS_DEFAULT_SETTINGS':'{"provider":"auto","telegram_enabled":true}'}):
+            loaded=config.load_settings(); self.assertEqual((loaded.provider,loaded.telegram_enabled),('auto',True))
+            config.save_settings(Settings()); self.assertFalse(config.load_settings().telegram_enabled)
     def test_settings_validation(self):
         self.assertEqual(self.client.put('/api/settings',headers=self.headers,json={'target_fps':0}).status_code,422)
         self.assertEqual(self.client.put('/api/settings',headers=self.headers,json={'class_mapping':{0:'person'}}).status_code,422)

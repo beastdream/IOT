@@ -1,0 +1,6 @@
+services:
+  shsms:
+    build:
+      args: {RUNTIME: gpu}
+    image: shsms:gpu
+    gpus: all

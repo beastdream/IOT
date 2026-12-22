@@ -21,7 +21,7 @@ from .inference.engine import CudaUnavailableError
 from .metrics.monitor import PerformanceMonitor
 from .workers.runtime import Runtime
 from .workers.benchmark import BenchmarkEngine
-from .services.delivery import DeliveryWorkers
+from .services.delivery import DeliveryWorkers,DeliveryError
 from .capture.manager import probe
 
 class CameraInput(BaseModel):
@@ -326,13 +326,15 @@ def service_test(name:Literal['supabase','telegram','mqtt'],s=Depends(get_state)
     if not service.configured(): return {'status':'NOT_CONFIGURED'}
     try:
         result=service.test(); s.deliveries.states[name]=result; return result
+    except DeliveryError as exc: return {'status':'OFFLINE','error':str(exc)}
     except Exception: return {'status':'OFFLINE','error':name+' connection test failed'}
 
 @app.post('/api/services/telegram/notify-test',dependencies=[Depends(authorized)])
 def telegram_notify(s=Depends(get_state)):
     service=s.deliveries.services['telegram']
     if not service.configured(): raise HTTPException(409,'Telegram not configured')
-    try: service.send_message('SHSMS explicit test notification'); return {'accepted':True}
+    try: service.send_message('✅ SHSMS: tin nhắn thử. Cảnh báo vi phạm mũ bảo hộ sẽ được gửi vào đây.'); return {'accepted':True}
+    except DeliveryError as exc: raise HTTPException(502,str(exc)) from None
     except Exception: raise HTTPException(502,'Telegram test delivery failed') from None
 
 @app.get('/api/logs',dependencies=[Depends(authorized)])
@@ -363,7 +365,8 @@ async def websocket(websocket:WebSocket,channel:str):
     token=websocket.cookies.get('shsms_session','')
     origin=websocket.headers.get('origin','')
     from urllib.parse import urlsplit
-    allowed={'localhost','127.0.0.1'}
+    # Same-origin pages are allowed so the dashboard also works behind a public host name.
+    allowed={'localhost','127.0.0.1',websocket.url.hostname}
     if not expected or not secure_match(token,expected) or channel not in {'metrics','events','status'} or (origin and urlsplit(origin).hostname not in allowed):
         await websocket.close(code=1008); return
     await websocket.accept()

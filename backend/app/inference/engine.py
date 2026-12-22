@@ -112,7 +112,10 @@ class OnnxBackend:
             raise CudaUnavailableError('CUDA is unavailable in this Python environment. Install the GPU dependencies with scripts/setup.ps1.')
 
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 4
+        # Small cloud instances get a fraction of one CPU: extra threads only contend,
+        # and the CPU memory arena keeps ~140 MiB reserved after the first frame.
+        options.intra_op_num_threads = int(os.getenv('SHSMS_INFERENCE_THREADS') or 4)
+        options.enable_cpu_mem_arena = os.getenv('SHSMS_CPU_MEM_ARENA', '1') != '0'
         providers = [CPU_PROVIDER]
         if requested == CUDA_PROVIDER:
             try:

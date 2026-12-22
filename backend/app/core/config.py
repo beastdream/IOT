@@ -77,7 +77,10 @@ class Settings(BaseModel):
 
 def load_settings():
     path = DATA / 'settings.json'
-    return Settings.model_validate_json(path.read_text('utf-8')) if path.exists() else Settings()
+    if path.exists():
+        return Settings.model_validate_json(path.read_text('utf-8'))
+    # Containers without a persistent disk lose settings.json; their defaults come from the environment.
+    return Settings.model_validate_json(os.getenv('SHSMS_DEFAULT_SETTINGS') or '{}')
 
 def save_settings(settings):
     path = DATA / 'settings.json'

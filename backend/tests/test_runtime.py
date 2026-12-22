@@ -208,4 +208,18 @@ class Integration(unittest.TestCase):
                     self.assertEqual(len(tg_deliveries),1)
                 finally: runtime.close(); store.close()
 
+
+class OnnxSessionOptions(unittest.TestCase):
+    def test_threads_and_memory_arena_follow_environment(self):
+        import os
+        from backend.app.inference.engine import OnnxBackend
+        keys={'SHSMS_INFERENCE_THREADS','SHSMS_CPU_MEM_ARENA'}
+        for env,expected in (({},(4,True)),({'SHSMS_INFERENCE_THREADS':'1','SHSMS_CPU_MEM_ARENA':'0'},(1,False))):
+            with self.subTest(env=env),patch.dict(os.environ,env):
+                for key in keys-env.keys(): os.environ.pop(key,None)
+                backend=OnnxBackend(Settings(provider='CPUExecutionProvider'))
+                options=backend.session.get_session_options()
+                self.assertEqual((options.intra_op_num_threads,options.enable_cpu_mem_arena),expected)
+                backend.close()
+
 if __name__=='__main__': unittest.main()
