@@ -17,7 +17,7 @@ services:
         sync: false
       - key: SUPABASE_SERVICE_KEY  # secret key sb_secret_... (Project Settings -> API Keys), never the publishable key
         sync: false
-      # The server has no camera, so alerts can only come from uploaded demo videos.
+      # The server has no camera of its own: alerts come from uploaded videos or a phone camera opened in the dashboard.
       # Evidence photos are sent unblurred; turn blurring on in Settings -> External services.
       - key: SHSMS_DEFAULT_SETTINGS
         value: '{"provider":"auto","telegram_enabled":true,"external_simulation":true,"blur_external":false,"supabase_enabled":true}'
@@ -35,3 +35,7 @@ services:
         value: "1920"
       - key: SHSMS_MAX_FRAME_SIDE
         value: "1280"
+      # A phone camera (Live Monitoring -> "Bật camera thiết bị") is processed once every 3-7 s here,
+      # too sparse for the default 1 s voting window: live cameras vote over 10 s instead. Uploaded videos are unaffected.
+      - key: SHSMS_LIVE_SETTINGS
+        value: '{"temporal_window":10,"min_observations":3,"max_observation_gap":10,"confirmation_seconds":3,"lost_seconds":20,"reid_memory_seconds":30}'

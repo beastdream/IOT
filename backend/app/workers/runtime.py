@@ -1,11 +1,13 @@
 import copy
+import json
+import os
 import queue
 import threading
 import time
 from datetime import datetime,timezone,timedelta
 from uuid import uuid4
 import cv2
-from ..core.config import DATA
+from ..core.config import DATA,Settings
 from ..capture.manager import CaptureManager
 from ..scheduler.buffer import FrameBuffer,AdaptiveScheduler
 from ..inference.engine import create_backend
@@ -56,6 +58,9 @@ class Runtime:
             if self.busy_benchmark: raise ValueError('Benchmark owns inference engine')
             self.stop()
             self.settings=self.settings_getter().model_copy(deep=True)
+            if camera['kind']!='file' and os.getenv('SHSMS_LIVE_SETTINGS'):
+                # Slow servers see a live camera a few times a minute: the cloud deployment loosens the timing here.
+                self.settings=Settings.model_validate({**self.settings.model_dump(),**json.loads(os.environ['SHSMS_LIVE_SETTINGS'])})
             if self.settings.box_convention=='unverified': raise ValueError('Verify dataset box convention')
             engine=create_backend(self.settings)
             self.backend_info=dict(engine.info,model=self.settings.model)

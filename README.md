@@ -39,7 +39,7 @@ docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build    
 docker compose logs -f                                                            # xem log; docker compose down để dừng
 ```
 
-Image đã có dashboard. Dữ liệu (lịch sử vi phạm, ảnh bằng chứng, video đã tải lên, settings) nằm trong volume `shsms-data` nên còn sau khi dừng hoặc build lại. Container không thấy webcam USB của Windows; dùng video tải lên hoặc camera RTSP. Cần webcam thì chạy `scripts\run.ps1`. Ứng dụng trong Docker chạy ở cổng 8002 nên có thể chạy song song với bản `run.ps1` ở cổng 8001.
+Image đã có dashboard. Dữ liệu (lịch sử vi phạm, ảnh bằng chứng, video đã tải lên, settings) nằm trong volume `shsms-data` nên còn sau khi dừng hoặc build lại. Container không thấy webcam USB của Windows; dùng video tải lên, camera RTSP, hoặc camera của thiết bị qua trình duyệt (mở http://localhost:8002, xem mục bên dưới). Cần webcam thì chạy `scripts\run.ps1`. Ứng dụng trong Docker chạy ở cổng 8002 nên có thể chạy song song với bản `run.ps1` ở cổng 8001.
 
 ## Đưa lên Render
 
@@ -47,7 +47,16 @@ Image đã có dashboard. Dữ liệu (lịch sử vi phạm, ảnh bằng chứ
 
 Gói Free chỉ có 0,1 CPU. Image đã được chạy thử với đúng giới hạn 0,1 CPU và 512 MB: RAM cao nhất khoảng 440 MB, không bị tràn, nhưng AI mất khoảng 2,8 giây cho mỗi khung hình, nên video demo 18 giây (444 khung) cần khoảng 20 phút. Gói Free đủ để xem dashboard, lịch sử và thử cảnh báo Telegram với video ngắn. Muốn phân tích nhanh hơn thì chọn gói nhiều CPU hơn (Starter 0,5 CPU: khoảng 0,4 giây/khung) hoặc chạy trên máy có GPU. Trong `render.yaml`, `SHSMS_INFERENCE_THREADS=1` và `SHSMS_CPU_MEM_ARENA=0` được chỉnh cho CPU nhỏ; nếu đổi sang gói có nhiều CPU thì đặt số luồng bằng số CPU. Giải mã video 4K tốn thêm khoảng 170 MB RAM, nên trên Render video lớn hơn 1080p bị từ chối ngay khi tải lên (`SHSMS_MAX_SOURCE_SIDE=1920`), còn khung hình được thu nhỏ còn cạnh dài 1280 px ngay khi đọc (`SHSMS_MAX_FRAME_SIDE=1280`). Khi chạy trên máy, mặc định không có giới hạn nào.
 
-Các giới hạn khác của gói Free: 512 MB RAM, không GPU, ngủ sau 15 phút không có truy cập (lần mở đầu chậm khoảng một phút), và ổ đĩa bị xóa mỗi lần khởi động lại nên lịch sử, video và settings sẽ mất (settings quay về `SHSMS_DEFAULT_SETTINGS`). Server không có camera; chỉ dùng được video tải lên. Muốn giám sát thật bằng camera thì chạy ở máy có camera (`run.ps1` hoặc Docker). Dashboard công khai trên Internet chỉ được bảo vệ bằng `SHSMS_API_TOKEN`; không chia sẻ token này.
+Các giới hạn khác của gói Free: 512 MB RAM, không GPU, ngủ sau 15 phút không có truy cập (lần mở đầu chậm khoảng một phút), và ổ đĩa bị xóa mỗi lần khởi động lại nên lịch sử, video và settings sẽ mất (settings quay về `SHSMS_DEFAULT_SETTINGS`). Server không có camera riêng: dùng video tải lên hoặc camera điện thoại/laptop mở dashboard (mục dưới). Dashboard công khai trên Internet chỉ được bảo vệ bằng `SHSMS_API_TOKEN`; không chia sẻ token này.
+
+## Camera điện thoại hoặc laptop (qua trình duyệt)
+
+Ở Live Monitoring, khung **Camera của thiết bị này** dùng camera của chính máy đang mở dashboard (điện thoại, máy tính bảng hoặc laptop). Nhấn **Bật camera thiết bị** và cho phép trình duyệt dùng camera. Ứng dụng tự tạo nguồn `Camera thiết bị · browser` và bắt đầu một phiên LIVE. Trang gửi ảnh JPEG (cạnh dài tối đa 1280 px) lên `POST /api/browser-camera/frame`, nhanh bằng tốc độ máy chủ xử lý được. Vi phạm được cảnh báo qua Telegram/Supabase như với camera thật, và video có nhận diện hiện ở khung bên dưới.
+
+- Chuyển sang trang khác thì camera vẫn chạy trong một khung nhỏ ở góc màn hình. **Đổi camera** chuyển giữa camera trước và sau. **Tắt camera** hoặc **Stop** kết thúc phiên. Nếu một thiết bị khác bật camera, thiết bị cũ tự dừng.
+- Trình duyệt chỉ cho dùng camera trên HTTPS hoặc localhost. Dùng được với `https://<service>.onrender.com`, hoặc `http://localhost:8001` trên chính máy chạy backend. Mở dashboard trên điện thoại qua `http://192.168.x.x:8001` sẽ không bật được camera.
+- Giữ màn hình điện thoại sáng (trang đã xin giữ màn hình sáng khi trình duyệt hỗ trợ). Khi khóa màn hình, trình duyệt dừng camera; phiên vẫn chạy và tiếp tục khi có ảnh mới.
+- Trên Render Free mỗi ảnh mất khoảng 3–7 giây, quá thưa so với cửa sổ voting mặc định 1 giây. Vì vậy `SHSMS_LIVE_SETTINGS` trong `render.yaml` nới thời gian cho nguồn live: cửa sổ 10 s, tối thiểu 3 lần quan sát, xác nhận sau 3 s, mất dấu sau 20 s. Video tải lên không bị ảnh hưởng. Khi chạy thử với đúng giới hạn 0,1 CPU/512 MB, vi phạm được xác nhận sau khoảng 12 giây, RAM (anon) cao nhất khoảng 380 MB, không bị tràn.
 
 ## Sử dụng
 
@@ -55,7 +64,7 @@ Demo nhanh: tại Overview hoặc Camera Management, nhấn **Chọn video từ 
 
 1. Camera Management: thêm USB index (0,1,…), RTSP/HTTP URL hoặc đường dẫn video local. Có kiểm tra nguồn và quét webcam. Có thể upload MP4/AVI/MKV/MOV trong Live Monitoring (giới hạn 1 GiB, kiểm tra decoder).
 2. Settings: chọn model, CPU/CUDA, cấu hình ROI chuẩn hóa `[x1,y1,x2,y2]`, overlay, FPS, voting, xác nhận, cooldown, retention. Dừng phiên trước khi lưu. Kích thước input đọc từ ONNX thực tế; hai model hiện cố định 640×640, đổi kích thước cần export lại.
-3. Live Monitoring: chọn nguồn và chế độ, Start/Pause/Resume/Stop/Restart. Video file mặc định tạo sự kiện **SIMULATION**. Xem lịch sử với filter SIMULATION; LIVE được tách riêng.
+3. Live Monitoring: chọn nguồn và chế độ, Start/Pause/Resume/Stop/Restart; hoặc **Bật camera thiết bị** để dùng camera của máy đang mở trang. Video file mặc định tạo sự kiện **SIMULATION**. Xem lịch sử với filter SIMULATION; LIVE được tách riêng.
 4. Performance: số đo thật, phân vị và CSV. Chỉ số chưa đo là N/A. Chưa có timestamp exposure của camera nên camera-to-application latency là N/A.
 5. Benchmark: chọn video file, chạy lần lượt O2M/O2O trên cùng provider/cấu hình; kết quả lưu SQLite, export JSON có hash model/video, cấu hình, latency và FPS. Benchmark hỗ trợ tracking/voting on-off, FIFO full analysis, latest playback và adaptive sampling; accuracy cần ground truth.
 

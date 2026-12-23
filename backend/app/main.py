@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Literal
 from uuid import uuid4
 import cv2
+import numpy as np
 from fastapi import FastAPI,Depends,HTTPException,UploadFile,File,Request,WebSocket,WebSocketDisconnect,Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse,FileResponse,Response
@@ -18,6 +19,7 @@ from pydantic import BaseModel,Field,model_validator
 from .core.config import ROOT,DATA,MODEL_DIR,Settings,load_settings,save_settings
 from .database.store import Store
 from .inference.engine import CudaUnavailableError
+from .capture.browser import FEED as BROWSER_FEED,SOURCE as BROWSER_SOURCE
 from .metrics.monitor import PerformanceMonitor
 from .workers.runtime import Runtime
 from .workers.benchmark import BenchmarkEngine
@@ -27,13 +29,15 @@ from .capture.manager import probe
 class CameraInput(BaseModel):
     name: str=Field(min_length=1,max_length=100)
     location: str=Field('',max_length=200)
-    kind: Literal['webcam','stream','file']
+    kind: Literal['webcam','stream','file','browser']
     source: str | int
 
     @model_validator(mode='after')
     def source_validation(self):
         if self.kind=='webcam':
             if not isinstance(self.source,int) or not 0<=self.source<=16: raise ValueError('Webcam index must be 0–16')
+        elif self.kind=='browser':
+            if self.source!=BROWSER_SOURCE: raise ValueError(f'Browser camera source must be {BROWSER_SOURCE!r}')
         elif self.kind=='stream':
             if not isinstance(self.source,str) or not self.source.startswith(('rtsp://','rtsps://','http://','https://')): raise ValueError('Unsupported stream URL')
         else:
@@ -213,6 +217,24 @@ async def upload(file:UploadFile=File(...),s=Depends(get_state)):
     except Exception:
         path.unlink(missing_ok=True); raise
     finally: await file.close()
+
+def frame_interval_ms(metrics):
+    """How often a browser should send: about one frame per pipeline run, so a slow server is not flooded."""
+    with metrics.lock:  # the first frames count as warm-up: on a slow server they alone take tens of seconds
+        recent=sorted(list(metrics.samples.get('pipeline_compute_ms') or metrics.warmup_samples.get('pipeline_compute_ms') or ())[-5:])
+    return 500 if not recent else int(min(5000,max(100,recent[len(recent)//2]*1.1)))
+
+@app.post('/api/browser-camera/frame',dependencies=[Depends(authorized)])
+async def browser_frame(request:Request,session:str='',s=Depends(get_state)):
+    # A device sends the session id it started; when another device starts a new session, the old one is told to stop.
+    body=await request.body()
+    if len(body)>4*1024*1024: raise HTTPException(413,'Ảnh quá lớn (tối đa 4 MB)')
+    image=await asyncio.to_thread(cv2.imdecode,np.frombuffer(body,np.uint8),cv2.IMREAD_COLOR) if body else None
+    if image is None: raise HTTPException(422,'Không đọc được ảnh JPEG')
+    camera=s.runtime.camera or {}
+    monitoring=s.runtime.state in {'RUNNING','PAUSED'} and camera.get('kind')=='browser' and session==s.runtime.session_id
+    if monitoring: BROWSER_FEED.put(image)
+    return {'monitoring':monitoring,'interval_ms':frame_interval_ms(s.metrics)}
 
 @app.post('/api/monitor/start',dependencies=[Depends(authorized)])
 def start(body:StartInput,s=Depends(get_state)):
