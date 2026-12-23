@@ -25,3 +25,9 @@ services:
         value: "0"
       - key: OMP_NUM_THREADS
         value: "1"
+      # Decoding 4K H.264 alone takes ~170 MB, so 4K uploads ran out of memory: refuse videos
+      # above 1080p, and shrink frames as they are read (the model only sees 640x640).
+      - key: SHSMS_MAX_SOURCE_SIDE
+        value: "1920"
+      - key: SHSMS_MAX_FRAME_SIDE
+        value: "1280"

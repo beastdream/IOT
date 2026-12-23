@@ -58,6 +58,19 @@ class API(unittest.TestCase):
     def test_upload_rejects_unsafe_and_invalid_video(self):
         self.assertEqual(self.client.post('/api/videos/upload',headers=self.headers,files={'file':('test.exe',b'bad')}).status_code,422)
         self.assertEqual(self.client.post('/api/videos/upload',headers=self.headers,files={'file':('test.mp4',b'bad')}).status_code,422)
+    def test_upload_resolution_limit(self):
+        import cv2,numpy as np
+        video=Path(self.temp.name)/'wide.avi'
+        writer=cv2.VideoWriter(str(video),cv2.VideoWriter_fourcc(*'MJPG'),10,(320,240))
+        for _ in range(3): writer.write(np.zeros((240,320,3),np.uint8))
+        writer.release()
+        upload=lambda:self.client.post('/api/videos/upload',headers=self.headers,files={'file':('wide.avi',video.read_bytes())})
+        with patch.dict(os.environ,{'SHSMS_MAX_SOURCE_SIDE':'200'}):
+            refused=upload()
+        self.assertEqual(refused.status_code,422)
+        self.assertIn('320×240 vượt giới hạn 200 px',refused.json()['detail'])
+        self.assertEqual(list((Path(self.temp.name)/'uploads').iterdir()),[])
+        self.assertEqual(upload().status_code,200)
     def test_environment_defaults_apply_until_settings_are_saved(self):
         from backend.app.core import config
         with patch.object(config,'DATA',Path(self.temp.name)),patch.dict(os.environ,{'SHSMS_DEFAULT_SETTINGS':'{"provider":"auto","telegram_enabled":true}'}):

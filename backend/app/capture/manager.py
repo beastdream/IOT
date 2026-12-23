@@ -1,4 +1,5 @@
 import hashlib
+import os
 import threading
 import time
 import cv2
@@ -25,6 +26,8 @@ class CaptureManager:
         self.reconnections=0
         self.target_fps=target_fps
         self.max_frames=max_frames
+        # 0 keeps full resolution. Small cloud instances cannot hold 4K frames in memory.
+        self.max_side=int(os.getenv('SHSMS_MAX_FRAME_SIDE') or 0)
 
     def run(self):
         sequence=0
@@ -67,6 +70,9 @@ class CaptureManager:
                             return
                         self.state='DISCONNECTED'
                         break
+                    if self.max_side and max(image.shape[:2])>self.max_side:
+                        scale=self.max_side/max(image.shape[:2])
+                        image=cv2.resize(image,(round(image.shape[1]*scale),round(image.shape[0]*scale)),interpolation=cv2.INTER_AREA)
                     pts=self.capture.get(cv2.CAP_PROP_POS_MSEC)/1000 if self.is_file else received/1e9
                     if self.is_file and (pts<=last_pts and sequence>0):
                         if not (fps and fps>0): raise ValueError('Video has no usable PTS or FPS')

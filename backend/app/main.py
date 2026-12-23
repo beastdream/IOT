@@ -205,6 +205,10 @@ async def upload(file:UploadFile=File(...),s=Depends(get_state)):
                 await asyncio.to_thread(output.write,chunk)
         result=await asyncio.to_thread(probe,str(path),True)
         if not result['connected']: raise HTTPException(422,'Not a readable video')
+        # Decoding alone needs ~170 MB for 4K H.264, more than a 512 MB instance has left after the model.
+        limit=int(os.getenv('SHSMS_MAX_SOURCE_SIDE') or 0)
+        if limit and max(result['width'],result['height'])>limit:
+            raise HTTPException(422,f"Video {result['width']}×{result['height']} vượt giới hạn {limit} px của máy chủ này (không đủ RAM). Hãy dùng video 1080p hoặc nhỏ hơn.")
         return public_camera(s.store.save_camera(dict(name=Path(file.filename).stem[:100],location='',kind='file',source=str(path))))
     except Exception:
         path.unlink(missing_ok=True); raise
