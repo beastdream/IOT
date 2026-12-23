@@ -1,4 +1,4 @@
-type AlertSettings={telegram_enabled?:boolean;external_simulation?:boolean}
+type AlertSettings={telegram_enabled?:boolean;external_simulation?:boolean;blur_external?:boolean}
 export function TelegramAlerts({settings,service,disabled,onChange}:{
   settings:AlertSettings;service?:{status?:string;error?:string};disabled:boolean;
   onChange:(patch:Record<string,unknown>)=>Promise<void>
@@ -12,6 +12,8 @@ export function TelegramAlerts({settings,service,disabled,onChange}:{
       onChange={event=>void onChange({telegram_enabled:event.target.checked})}/>Gửi ảnh và thông tin khi có vi phạm mới</label>
     <label className="check-label"><input type="checkbox" checked={settings.external_simulation??false} disabled={disabled}
       onChange={event=>void onChange({external_simulation:event.target.checked})}/>Gửi cả vi phạm từ video demo (áp dụng cho mọi dịch vụ đang bật)</label>
+    <label className="check-label"><input type="checkbox" checked={settings.blur_external??true} disabled={disabled}
+      onChange={event=>void onChange({blur_external:event.target.checked})}/>Làm mờ vùng đầu người trong ảnh gửi đi (tắt để thấy rõ mặt)</label>
     {disabled&&<small className="muted">Dừng giám sát trước khi đổi cài đặt.</small>}
   </div>
 }
