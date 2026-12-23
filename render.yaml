@@ -13,10 +13,14 @@ services:
         sync: false
       - key: TELEGRAM_CHAT_ID
         sync: false
+      - key: SUPABASE_URL          # https://<project>.supabase.co (Project Settings -> Data API)
+        sync: false
+      - key: SUPABASE_SERVICE_KEY  # secret key sb_secret_... (Project Settings -> API Keys), never the publishable key
+        sync: false
       # The server has no camera, so alerts can only come from uploaded demo videos.
       # Evidence photos are sent unblurred; turn blurring on in Settings -> External services.
       - key: SHSMS_DEFAULT_SETTINGS
-        value: '{"provider":"auto","telegram_enabled":true,"external_simulation":true,"blur_external":false}'
+        value: '{"provider":"auto","telegram_enabled":true,"external_simulation":true,"blur_external":false,"supabase_enabled":true}'
       # The free plan has 0.1 CPU: one thread runs twice as fast as four there,
       # and disabling the ONNX Runtime memory arena keeps the process well under 512 MB.
       - key: SHSMS_INFERENCE_THREADS

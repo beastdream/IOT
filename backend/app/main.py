@@ -291,6 +291,7 @@ def signed_evidence_url(event_id:str,s=Depends(get_state)):
     service=s.deliveries.services['supabase']
     if not path or not service.configured(): raise HTTPException(404,'Cloud evidence not available')
     try: return {'url':service.signed_url(path),'expires_in':300}
+    except DeliveryError as exc: raise HTTPException(502,str(exc)) from None
     except Exception: raise HTTPException(502,'Cannot create signed evidence URL') from None
 
 @app.get('/api/evidence/{event_id}/{kind}',dependencies=[Depends(authorized)])

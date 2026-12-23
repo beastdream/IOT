@@ -12,65 +12,73 @@ class DeliveryError(Exception):
         super().__init__(message)
         self.retry_after=retry_after
 
+def supabase_error(status,body):
+    """Actionable message for a rejected Supabase request. The response body is only matched, never returned."""
+    text=str(body).lower()
+    if 'pgrst205' in text or 'could not find the table' in text or ('relation' in text and 'does not exist' in text):
+        return 'Supabase: chưa có bảng dữ liệu. Mở SQL Editor của project, dán nội dung migrations/001_initial.sql rồi bấm Run'
+    if 'bucket not found' in text:
+        return 'Supabase: chưa có bucket helmet-evidence. Chạy migrations/001_initial.sql trong SQL Editor'
+    if status in (401,403) or any(word in text for word in ('invalid api key','invalid jwt','unauthorized','invalid signature')):
+        return 'Supabase: khóa bị từ chối. SUPABASE_SERVICE_KEY phải là secret key (sb_secret_...) hoặc service_role, không phải publishable/anon key'
+    if status==404: return 'Supabase: không tìm thấy project, kiểm tra SUPABASE_URL'
+    return f'Supabase từ chối yêu cầu (HTTP {status})'
+
 class SupabaseService:
     name='supabase'
     def __init__(self,root,metrics): self.root,self.metrics=root,metrics
     def configured(self): return bool(os.getenv('SUPABASE_URL') and os.getenv('SUPABASE_SERVICE_KEY'))
+    def bucket(self): return os.getenv('SUPABASE_BUCKET') or 'helmet-evidence'
     def headers(self):
-        key=os.getenv('SUPABASE_SERVICE_KEY','')
-        return {'apikey':key,'Authorization':'Bearer '+key}
+        key=os.getenv('SUPABASE_SERVICE_KEY','').strip()
+        # Secret keys (sb_secret_...) are not JWTs: Supabase rejects them in Authorization ("Invalid JWT").
+        return {'apikey':key,'Authorization':'Bearer '+key} if key.startswith('eyJ') else {'apikey':key}
+    def call(self,client,method,path,headers=None,**kwargs):
+        url=os.environ['SUPABASE_URL'].strip().rstrip('/')+path
+        try: r=client.request(method,url,headers={**self.headers(),**(headers or {})},**kwargs)
+        except (httpx.TransportError,httpx.InvalidURL): raise DeliveryError('Supabase: không kết nối được, kiểm tra SUPABASE_URL và mạng Internet') from None
+        if r.is_error: raise DeliveryError(supabase_error(r.status_code,r.text))
+        return r
     def test(self):
         with httpx.Client(timeout=10) as client:
-            r=client.get(os.environ['SUPABASE_URL'].rstrip('/')+'/rest/v1/violations?select=id&limit=1',headers=self.headers())
-            r.raise_for_status()
-        return {'status':'ONLINE'}
+            self.call(client,'GET','/rest/v1/violations?select=id&limit=1')
+            self.call(client,'GET','/storage/v1/bucket/'+quote(self.bucket()))
+        return {'status':'ONLINE','bucket':self.bucket()}
     def send(self,event):
-        base=os.environ['SUPABASE_URL'].rstrip('/')
-        bucket=os.getenv('SUPABASE_BUCKET','helmet-evidence')
         evidence=event.get('evidence',{})
         path=evidence.get('external')
         with httpx.Client(timeout=15) as client:
             if path:
                 start=time.perf_counter_ns()
-                result=client.post(base+'/storage/v1/object/'+quote(bucket)+'/'+quote(path,safe='/'),
-                    headers={**self.headers(),'Content-Type':'image/jpeg','x-upsert':'true'},content=(self.root/path).read_bytes())
-                result.raise_for_status()
+                self.call(client,'POST','/storage/v1/object/'+quote(self.bucket())+'/'+quote(path,safe='/'),
+                    headers={'Content-Type':'image/jpeg','x-upsert':'true'},content=(self.root/path).read_bytes())
                 self.metrics.add(supabase_upload_ms=(time.perf_counter_ns()-start)/1e6)
             # Parent records are upserted first to preserve FK integrity.
             camera={'id':event['camera_id'],'name':event.get('camera_name','Camera'),'location':event.get('camera_location','')}
             session={'id':event['session_id'],'camera_id':event['camera_id'],'mode':event['mode']}
+            upsert={'Prefer':'resolution=merge-duplicates'}
             for table,payload in [('cameras',camera),('monitoring_sessions',session),('violations',{
                 'id':event['id'],'camera_id':event['camera_id'],'session_id':event['session_id'],
                 'track_id':event['track_id'],'violation_type':event['violation_type'],'mode':event['mode'],
                 'created_at':event['created_at'],'duration':event['duration'],'acknowledged':event.get('acknowledged',False),
                 'false_alarm':event.get('false_alarm',False),'metadata':event})]:
                 start=time.perf_counter_ns()
-                r=client.post(base+'/rest/v1/'+table+'?on_conflict=id',headers={**self.headers(),'Prefer':'resolution=merge-duplicates'},json=payload)
-                r.raise_for_status()
+                self.call(client,'POST','/rest/v1/'+table+'?on_conflict=id',headers=upsert,json=payload)
                 self.metrics.add(supabase_database_ms=(time.perf_counter_ns()-start)/1e6)
             if path:
-                r=client.post(base+'/rest/v1/violation_evidence?on_conflict=violation_id,kind',headers={**self.headers(),'Prefer':'resolution=merge-duplicates'},
-                              json={'violation_id':event['id'],'kind':'external','storage_path':path})
-                r.raise_for_status()
+                self.call(client,'POST','/rest/v1/violation_evidence?on_conflict=violation_id,kind',headers=upsert,
+                          json={'violation_id':event['id'],'kind':'external','storage_path':path})
 
     def signed_url(self,path):
-        base=os.environ['SUPABASE_URL'].rstrip('/')
-        with httpx.Client(timeout=10) as c:
-            r=c.post(base+'/storage/v1/object/sign/'+quote(os.getenv('SUPABASE_BUCKET','helmet-evidence'))+'/'+quote(path,safe='/'),
-                     headers=self.headers(),json={'expiresIn':300})
-            r.raise_for_status()
-            return base+'/storage/v1'+r.json()['signedURL']
+        with httpx.Client(timeout=10) as client:
+            r=self.call(client,'POST','/storage/v1/object/sign/'+quote(self.bucket())+'/'+quote(path,safe='/'),json={'expiresIn':300})
+            return os.environ['SUPABASE_URL'].strip().rstrip('/')+'/storage/v1'+r.json()['signedURL']
 
     def purge(self,event):
-        base=os.environ['SUPABASE_URL'].rstrip('/')
         path=event.get('evidence',{}).get('external')
         with httpx.Client(timeout=15) as client:
-            if path:
-                r=client.request('DELETE',base+'/storage/v1/object/'+quote(os.getenv('SUPABASE_BUCKET','helmet-evidence')),
-                    headers=self.headers(),json={'prefixes':[path]})
-                r.raise_for_status()
-            r=client.delete(base+'/rest/v1/violations',headers=self.headers(),params={'id':'eq.'+event['id']})
-            r.raise_for_status()
+            if path: self.call(client,'DELETE','/storage/v1/object/'+quote(self.bucket()),json={'prefixes':[path]})
+            self.call(client,'DELETE','/rest/v1/violations',params={'id':'eq.'+event['id']})
 
 TELEGRAM_API='https://api.telegram.org'
 VIOLATION_TITLES={'NONE':'🚨 KHÔNG ĐỘI MŨ BẢO HỘ','WRONG':'⚠️ ĐỘI MŨ BẢO HỘ SAI CÁCH'}

@@ -18,4 +18,4 @@
 .breakdown-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .2s ease}
 .breakdown-fill.peak{background:#ef7584}
 .bottleneck-tag{margin-left:8px;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e3667522;color:#ef7584;border:1px solid #e3667540}
-.telegram-alerts{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:18px 0 14px}.telegram-alerts h3,.telegram-alerts p{margin:0}.telegram-alerts code{overflow-wrap:anywhere}
+.service-options{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:18px 0 14px}.service-options h3,.service-options p{margin:0}.service-options code{overflow-wrap:anywhere}
