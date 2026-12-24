@@ -11,21 +11,20 @@ class Persistence(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory(); self.path=Path(self.temp.name)/'test.sqlite3'; self.store=Store(self.path)
     def tearDown(self): self.store.close(); self.temp.cleanup()
     def test_transactional_duplicate_prevention(self):
-        self.assertTrue(self.store.persist(event(),['supabase','telegram','mqtt']))
+        self.assertTrue(self.store.persist(event(),['supabase','telegram']))
         self.assertFalse(self.store.persist(event(),['supabase','telegram']))
         self.assertEqual(self.store.list_events()['total'],1)
-        self.assertEqual(len(self.store.get_event('event-1')['deliveries']),3)
+        self.assertEqual(len(self.store.get_event('event-1')['deliveries']),2)
     def test_restart_recovers_processing(self):
         self.store.persist(event(),['telegram']); self.store.claim('telegram'); self.store.close()
         self.store=Store(self.path)
         claimed=self.store.claim('telegram'); self.assertIsNotNone(claimed); self.assertEqual(claimed[1],2)
     def test_independent_destinations_and_backoff(self):
-        self.store.persist(event(),['supabase','telegram','mqtt'])
+        self.store.persist(event(),['supabase','telegram'])
         payload,attempt=self.store.claim('telegram')
         self.store.delivered(payload['id'],'telegram',False,attempt,'offline')
         self.assertIsNone(self.store.claim('telegram'))
         self.assertIsNotNone(self.store.claim('supabase'))
-        self.assertIsNotNone(self.store.claim('mqtt'))
     def test_dead_letter_manual_retry(self):
         self.store.persist(event(),['telegram'])
         self.store.claim('telegram'); self.store.delivered('event-1','telegram',False,8,'offline')

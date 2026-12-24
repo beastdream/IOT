@@ -1,7 +1,0 @@
-# Use a private LAN. Create credentials with mosquitto_passwd.
-listener 1883 0.0.0.0
-allow_anonymous false
-password_file ./passwords
-persistence true
-persistence_location ./mqtt-data/
-# Configure TLS and topic ACLs before exposing outside the trusted local network.

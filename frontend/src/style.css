@@ -21,3 +21,23 @@
 .service-options{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:18px 0 14px}.service-options h3,.service-options p{margin:0}.service-options code{overflow-wrap:anywhere}
 .device-camera-row{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.device-camera-text{flex:1;min-width:240px}.device-camera-text h2{margin-bottom:6px}.device-camera-text p{margin:0}.device-camera-actions{display:flex;gap:10px;flex-wrap:wrap}.device-camera-live{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:16px;font-size:14px}.device-camera-live[hidden]{display:none}.device-camera-live video{width:240px;max-width:100%;max-height:240px;object-fit:contain;background:#05090e;border-radius:8px;border:1px solid var(--border)}.device-camera>p{margin:14px 0 0;font-size:14px}
 .device-camera.floating{position:fixed;right:16px;bottom:16px;z-index:15;width:236px;padding:12px;margin:0;box-shadow:0 8px 30px #0006}.device-camera.floating .device-camera-text,.device-camera.floating .flip,.device-camera.floating .device-camera-live span{display:none}.device-camera.floating .device-camera-live{margin-top:10px}.device-camera.floating .device-camera-live video{width:100%}
+
+.login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;background:radial-gradient(circle at 20% 20%,#1f9d871c,transparent 45%),radial-gradient(circle at 80% 80%,#3b82f614,transparent 45%),var(--bg)}
+.login-theme-btn{position:fixed;top:20px;right:20px;border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:9px;color:var(--text)}
+.login-card{width:100%;max-width:440px;padding:34px 32px;margin:0;box-shadow:0 18px 48px #00000026}
+.login-brand{display:flex;align-items:center;gap:14px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--border)}
+.login-brand strong{display:block;font-size:22px;letter-spacing:2px;line-height:1.1}
+.login-brand span{display:block;font-size:10px;letter-spacing:1.4px;color:var(--muted);margin-top:5px}
+.login-heading h1{font-size:24px;margin:8px 0 8px}
+.login-heading p{font-size:14px;margin:0 0 22px}
+.login-form{display:flex;flex-direction:column;gap:16px}
+.login-field{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:var(--text)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .input-icon{position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.input-wrap input{width:100%;padding:11px 40px 11px 38px}
+.password-toggle{position:absolute;right:8px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:6px;border-radius:4px}
+.password-toggle:hover{color:var(--text)}
+.login-submit{width:100%;min-height:43px;margin-top:4px}
+.login-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.user-pill{gap:6px;color:var(--text)}
+.logout-btn{min-height:34px;padding:6px 12px;font-size:13px}

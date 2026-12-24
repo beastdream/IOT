@@ -49,13 +49,17 @@ class BrowserCameraAPI(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup); root=Path(temp.name)
         settings=Settings(provider='CPUExecutionProvider',min_observations=3,confirmation_seconds=.2,max_observation_gap=2)
-        for patcher in (patch.dict(os.environ,{'SHSMS_API_TOKEN':'test-api-token','SHSMS_LIVE_SETTINGS':'{"lost_seconds":20}'}),
+        for patcher in (patch.dict(os.environ,{'SHSMS_ADMIN_USERNAME':'Admin','SHSMS_ADMIN_PASSWORD':'test-password','SHSMS_LIVE_SETTINGS':'{"lost_seconds":20}'}),
                         patch('backend.app.main.DATA',root),patch('backend.app.workers.runtime.DATA',root),
                         patch('backend.app.main.load_settings',return_value=settings),
                         patch('backend.app.workers.runtime.create_backend',SyntheticBackend)):
             patcher.start(); self.addCleanup(patcher.stop)
         self.client=TestClient(app); self.client.__enter__(); self.addCleanup(self.client.__exit__,None,None,None)
+        login=self.client.post('/api/auth/session',json={'username':'Admin','password':'test-password'})
+        self.assertEqual(login.status_code,200,login.text)
         self.headers={'Authorization':'Bearer test-api-token'}
+
+        self.headers={'Authorization':'Bearer '+login.json()['token']}
 
     def post(self,body,session=''):
         return self.client.post('/api/browser-camera/frame',params={'session':session},

@@ -1,9 +1,7 @@
-import json
 import os
 import threading
 import time
-from datetime import datetime,timezone
-from uuid import uuid4
+from datetime import datetime
 from urllib.parse import quote
 import httpx
 
@@ -161,100 +159,11 @@ class TelegramService:
         self.last_sent=time.monotonic()
         self.metrics.add(telegram_api_ms=(time.perf_counter_ns()-start)/1e6)
 
-class MQTTService:
-    name='mqtt'
-    def __init__(self,root,metrics):
-        self.metrics=metrics
-        self.client=None
-        self.connected=threading.Event()
-        self.pending={}
-        self.devices={}
-        self.lock=threading.Lock()
-    def configured(self): return bool(os.getenv('MQTT_HOST'))
-    def connect(self):
-        if self.client: return
-        import paho.mqtt.client as mqtt
-        self.client=mqtt.Client(mqtt.CallbackAPIVersion.VERSION2,client_id='shsms-'+str(uuid4()),protocol=mqtt.MQTTv311)
-        if os.getenv('MQTT_USERNAME'): self.client.username_pw_set(os.environ['MQTT_USERNAME'],os.getenv('MQTT_PASSWORD'))
-        def on_connect(client,userdata,flags,reason,properties):
-            if reason==0:
-                self.connected.set()
-                client.subscribe('helmet/devices/+/ack',1)
-                client.subscribe('helmet/devices/+/heartbeat',1)
-        def on_disconnect(*args): self.connected.clear()
-        self.client.on_connect=on_connect
-        self.client.on_disconnect=on_disconnect
-        self.client.on_message=self.on_message
-        self.client.connect_async(os.environ['MQTT_HOST'],int(os.getenv('MQTT_PORT',1883)),30)
-        self.client.loop_start()
-    def on_message(self,client,userdata,message):
-        try:
-            payload=json.loads(message.payload)
-            device=message.topic.split('/')[2]
-            with self.lock:
-                if message.topic.endswith('/heartbeat'):
-                    self.devices[device]={'last_seen':time.time(),'state':payload.get('state','UNKNOWN')}
-                elif message.topic.endswith('/ack') and payload.get('executed') is True:
-                    cid=payload.get('correlation_id')
-                    pending=self.pending.get(cid)
-                    if pending and pending['device']==device:
-                        self.metrics.add(esp32_ack_ms=(time.perf_counter_ns()-pending['start'])/1e6)
-                        pending['ack'].set()
-        except Exception: pass
-    def test(self):
-        self.connect()
-        if not self.connected.wait(5): raise DeliveryError('MQTT broker connection timeout')
-        return {'status':'ONLINE','device_ack_verified':False}
-    def publish(self,topic,payload):
-        self.connect()
-        if not self.connected.wait(5): raise DeliveryError('MQTT broker offline')
-        start=time.perf_counter_ns()
-        info=self.client.publish(topic,json.dumps(payload),qos=1,retain=False)
-        info.wait_for_publish(timeout=5)
-        if not info.is_published(): raise DeliveryError('MQTT publish timeout')
-        self.metrics.add(mqtt_publish_ms=(time.perf_counter_ns()-start)/1e6)
-    def send(self,event):
-        device=os.getenv('MQTT_DEVICE_ID','esp32-01')
-        self.publish('helmet/violations/events',event)
-        age=(datetime.now(timezone.utc)-datetime.fromisoformat(event['created_at'])).total_seconds()
-        # Persisted historical events remain telemetry, never fresh physical commands.
-        if event.get('reason') or age>5 or age < -2: return
-        cid=str(uuid4())
-        ack=threading.Event()
-        with self.lock: self.pending[cid]={'device':device,'start':time.perf_counter_ns(),'ack':ack}
-        try:
-            self.publish(f'helmet/devices/{device}/command',{'correlation_id':cid,'event_id':event['id'],
-                'state':'VIOLATION','expires_at':time.time()+5,'issued_at':time.time()})
-            if not ack.wait(5): raise DeliveryError('ESP32 execution ACK timeout (broker acceptance is insufficient)')
-        finally:
-            with self.lock: self.pending.pop(cid,None)
-    def status(self):
-        with self.lock:
-            return {k:dict(v,online=self.connected.is_set() and v['state']!='OFFLINE' and time.time()-v['last_seen']<15) for k,v in self.devices.items()}
-    def update_monitor_status(self,status,metrics):
-        people=status.get('people',[])
-        current='UNKNOWN'
-        if status.get('state')=='RUNNING' and status.get('capture_state')=='CONNECTED':
-            if any(p.get('violation_state') in {'CONFIRMED_VIOLATION','ACTIVE_VIOLATION'} for p in people): current='VIOLATION'
-            elif people and all(p['status']=='CORRECT' for p in people): current='SAFE'
-        camera=status.get('camera_id')
-        if camera: self.publish(f'helmet/cameras/{camera}/status',{'state':status.get('capture_state'),'session_id':status.get('session_id')})
-        self.publish('helmet/system/metrics',metrics)
-        device=os.getenv('MQTT_DEVICE_ID','esp32-01')
-        # File simulation is never allowed to drive devices implicitly.
-        self.publish(f'helmet/devices/{device}/command',{'correlation_id':str(uuid4()),'state':current,
-                     'issued_at':time.time(),'expires_at':time.time()+5})
-    def close(self):
-        if self.client:
-            self.client.disconnect(); self.client.loop_stop()
-
 class DeliveryWorkers:
-    def __init__(self,store,root,metrics,settings_getter,status_getter=None):
+    def __init__(self,store,root,metrics,settings_getter):
         self.store,self.metrics,self.settings_getter=store,metrics,settings_getter
-        self.services={s.name:s for s in (SupabaseService(root,metrics),TelegramService(root,metrics),MQTTService(root,metrics))}
+        self.services={s.name:s for s in (SupabaseService(root,metrics),TelegramService(root,metrics))}
         self.stop=threading.Event()
-        self.status_getter=status_getter
-        self.last_status_publish=0
         self.threads=[]
         self.states={name:{'status':'NOT_CONFIGURED'} for name in self.services}
     def start(self):
@@ -270,15 +179,6 @@ class DeliveryWorkers:
                 self.stop.wait(.5); continue
             claimed=self.store.claim(name)
             if not claimed:
-                if name=='mqtt' and self.status_getter and time.monotonic()-self.last_status_publish>2:
-                    self.last_status_publish=time.monotonic()
-                    status=self.status_getter()
-                    if status.get('mode')=='LIVE' or settings.external_simulation:
-                        try:
-                            service.update_monitor_status(status,self.metrics.resources)
-                            self.states[name]={'status':'ONLINE'}
-                        except Exception:
-                            self.states[name]={'status':'OFFLINE','error':'MQTT status publish failed'}
                 self.states[name].setdefault('status','CONFIGURED')
                 if self.states[name]['status'] in {'DISABLED','NOT_CONFIGURED'}: self.states[name]={'status':'CONFIGURED'}
                 self.stop.wait(.5); continue
@@ -300,6 +200,5 @@ class DeliveryWorkers:
     def close(self):
         self.stop.set()
         for t in self.threads: t.join(35)
-        self.services['mqtt'].close()
         if hasattr(self.services['telegram'],'close'): self.services['telegram'].close()
         if any(t.is_alive() for t in self.threads): raise RuntimeError('Delivery worker failed to stop')

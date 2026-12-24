@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts\run.ps1
 ```
 
-Mở **http://127.0.0.1:8001**. Đọc `SHSMS_API_TOKEN` trong `.env`, nhập vào màn hình kết nối. Setup tự tạo token ngẫu nhiên, không in token ra log. Nếu tự cài: copy `.env.example` thành `.env`, thay token, cài requirements, chạy `npm.cmd ci` và `npm.cmd run build` trong frontend.
+Mở **http://127.0.0.1:8001** và đăng nhập bằng tài khoản quản trị viên (mặc định: tài khoản `Admin`, mật khẩu `Admin@123456`; có thể đổi qua `SHSMS_ADMIN_USERNAME` / `SHSMS_ADMIN_PASSWORD` trong `.env`). Nếu tự cài: copy `.env.example` thành `.env`, cài requirements, chạy `npm.cmd ci` và `npm.cmd run build` trong frontend.
 
 Phát triển frontend riêng:
 
@@ -27,11 +27,11 @@ npm.cmd run dev
 
 Vite proxy REST/WebSocket về backend; URL frontend là http://127.0.0.1:5173. Cấu hình cookie HttpOnly cho video và WebSocket; token không được lưu trong localStorage.
 
-Khi chưa đăng nhập, giao diện hiển thị SIGN IN REQUIRED và không polling API giám sát. Nhập `SHSMS_API_TOKEN` từ `.env` vào ô Backend API token rồi chọn Sign in. Nếu phiên hết hạn, polling dừng cho đến khi đăng nhập lại. Sau khi cập nhật mã backend, hãy khởi động lại backend và tải lại trang bằng Ctrl+F5.
+Khi chưa đăng nhập, giao diện hiển thị trang đăng nhập quản trị viên và không polling API giám sát. Nhập tài khoản/mật khẩu Admin để đăng nhập. Nếu phiên hết hạn hoặc nhấn Đăng xuất, polling dừng cho đến khi đăng nhập lại. Sau khi cập nhật mã backend, hãy khởi động lại backend và tải lại trang bằng Ctrl+F5.
 
 ## Chạy bằng Docker
 
-Cần Docker Desktop và file `.env` (lấy `SHSMS_API_TOKEN` và Telegram từ đây).
+Cần Docker Desktop và file `.env` (cấu hình tài khoản quản trị viên, Telegram và Supabase tại đây).
 
 ```powershell
 docker compose up -d --build                                                      # CPU, http://127.0.0.1:8002
@@ -43,11 +43,11 @@ Image đã có dashboard. Dữ liệu (lịch sử vi phạm, ảnh bằng chứ
 
 ## Đưa lên Render
 
-`render.yaml` là Blueprint. Đẩy code lên GitHub, rồi vào Render: **New → Blueprint**, chọn repo và nhánh, nhập `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` khi được hỏi (có thể bỏ trống), bấm **Deploy**. Token đăng nhập dashboard do Render tạo: mở service → **Environment** → `SHSMS_API_TOKEN`.
+`render.yaml` là Blueprint. Đẩy code lên GitHub, rồi vào Render: **New → Blueprint**, chọn repo và nhánh, nhập `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `SUPABASE_URL` và `SUPABASE_SERVICE_KEY` khi được hỏi (có thể để trống các dịch vụ không dùng), bấm **Deploy**. Đăng nhập bằng tên `Admin` và mật khẩu được Render tạo trong biến `SHSMS_ADMIN_PASSWORD` (service → **Environment**).
 
 Gói Free chỉ có 0,1 CPU. Image đã được chạy thử với đúng giới hạn 0,1 CPU và 512 MB: RAM cao nhất khoảng 440 MB, không bị tràn, nhưng AI mất khoảng 2,8 giây cho mỗi khung hình, nên video demo 18 giây (444 khung) cần khoảng 20 phút. Gói Free đủ để xem dashboard, lịch sử và thử cảnh báo Telegram với video ngắn. Muốn phân tích nhanh hơn thì chọn gói nhiều CPU hơn (Starter 0,5 CPU: khoảng 0,4 giây/khung) hoặc chạy trên máy có GPU. Trong `render.yaml`, `SHSMS_INFERENCE_THREADS=1` và `SHSMS_CPU_MEM_ARENA=0` được chỉnh cho CPU nhỏ; nếu đổi sang gói có nhiều CPU thì đặt số luồng bằng số CPU. Giải mã video 4K tốn thêm khoảng 170 MB RAM, nên trên Render video lớn hơn 1080p bị từ chối ngay khi tải lên (`SHSMS_MAX_SOURCE_SIDE=1920`), còn khung hình được thu nhỏ còn cạnh dài 1280 px ngay khi đọc (`SHSMS_MAX_FRAME_SIDE=1280`). Khi chạy trên máy, mặc định không có giới hạn nào.
 
-Các giới hạn khác của gói Free: 512 MB RAM, không GPU, ngủ sau 15 phút không có truy cập (lần mở đầu chậm khoảng một phút), và ổ đĩa bị xóa mỗi lần khởi động lại nên lịch sử, video và settings sẽ mất (settings quay về `SHSMS_DEFAULT_SETTINGS`). Server không có camera riêng: dùng video tải lên hoặc camera điện thoại/laptop mở dashboard (mục dưới). Dashboard công khai trên Internet chỉ được bảo vệ bằng `SHSMS_API_TOKEN`; không chia sẻ token này.
+Các giới hạn khác của gói Free: 512 MB RAM, không GPU, ngủ sau 15 phút không có truy cập (lần mở đầu chậm khoảng một phút), và ổ đĩa bị xóa mỗi lần khởi động lại nên lịch sử, video và settings sẽ mất (settings quay về `SHSMS_DEFAULT_SETTINGS`). Server không có camera riêng: dùng video tải lên hoặc camera điện thoại/laptop mở dashboard (mục dưới). Dashboard công khai trên Internet được bảo vệ bằng tài khoản quản trị viên; không chia sẻ mật khẩu.
 
 ## Camera điện thoại hoặc laptop (qua trình duyệt)
 
@@ -101,11 +101,10 @@ python scripts\make_test_video.py
 
 - **Supabase:** tạo project tại https://supabase.com/dashboard, rồi chạy `.\.venv\Scripts\python.exe scripts\setup_supabase.py`. Script hỏi Project URL (Project Settings → Data API) và secret key `sb_secret_...` (Project Settings → API Keys; khóa `service_role` cũ cũng dùng được). Nếu chưa có bảng, script copy `migrations/001_initial.sql` vào clipboard để dán vào SQL Editor và bấm Run, rồi kiểm tra lại. File SQL tạo các bảng, bật RLS, chặn anon/authenticated và tạo bucket `helmet-evidence` private; chạy lại nhiều lần vẫn an toàn. Backend dùng secret key; không dùng publishable/anon key và không đưa key này vào React. Bật/tắt tại Settings → External services. Project Supabase gói Free tự tạm dừng sau một thời gian không dùng; khi đó Test connection báo lỗi, vào dashboard Supabase bấm Restore. Ảnh ngoài được blur vùng đầu người đã track khi bật `blur_external`; đây không phải bảo đảm che mọi khuôn mặt trong cảnh. Cần kiểm tra bằng chứng trước khi bật gửi thực tế.
 - **Telegram:** tạo bot bằng @BotFather (`/newbot`), rồi chạy `.\.venv\Scripts\python.exe scripts\setup_telegram.py`. Script kiểm tra token, tự tìm chat ID (cá nhân hoặc nhóm), ghi vào `.env` và gửi tin thử; sau đó khởi động lại backend. Bật/tắt cảnh báo tại Settings → External services. Cũng tại đó, bỏ chọn "Làm mờ vùng đầu người" (`blur_external`) để ảnh gửi đi thấy rõ mặt. Thay đổi này chỉ áp dụng cho vi phạm mới; bản Render mặc định không làm mờ. Test connection dùng getMe và getChat, không gửi tin. Nút test notification gửi tin rõ ràng. Sự kiện gửi sendPhoto với caption. Retry có thể gây trùng nếu API đã nhận nhưng response thất lạc; không hứa exactly-once. Reminders chỉ bật khi `reminders_enabled=true`, dùng event UUID cũ và cooldown.
-- **MQTT:** cài Mosquitto riêng; xem `firmware/mosquitto.conf.example`. `paho-mqtt` tùy chọn, chỉ import khi cần. ESP32 sample ở `firmware/esp32`, copy config.example.h thành config.h, cấu hình chân GPIO. Firmware chưa được compile/flash trên thiết bị thực tế trong môi trường này. ACK có correlation ID chỉ được ghi nhận khi payload xác nhận executed. Lệnh hết hạn, lịch sử cũ không được biến thành cảnh báo vật lý mới. Mất broker hoặc hết TTL chuyển UNKNOWN, không bật xanh.
 
 Simulation không gửi ra ngoài trừ khi người dùng bật `external_simulation`. Bật dịch vụ không tự gửi lại các sự kiện simulation đã tạo trước đó. Benchmark không tạo violation vận hành.
 
-SQLite lưu event và delivery theo từng đích. Worker riêng cho Supabase/Telegram/MQTT; timeout, exponential backoff, tối đa 8 lần, dead-letter và retry thủ công. PROCESSING còn dang dở được khôi phục RETRYING sau restart. Đừng xóa thư mục data nếu cần giữ event/outbox. Bằng chứng local cũ được xóa theo retention chỉ khi tất cả delivery hoàn tất; dữ liệu chưa gửi được giữ lại.
+SQLite lưu event và delivery theo từng đích. Worker riêng cho Supabase/Telegram; timeout, exponential backoff, tối đa 8 lần, dead-letter và retry thủ công. PROCESSING còn dang dở được khôi phục RETRYING sau restart. Đừng xóa thư mục data nếu cần giữ event/outbox. Bằng chứng local cũ được xóa theo retention chỉ khi tất cả delivery hoàn tất; dữ liệu chưa gửi được giữ lại.
 
 ## Kiểm thử
 
@@ -121,7 +120,7 @@ Unit/integration tests dùng camera giả, video tổng hợp, backend AI synthe
 
 ## Vận hành và an toàn
 
-Mặc định bind loopback; API token cấp quyền admin trên máy local. Không triển khai trực tiếp ra Internet với token dùng chung. Multi-user RBAC/TLS và phân quyền theo tổ chức cần bổ sung nếu triển khai tập trung. Camera URL được lưu backend SQLite để reconnect nhưng được redaction khi trả frontend; bảo vệ ACL thư mục data. Chỉ nhận lệnh Telegram nếu triển khai command polling với allowlist chat; phiên bản hiện tại chỉ gửi thông báo, không nhận lệnh.
+Mặc định bind loopback; phiên đăng nhập Admin dùng cookie HttpOnly với quyền quản trị trên máy local. Không triển khai trực tiếp ra Internet với mật khẩu mặc định. Multi-user RBAC/TLS và phân quyền theo tổ chức cần bổ sung nếu triển khai tập trung. Camera URL được lưu backend SQLite để reconnect nhưng được redaction khi trả frontend; bảo vệ ACL thư mục data. Chỉ nhận lệnh Telegram nếu triển khai command polling với allowlist chat; phiên bản hiện tại chỉ gửi thông báo, không nhận lệnh.
 
 Tắt bằng Ctrl+C để shutdown worker và release camera/session. Camera network có timeout mở/đọc; webcam backend phụ thuộc driver Windows. Nếu driver giữ read vô hạn, phiên mới bị chặn thay vì khởi tạo thêm engine. Chưa kiểm thử camera vật lý hoặc video công trường được gán nhãn. Không có nhận diện danh tính.
 

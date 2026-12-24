@@ -249,5 +249,4 @@ class PerformanceMonitor:
             history=history,
             summary=summary,
             camera_to_application_ms=None,
-            esp32_ack_ms=result.get('esp32_ack_ms'),
         )

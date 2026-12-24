@@ -56,7 +56,6 @@ class Settings(BaseModel):
     external_simulation: bool = False
     supabase_enabled: bool = False
     telegram_enabled: bool = False
-    mqtt_enabled: bool = False
     show_boxes: bool = True
     show_head_boxes: bool = True
     show_confidence: bool = True
@@ -78,9 +77,13 @@ class Settings(BaseModel):
 def load_settings():
     path = DATA / 'settings.json'
     if path.exists():
-        return Settings.model_validate_json(path.read_text('utf-8'))
-    # Containers without a persistent disk lose settings.json; their defaults come from the environment.
-    return Settings.model_validate_json(os.getenv('SHSMS_DEFAULT_SETTINGS') or '{}')
+        raw = json.loads(path.read_text('utf-8'))
+    else:
+        # Containers without a persistent disk lose settings.json; their defaults come from the environment.
+        raw = json.loads(os.getenv('SHSMS_DEFAULT_SETTINGS') or '{}')
+    if isinstance(raw, dict):
+        raw.pop('mqtt_enabled', None)
+    return Settings.model_validate(raw)
 
 def save_settings(settings):
     path = DATA / 'settings.json'

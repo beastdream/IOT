@@ -1,13 +1,15 @@
 import asyncio
 import csv
+import fnmatch
 import io
 import json
 import os
-import secrets
+import re
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
+from urllib.parse import urlsplit
 from uuid import uuid4
 import cv2
 import numpy as np
@@ -16,6 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse,FileResponse,Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field,model_validator
+from .core.auth import SessionStore, SESSION_TTL_SECONDS, verify_admin_credentials
 from .core.config import ROOT,DATA,MODEL_DIR,Settings,load_settings,save_settings
 from .database.store import Store
 from .inference.engine import CudaUnavailableError
@@ -69,25 +72,54 @@ class BenchmarkInput(BaseModel):
     frames: int=Field(100,ge=1,le=10000)
     variants: list[BenchmarkVariant]=Field(default_factory=lambda:[BenchmarkVariant()],min_length=1,max_length=12)
 
+class LoginInput(BaseModel):
+    username: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=1, max_length=200)
+
 def get_state(request: Request): return request.app.state
 
-def authorized(request: Request):
-    expected=os.getenv('SHSMS_API_TOKEN','')
-    token=request.headers.get('Authorization','').removeprefix('Bearer ')
-    cookie=request.cookies.get('shsms_session','')
-    if not expected or not (secure_match(expected,token) or secure_match(expected,cookie)):
-        raise HTTPException(401,'Configure SHSMS_API_TOKEN in .env and authenticate')
+def verify_request_session(request: Request, allow_query: bool = False) -> str | None:
+    sessions: SessionStore = request.app.state.sessions
+    candidates: list[str] = []
+    auth = request.headers.get('Authorization', '')
+    if auth.startswith('Bearer '):
+        bearer = auth.removeprefix('Bearer ').strip()
+        if bearer:
+            candidates.append(bearer)
+    cookie = request.cookies.get('shsms_session', '')
+    if cookie:
+        candidates.append(cookie)
+    if allow_query:
+        qtok = request.query_params.get('token', '').strip()
+        if qtok:
+            candidates.append(qtok)
+    for tok in candidates:
+        user = sessions.verify(tok)
+        if user:
+            return user
+    return None
 
-def secure_match(expected,provided): return secrets.compare_digest(expected.encode('utf-8'),provided.encode('utf-8'))
+def authorized(request: Request):
+    user = verify_request_session(request, allow_query=False)
+    if not user:
+        raise HTTPException(401, 'Authentication required. Sign in with your Admin account.')
+    return user
+
+def authorized_media(request: Request):
+    user = verify_request_session(request, allow_query=True)
+    if not user:
+        raise HTTPException(401, 'Authentication required. Sign in with your Admin account.')
+    return user
 
 @asynccontextmanager
 async def lifespan(app):
+    app.state.sessions = SessionStore()
     app.state.settings=load_settings()
     app.state.store=Store(DATA/'shsms.sqlite3')
     app.state.metrics=PerformanceMonitor()
     getter=lambda:app.state.settings
     app.state.runtime=Runtime(app.state.store,app.state.metrics,getter)
-    app.state.deliveries=DeliveryWorkers(app.state.store,DATA,app.state.metrics,getter,app.state.runtime.status)
+    app.state.deliveries=DeliveryWorkers(app.state.store,DATA,app.state.metrics,getter)
     def retain_or_purge(event):
         if any(d['destination']=='supabase' and d['state']=='SUCCESS' for d in event.get('deliveries',[])):
             service=app.state.deliveries.services['supabase']
@@ -102,11 +134,50 @@ async def lifespan(app):
         await asyncio.to_thread(app.state.benchmark.close)
         await asyncio.to_thread(app.state.runtime.close)
         await asyncio.to_thread(app.state.deliveries.close)
+        app.state.sessions.clear()
         app.state.store.close()
 
+def extra_allowed_origins() -> set[str]:
+    raw = os.getenv('SHSMS_ALLOWED_ORIGINS', '')
+    return {item.strip().rstrip('/') for item in raw.split(',') if item.strip()}
+
+def _build_cors_origin_regex() -> str | None:
+    wildcards = [p for p in extra_allowed_origins() if '*' in p]
+    if not wildcards:
+        return None
+    parts = [re.escape(p).replace(r'\*', r'[^/]+') for p in sorted(wildcards)]
+    return '^(?:' + '|'.join(parts) + ')$'
+
+def is_https_request(request) -> bool:
+    proto = request.headers.get('x-forwarded-proto', '').split(',')[0].strip().lower()
+    return proto == 'https' or request.url.scheme == 'https'
+
+def _cookie_samesite(request) -> Literal['strict', 'none']:
+    return 'none' if (is_https_request(request) and extra_allowed_origins()) else 'strict'
+
+def origin_is_allowed(origin: str, request) -> bool:
+    cleaned = origin.rstrip('/')
+    exact = {'http://localhost:5173', 'http://127.0.0.1:5173', str(request.base_url).rstrip('/')}
+    host = (request.headers.get('x-forwarded-host') or request.headers.get('host') or '').split(',')[0].strip()
+    if host:
+        scheme = 'https' if is_https_request(request) else request.url.scheme
+        exact.add(f'{scheme}://{host}')
+        exact.add(f'{request.url.scheme}://{host}')
+    extras = extra_allowed_origins()
+    exact |= {p for p in extras if '*' not in p}
+    if cleaned in exact:
+        return True
+    return any(fnmatch.fnmatchcase(cleaned, pattern) for pattern in extras if '*' in pattern)
+
 app=FastAPI(title='Smart Helmet Safety Monitoring System',version='0.1.0',lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],
-                   allow_credentials=True,allow_methods=['GET','POST','PUT','DELETE'],allow_headers=['Authorization','Content-Type'])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=sorted({'http://localhost:5173','http://127.0.0.1:5173'}|{p for p in extra_allowed_origins() if '*' not in p}),
+    allow_origin_regex=_build_cors_origin_regex(),
+    allow_credentials=True,
+    allow_methods=['GET','POST','PUT','DELETE','OPTIONS'],
+    allow_headers=['Authorization','Content-Type'],
+)
 
 @app.middleware('http')
 async def protect_cookie_requests(request,call_next):
@@ -119,8 +190,7 @@ async def protect_cookie_requests(request,call_next):
             if int(length)>1024*1024*1024+128*1024: return Response('Video limit is 1 GiB',413)
         except ValueError: return Response('Invalid Content-Length',400)
     if request.method in {'POST','PUT','DELETE','PATCH'} and origin:
-        allowed={'http://localhost:5173','http://127.0.0.1:5173',str(request.base_url).rstrip('/')}
-        if origin not in allowed: return Response('Origin denied',403)
+        if not origin_is_allowed(origin,request): return Response('Origin denied',403)
     return await call_next(request)
 
 @app.get('/api/health')
@@ -128,19 +198,32 @@ def health(): return {'status':'ok','version':'0.1.0'}
 
 @app.get('/api/auth/session')
 def session_status(request:Request):
-    expected=os.getenv('SHSMS_API_TOKEN','')
-    return {'authenticated':bool(expected and secure_match(expected,request.cookies.get('shsms_session',''))),
-            'configured':bool(expected)}
+    user=verify_request_session(request,allow_query=False)
+    return {'authenticated':bool(user),'configured':True,'username':user}
 
-@app.post('/api/auth/session',dependencies=[Depends(authorized)])
-def login(request:Request):
+@app.post('/api/auth/session')
+def login(body:LoginInput,request:Request,response:Response):
+    username=body.username.strip()
+    if not verify_admin_credentials(username,body.password):
+        raise HTTPException(401,'Invalid username or password')
+    session_token=request.app.state.sessions.create(username)
+    response.set_cookie('shsms_session',session_token,httponly=True,samesite=_cookie_samesite(request),
+                        secure=is_https_request(request),max_age=SESSION_TTL_SECONDS)
+    return {'authenticated':True,'username':username,'token':session_token}
+
+@app.delete('/api/auth/session')
+def logout(request:Request):
+    request.app.state.sessions.revoke(request.cookies.get('shsms_session',''))
+    auth=request.headers.get('Authorization','')
+    if auth.startswith('Bearer '):
+        request.app.state.sessions.revoke(auth.removeprefix('Bearer ').strip())
     response=Response(status_code=204)
-    response.set_cookie('shsms_session',os.environ['SHSMS_API_TOKEN'],httponly=True,samesite='strict',secure=request.url.scheme=='https',max_age=28800)
+    response.delete_cookie('shsms_session',httponly=True,samesite=_cookie_samesite(request),secure=is_https_request(request))
     return response
 
 @app.get('/api/system/status',dependencies=[Depends(authorized)])
 def system(s=Depends(get_state)):
-    return dict(monitor=s.runtime.status(),services=s.deliveries.states,devices=s.deliveries.services['mqtt'].status(),
+    return dict(monitor=s.runtime.status(),services=s.deliveries.states,
                 benchmark={'state':s.benchmark.state,'error':s.benchmark.error},scope_verification=s.settings.scope_verification)
 
 @app.get('/api/models',dependencies=[Depends(authorized)])
@@ -275,7 +358,7 @@ def reset_metrics(s=Depends(get_state)):
     s.metrics.reset_samples()
     return s.metrics.snapshot()
 
-@app.get('/api/metrics/export',dependencies=[Depends(authorized)])
+@app.get('/api/metrics/export',dependencies=[Depends(authorized_media)])
 def metric_csv(s=Depends(get_state)):
     rows=s.metrics.snapshot()['history']
     buffer=io.StringIO()
@@ -316,7 +399,7 @@ def signed_evidence_url(event_id:str,s=Depends(get_state)):
     except DeliveryError as exc: raise HTTPException(502,str(exc)) from None
     except Exception: raise HTTPException(502,'Cannot create signed evidence URL') from None
 
-@app.get('/api/evidence/{event_id}/{kind}',dependencies=[Depends(authorized)])
+@app.get('/api/evidence/{event_id}/{kind}',dependencies=[Depends(authorized_media)])
 def evidence(event_id:str,kind:Literal['original','annotated','person','external'],s=Depends(get_state)):
     event=s.store.get_event(event_id)
     path=event.get('evidence',{}).get(kind) if event else None
@@ -348,7 +431,7 @@ def benchmark_results(page:int=Query(1,ge=1),limit:int=Query(10,ge=1,le=100),s=D
     return {'state':s.benchmark.state,'error':s.benchmark.error,**res}
 
 @app.post('/api/services/{name}/test',dependencies=[Depends(authorized)])
-def service_test(name:Literal['supabase','telegram','mqtt'],s=Depends(get_state)):
+def service_test(name:Literal['supabase','telegram'],s=Depends(get_state)):
     service=s.deliveries.services[name]
     if not service.configured(): return {'status':'NOT_CONFIGURED'}
     try:
@@ -368,7 +451,7 @@ def telegram_notify(s=Depends(get_state)):
 def logs(level:str|None=None,search:str|None=None,page:int=Query(1,ge=1),limit:int=Query(25,ge=1,le=100),s=Depends(get_state)):
     return s.store.list_logs(level=level,search=search,page=page,limit=limit)
 
-@app.get('/api/video/mjpeg',dependencies=[Depends(authorized)])
+@app.get('/api/video/mjpeg',dependencies=[Depends(authorized_media)])
 def mjpeg(request:Request):
     runtime=request.app.state.runtime
     def next_frame(seq):
@@ -388,13 +471,29 @@ def mjpeg(request:Request):
 
 @app.websocket('/ws/{channel}')
 async def websocket(websocket:WebSocket,channel:str):
-    expected=os.getenv('SHSMS_API_TOKEN','')
-    token=websocket.cookies.get('shsms_session','')
+    user=(
+        websocket.app.state.sessions.verify(websocket.query_params.get('token',''))
+        or websocket.app.state.sessions.verify(websocket.cookies.get('shsms_session',''))
+    )
     origin=websocket.headers.get('origin','')
-    from urllib.parse import urlsplit
-    # Same-origin pages are allowed so the dashboard also works behind a public host name.
-    allowed={'localhost','127.0.0.1',websocket.url.hostname}
-    if not expected or not secure_match(token,expected) or channel not in {'metrics','events','status'} or (origin and urlsplit(origin).hostname not in allowed):
+    allowed={'localhost','127.0.0.1'}
+    if websocket.url.hostname:
+        allowed.add(websocket.url.hostname)
+    host=(websocket.headers.get('x-forwarded-host') or websocket.headers.get('host') or '').split(',')[0].strip()
+    if host:
+        allowed.add(host.split(':')[0])
+    extras=extra_allowed_origins()
+    for extra in extras:
+        if '*' not in extra:
+            extra_host=urlsplit(extra).hostname
+            if extra_host:
+                allowed.add(extra_host)
+    origin_ok=True
+    if origin:
+        cleaned=origin.rstrip('/')
+        origin_host=urlsplit(cleaned).hostname
+        origin_ok=(origin_host in allowed) or any(fnmatch.fnmatchcase(cleaned,p) for p in extras if '*' in p)
+    if not user or channel not in {'metrics','events','status'} or not origin_ok:
         await websocket.close(code=1008); return
     await websocket.accept()
     s=websocket.app.state
@@ -408,3 +507,7 @@ async def websocket(websocket:WebSocket,channel:str):
 dist=ROOT/'frontend'/'dist'
 if dist.exists():
     app.mount('/',StaticFiles(directory=dist,html=True),name='dashboard')
+else:
+    @app.get('/')
+    def root_info():
+        return {'service':'Smart Helmet Safety Monitoring System API','status':'ok','version':'0.1.0'}

@@ -2,7 +2,7 @@
 
 ## Lifecycle
 
-Only one source or benchmark owns the inference backend. Stop closes the bounded queue, wakes paused workers, joins capture/inference, and releases the model. The event encoder/persistence worker drains pending work during shutdown. Delivery workers have bounded HTTP/MQTT timeouts. Never force-delete SQLite WAL files while running.
+Only one source or benchmark owns the inference backend. Stop closes the bounded queue, wakes paused workers, joins capture/inference, and releases the model. The event encoder/persistence worker drains pending work during shutdown. Delivery workers have bounded HTTP timeouts. Never force-delete SQLite WAL files while running.
 
 A network source read failure transitions to DISCONNECTED and reconnects with delay. Repeated identical reduced-resolution frame hashes produce SUSPECTED_FROZEN, not proof of disconnection. Such frames do not confirm violations. A perfectly static scene can trigger this heuristic; evaluate it for the intended camera.
 
@@ -28,12 +28,6 @@ A separate retention worker runs once per minute. Pending/failed/dead-letter del
 
 Disk usage warnings are recorded above 95%. A local write failure stops monitoring with LOCAL_PERSISTENCE_FAILED; do not continue operation without restoring storage. Already confirmed evidence cannot be guaranteed after physical disk failure.
 
-## MQTT
-
-Historical queued events are published as telemetry, not physical commands. Commands expire after five seconds and are not retained. Heartbeats become offline after 15 seconds. Broker publish acknowledgement is measured separately from execution acknowledgement. Periodic monitor status renews current commands; green requires connected live monitoring with observed CORRECT people. Empty/unknown/offline views do not turn green.
-
-ESP32 must synchronize NTP time; otherwise it rejects commands. Configure a local NTP server in isolated networks. Firmware GPIO writes are acknowledged after application. This does not measure actual lamp/buzzer electrical response; additional sensor feedback would be needed.
-
 ## Benchmark and interpretation
 
 Each model initializes once, runs warm-up, then each configured variant begins from the same source video. FIFO processes all frames in the selected prefix without playback pacing. Latest uses source PTS pacing and bounded backlog. These policies intentionally trade coverage for latency. Reports retain file hashes and configuration. Wall-clock throughput includes orchestration/resource sampling; compute FPS is based on measured processing intervals. Application latency also includes queue age. Network calls, evidence encoding and external alert latencies are excluded from benchmark because no outbound alerts are sent.
@@ -42,6 +36,6 @@ Per-frame model latency is not event recall. Suitable detection annotations, tra
 
 ## Deployment boundary
 
-This is a single-machine operator application. API token authorization grants local admin capability. It is not a tenant-aware authentication system. For centralized deployment, add TLS, per-user authorization, organization RLS policies, stream URL encryption and broker ACLs. Secrets remain in backend .env; restrict filesystem access to .env, data and uploads.
+This is a single-machine operator application. Admin login creates an HttpOnly session cookie granting local operator capability. It is not a tenant-aware authentication system. For centralized deployment, add TLS, per-user authorization, organization RLS policies, and stream URL encryption. Secrets remain in backend .env; restrict filesystem access to .env, data and uploads.
 
 The browser UI is built and served by FastAPI. No hosted Sites deployment is created because camera/ONNX/SQLite execution is explicitly local. Browser rendering has not been visually verified in this environment; HTTP bundle delivery, typed production build, REST/WebSocket and MJPEG are verified separately.

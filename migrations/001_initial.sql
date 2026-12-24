@@ -48,10 +48,6 @@ create table if not exists public.system_logs (
   id uuid primary key default gen_random_uuid(), level text not null, message text not null,
   metadata jsonb not null default '{}', created_at timestamptz not null default now()
 );
-create table if not exists public.devices (
-  id uuid primary key default gen_random_uuid(), name text not null, mqtt_device_id text unique not null,
-  last_seen timestamptz, state text not null default 'UNKNOWN', configuration jsonb not null default '{}'
-);
 create table if not exists public.settings (
   id uuid primary key default gen_random_uuid(), scope text unique not null, configuration jsonb not null,
   updated_at timestamptz not null default now()
@@ -73,7 +69,7 @@ create index if not exists logs_level_time on public.system_logs(level,created_a
 -- Add organization-specific JWT policies before exposing any direct client database access.
 do $$ declare tbl text; begin
   foreach tbl in array array['cameras','monitoring_sessions','violations','violation_evidence','performance_metrics',
-     'notification_logs','connection_logs','system_logs','devices','model_versions','settings','benchmark_runs'] loop
+     'notification_logs','connection_logs','system_logs','model_versions','settings','benchmark_runs'] loop
     execute format('alter table public.%I enable row level security',tbl);
     execute format('revoke all on public.%I from anon, authenticated',tbl);
     execute format('grant all on public.%I to service_role',tbl);

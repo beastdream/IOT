@@ -287,7 +287,7 @@ class Runtime:
                     if candidate:
                         change['evidence'],change['snapshot_score']=save_evidence(DATA,change,candidate,settings)
                     self.metrics.add(snapshot_ms=(time.perf_counter_ns()-began)/1e6)
-                    destinations=[d for d in ('supabase','telegram','mqtt') if getattr(settings,d+'_enabled') and (change['mode']=='LIVE' or settings.external_simulation)]
+                    destinations=[d for d in ('supabase','telegram') if getattr(settings,d+'_enabled') and (change['mode']=='LIVE' or settings.external_simulation)]
                     began=time.perf_counter_ns()
                     self.store.persist(change,destinations)
                     self.metrics.add(local_persistence_ms=(time.perf_counter_ns()-began)/1e6)
