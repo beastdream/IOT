@@ -109,6 +109,7 @@ class Integration(unittest.TestCase):
             class Offline:
                 def configured(self): return True
                 def send(self,event): raise TimeoutError('offline')
+                def close(self): pass
             workers.services={name:Offline() for name in workers.services}
             store.persist(event(),['supabase','telegram'])
             try:

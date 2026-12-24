@@ -58,15 +58,29 @@ export async function api<T=any>(path:string,method='GET',body?:unknown):Promise
     headers,
     body:body===undefined?undefined:body instanceof FormData?body:JSON.stringify(body),
   })
-  if(!response.ok){
-    if(response.status===401){
-      clearSessionToken()
-      window.dispatchEvent(new Event('shsms:unauthorized'))
-    }
-    const error=await response.json().catch(()=>({detail:response.statusText}))
-    throw new ApiError(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail),response.status)
-  }
+  if(!response.ok)return failed(response)
   return response.status===204?null as T:response.json()
+}
+
+async function failed(response:Response):Promise<never>{
+  if(response.status===401){
+    clearSessionToken()
+    window.dispatchEvent(new Event('shsms:unauthorized'))
+  }
+  const error=await response.json().catch(()=>({detail:response.statusText}))
+  throw new ApiError(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail),response.status)
+}
+
+/** POST raw bytes (a camera frame) with the same sign-in as api(). */
+export async function postBytes<T=any>(path:string,body:Blob):Promise<T>{
+  const response=await fetch(apiUrl(path),{
+    method:'POST',
+    credentials:IS_CROSS_ORIGIN?'include':'same-origin',
+    headers:authHeaders({'Content-Type':body.type||'application/octet-stream'}),
+    body,
+  })
+  if(!response.ok)return failed(response)
+  return response.json()
 }
 
 export async function authenticate(username:string,password:string):Promise<{authenticated:boolean;username:string;token?:string}>{

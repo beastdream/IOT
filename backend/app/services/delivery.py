@@ -1,6 +1,7 @@
 import os
 import threading
 import time
+from datetime import datetime,timedelta,timezone
 from urllib.parse import quote
 import httpx
 
@@ -69,40 +70,85 @@ class SupabaseService:
             r=client.delete(base+'/rest/v1/violations',headers=self.headers(),params={'id':'eq.'+event['id']})
             r.raise_for_status()
 
+TELEGRAM_API='https://api.telegram.org'
+VIETNAM=timezone(timedelta(hours=7))  # the server may run in UTC (Modal)
+VIOLATION_TITLES={'NONE':'🚨 KHÔNG ĐỘI MŨ BẢO HỘ','WRONG':'⚠️ ĐỘI MŨ BẢO HỘ SAI CÁCH'}
+
+def telegram_error(status,description):
+    """Actionable message for a rejected request. The raw description is only matched, never returned."""
+    text=str(description).lower()
+    if status in (401,404): return 'Telegram: sai bot token (kiểm tra TELEGRAM_BOT_TOKEN)'
+    if 'chat not found' in text: return 'Telegram: không tìm thấy chat (kiểm tra TELEGRAM_CHAT_ID và gửi /start cho bot)'
+    if 'upgraded to a supergroup' in text: return 'Telegram: nhóm đã đổi ID, chạy lại scripts/setup_telegram.py'
+    if status==403: return 'Telegram: bot bị chặn hoặc không còn trong nhóm'
+    if status==409: return 'Telegram: bot đang được chương trình khác đọc tin nhắn (webhook hoặc getUpdates)'
+    return f'Telegram từ chối yêu cầu (HTTP {status})'
+
+def telegram_caption(event):
+    """Alert text for people on site: Vietnamese, Vietnam time, no internal metrics."""
+    kind=event['violation_type']
+    lines=[VIOLATION_TITLES.get(kind,kind)]
+    if event['mode']!='LIVE': lines.append('🎬 Từ video thử nghiệm, không phải camera trực tiếp')
+    place=' – '.join(v for v in (event.get('camera_name'),event.get('camera_location')) if v)
+    if place: lines.append('📍 '+place)
+    lines.append('🕒 '+datetime.fromisoformat(event['created_at']).astimezone(VIETNAM).strftime('%H:%M:%S ngày %d/%m/%Y'))
+    lines.append(f"👤 Người #{event['track_id']} · độ tin cậy {event.get('confidence') or 0:.0%}")
+    lines.append(f"⏱ Đã kéo dài {event['duration']:.1f} giây")
+    lines.append('Mã vi phạm: '+event['id'])
+    return '\n'.join(lines)
+
+def telegram_photo(path,max_side=1280):
+    """JPEG bytes no larger than Telegram displays; full-resolution evidence stays on disk."""
+    import cv2
+    raw=path.read_bytes()
+    image=cv2.imread(str(path)) if len(raw)>300_000 else None
+    scale=max_side/max(image.shape[:2]) if image is not None else 1
+    if scale>=1: return raw
+    ok,small=cv2.imencode('.jpg',cv2.resize(image,None,fx=scale,fy=scale,interpolation=cv2.INTER_AREA),[cv2.IMWRITE_JPEG_QUALITY,88])
+    return small.tobytes() if ok else raw
+
 class TelegramService:
     name='telegram'
-    def __init__(self,root,metrics): self.root,self.metrics,self.last_sent=root,metrics,0
+    def __init__(self,root,metrics):
+        self.root,self.metrics,self.last_sent=root,metrics,0
+        self.http=None
+        self.http_lock=threading.Lock()
+    def client(self):
+        # One client for all alerts: a new TLS setup per message costs about a second.
+        with self.http_lock:
+            if self.http is None: self.http=httpx.Client(timeout=httpx.Timeout(15,write=30),limits=httpx.Limits(keepalive_expiry=60))
+            return self.http
+    def close(self):
+        with self.http_lock:
+            if self.http: self.http.close(); self.http=None
     def configured(self): return bool(os.getenv('TELEGRAM_BOT_TOKEN') and os.getenv('TELEGRAM_CHAT_ID'))
     def request(self,method,data,files=None):
         # Never surface a request URL or response text: both may contain secrets.
         try:
-            with httpx.Client(timeout=15) as c:
-                r=c.post('https://api.telegram.org/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'+method,data=data,files=files)
+            r=self.client().post(TELEGRAM_API+'/bot'+os.environ['TELEGRAM_BOT_TOKEN']+'/'+method,data=data,files=files)
             payload=r.json()
-            if r.status_code==429: raise DeliveryError('Telegram rate limited',payload.get('parameters',{}).get('retry_after',30))
-            if r.status_code!=200 or not payload.get('ok'): raise DeliveryError('Telegram API rejected request')
+            if r.status_code==429: raise DeliveryError('Telegram: gửi quá nhanh, đang chờ để gửi lại',payload.get('parameters',{}).get('retry_after',30))
+            if r.status_code!=200 or not payload.get('ok'): raise DeliveryError(telegram_error(r.status_code,payload.get('description','')))
             return payload['result']
         except DeliveryError: raise
-        except Exception: raise DeliveryError('Telegram connection failed') from None
+        except Exception: raise DeliveryError('Telegram: không kết nối được, kiểm tra mạng Internet') from None
     def test(self):
-        # getMe verifies credentials without sending a notification.
-        self.request('getMe',{})
-        return {'status':'ONLINE','chat_delivery_verified':False}
+        # getMe and getChat verify the token and the chat ID without sending a notification.
+        bot=self.request('getMe',{})
+        chat=self.request('getChat',{'chat_id':os.environ['TELEGRAM_CHAT_ID']})
+        return {'status':'ONLINE','bot':'@'+bot.get('username',''),'chat':chat.get('title') or chat.get('first_name') or chat.get('username') or '',
+                'chat_delivery_verified':False}
     def send_message(self,text): return self.request('sendMessage',{'chat_id':os.environ['TELEGRAM_CHAT_ID'],'text':text})
     def send(self,event):
         wait=max(0,1.1-(time.monotonic()-self.last_sent))
         if wait: time.sleep(wait)
-        caption=(f"SHSMS {event['mode']} | {event['violation_type']}\nEvent: {event['id']}\n"
-            f"Camera: {event.get('camera_name','')} | {event.get('camera_location','')}\n"
-            f"Track: {event['track_id']} | confidence: {event.get('confidence',0):.2f}\n"
-            f"UTC: {event['created_at']} | duration: {event['duration']:.2f}s\n"
-            f"AI: {event.get('ai_latency_ms',0):.2f}ms | FPS: {event.get('processing_fps',0):.1f}")
+        caption=telegram_caption(event)
         start=time.perf_counter_ns()
         path=event.get('evidence',{}).get('external')
-        if path:
-            with (self.root/path).open('rb') as image:
-                self.request('sendPhoto',{'chat_id':os.environ['TELEGRAM_CHAT_ID'],'caption':caption[:1024]},files={'photo':('evidence.jpg',image,'image/jpeg')})
-        else: self.send_message(caption)
+        if path and (self.root/path).is_file():
+            self.request('sendPhoto',{'chat_id':os.environ['TELEGRAM_CHAT_ID'],'caption':caption[:1024]},
+                         files={'photo':('evidence.jpg',telegram_photo(self.root/path),'image/jpeg')})
+        else: self.send_message(caption)  # an alert without its photo is better than no alert
         self.last_sent=time.monotonic()
         self.metrics.add(telegram_api_ms=(time.perf_counter_ns()-start)/1e6)
 
@@ -139,11 +185,13 @@ class DeliveryWorkers:
                 self.store.delivered(event['id'],name,True,attempt,revision=event.get('revision',1))
                 self.states[name]={'status':'ONLINE','last_success':time.time()}
             except Exception as exc:
-                safe_error=f'{name} delivery failed ({type(exc).__name__})'
+                # DeliveryError messages are written here without secrets; other exceptions may embed URLs.
+                safe_error=str(exc) if isinstance(exc,DeliveryError) else f'{name} delivery failed ({type(exc).__name__})'
                 self.store.delivered(event['id'],name,False,attempt,safe_error,getattr(exc,'retry_after',None))
                 self.states[name]={'status':'OFFLINE','error':safe_error}
                 self.store.log('WARNING',safe_error)
     def close(self):
         self.stop.set()
         for t in self.threads: t.join(35)
+        self.services['telegram'].close()
         if any(t.is_alive() for t in self.threads): raise RuntimeError('Delivery worker failed to stop')
