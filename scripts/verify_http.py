@@ -14,15 +14,17 @@ from backend.app.core.config import ROOT,DATA
 from backend.tests.test_runtime import make_video
 
 def main():
-    token=dotenv_values(ROOT/'.env')['SHSMS_API_TOKEN']
+    env=dotenv_values(ROOT/'.env') if (ROOT/'.env').exists() else {}
+    username=env.get('SHSMS_ADMIN_USERNAME') or 'Admin'
+    password=env.get('SHSMS_ADMIN_PASSWORD') or 'Admin@123456'
     report={}
     with httpx.Client(base_url='http://127.0.0.1:8001',timeout=30,trust_env=False) as client:
         assert client.get('/api/health').status_code==200
         root=client.get('/'); assert root.status_code==200 and 'SHSMS' in root.text
         report['dashboard_http']=root.status_code
         assert client.get('/api/settings').status_code==401
-        response=client.post('/api/auth/session',headers={'Authorization':'Bearer '+token})
-        assert response.status_code==204
+        response=client.post('/api/auth/session',json={'username':username,'password':password})
+        assert response.status_code==200
         assert client.get('/api/settings').status_code==200
         assert len(client.get('/api/models').json())>=2
         camera=None

@@ -293,7 +293,7 @@ class Decisions(unittest.TestCase):
         machine.update(1, 0.0, 'NONE')
         created = machine.update(1, 0.3, 'NONE')
         self.assertEqual(len(created), 1)
-        # Brief UNKNOWN (0.2s <= 0.75s): keeps ACTIVE_VIOLATION for MQTT/UI consistency, duration stays 0.3s.
+        # Brief UNKNOWN (0.2s <= 0.75s): keeps ACTIVE_VIOLATION for UI consistency, duration stays 0.3s.
         brief = machine.update(1, 0.5, 'UNKNOWN')
         self.assertEqual(brief, [])
         self.assertEqual(machine.tracks[1].state, 'ACTIVE_VIOLATION')

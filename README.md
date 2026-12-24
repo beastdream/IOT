@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts\run.ps1
 ```
 
-Mở **http://127.0.0.1:8001**. Đọc `SHSMS_API_TOKEN` trong `.env`, nhập vào màn hình kết nối. Setup tự tạo token ngẫu nhiên, không in token ra log. Nếu tự cài: copy `.env.example` thành `.env`, thay token, cài requirements, chạy `npm.cmd ci` và `npm.cmd run build` trong frontend.
+Mở **http://127.0.0.1:8001** và đăng nhập bằng tài khoản quản trị viên (mặc định: tài khoản `Admin`, mật khẩu `Admin@123456`; có thể đổi qua `SHSMS_ADMIN_USERNAME` / `SHSMS_ADMIN_PASSWORD` trong `.env`). Nếu tự cài: copy `.env.example` thành `.env`, cài requirements, chạy `npm.cmd ci` và `npm.cmd run build` trong frontend.
 
 Phát triển frontend riêng:
 
@@ -27,7 +27,7 @@ npm.cmd run dev
 
 Vite proxy REST/WebSocket về backend; URL frontend là http://127.0.0.1:5173. Cấu hình cookie HttpOnly cho video và WebSocket; token không được lưu trong localStorage.
 
-Khi chưa đăng nhập, giao diện hiển thị SIGN IN REQUIRED và không polling API giám sát. Nhập `SHSMS_API_TOKEN` từ `.env` vào ô Backend API token rồi chọn Sign in. Nếu phiên hết hạn, polling dừng cho đến khi đăng nhập lại. Sau khi cập nhật mã backend, hãy khởi động lại backend và tải lại trang bằng Ctrl+F5.
+Khi chưa đăng nhập, giao diện hiển thị trang đăng nhập quản trị viên và không polling API giám sát. Nhập tài khoản/mật khẩu Admin để đăng nhập. Nếu phiên hết hạn hoặc nhấn Đăng xuất, polling dừng cho đến khi đăng nhập lại. Sau khi cập nhật mã backend, hãy khởi động lại backend và tải lại trang bằng Ctrl+F5.
 
 ## Sử dụng
 
@@ -72,11 +72,10 @@ python scripts\make_test_video.py
 
 - **Supabase:** chạy `migrations/001_initial.sql` bằng SQL editor. Bucket `helmet-evidence` private; backend dùng service-role key. Các bảng bật RLS, không cấp truy cập anon/authenticated chung. Ảnh ngoài được blur vùng đầu người đã track khi bật `blur_external`; đây không phải bảo đảm che mọi khuôn mặt trong cảnh. Cần kiểm tra bằng chứng trước khi bật gửi thực tế.
 - **Telegram:** nhập bot token/chat ID; Test connection dùng getMe, không gửi tin. Nút test notification gửi tin rõ ràng. Sự kiện gửi sendPhoto với caption. Retry có thể gây trùng nếu API đã nhận nhưng response thất lạc; không hứa exactly-once. Reminders chỉ bật khi `reminders_enabled=true`, dùng event UUID cũ và cooldown.
-- **MQTT:** cài Mosquitto riêng; xem `firmware/mosquitto.conf.example`. `paho-mqtt` tùy chọn, chỉ import khi cần. ESP32 sample ở `firmware/esp32`, copy config.example.h thành config.h, cấu hình chân GPIO. Firmware chưa được compile/flash trên thiết bị thực tế trong môi trường này. ACK có correlation ID chỉ được ghi nhận khi payload xác nhận executed. Lệnh hết hạn, lịch sử cũ không được biến thành cảnh báo vật lý mới. Mất broker hoặc hết TTL chuyển UNKNOWN, không bật xanh.
 
 Simulation không gửi ra ngoài trừ khi người dùng bật `external_simulation`. Bật dịch vụ không tự gửi lại các sự kiện simulation đã tạo trước đó. Benchmark không tạo violation vận hành.
 
-SQLite lưu event và delivery theo từng đích. Worker riêng cho Supabase/Telegram/MQTT; timeout, exponential backoff, tối đa 8 lần, dead-letter và retry thủ công. PROCESSING còn dang dở được khôi phục RETRYING sau restart. Đừng xóa thư mục data nếu cần giữ event/outbox. Bằng chứng local cũ được xóa theo retention chỉ khi tất cả delivery hoàn tất; dữ liệu chưa gửi được giữ lại.
+SQLite lưu event và delivery theo từng đích. Worker riêng cho Supabase/Telegram; timeout, exponential backoff, tối đa 8 lần, dead-letter và retry thủ công. PROCESSING còn dang dở được khôi phục RETRYING sau restart. Đừng xóa thư mục data nếu cần giữ event/outbox. Bằng chứng local cũ được xóa theo retention chỉ khi tất cả delivery hoàn tất; dữ liệu chưa gửi được giữ lại.
 
 ## Kiểm thử
 
@@ -92,7 +91,7 @@ Unit/integration tests dùng camera giả, video tổng hợp, backend AI synthe
 
 ## Vận hành và an toàn
 
-Mặc định bind loopback; API token cấp quyền admin trên máy local. Không triển khai trực tiếp ra Internet với token dùng chung. Multi-user RBAC/TLS và phân quyền theo tổ chức cần bổ sung nếu triển khai tập trung. Camera URL được lưu backend SQLite để reconnect nhưng được redaction khi trả frontend; bảo vệ ACL thư mục data. Chỉ nhận lệnh Telegram nếu triển khai command polling với allowlist chat; phiên bản hiện tại chỉ gửi thông báo, không nhận lệnh.
+Mặc định bind loopback; phiên đăng nhập Admin dùng cookie HttpOnly với quyền quản trị trên máy local. Không triển khai trực tiếp ra Internet với mật khẩu mặc định. Multi-user RBAC/TLS và phân quyền theo tổ chức cần bổ sung nếu triển khai tập trung. Camera URL được lưu backend SQLite để reconnect nhưng được redaction khi trả frontend; bảo vệ ACL thư mục data. Chỉ nhận lệnh Telegram nếu triển khai command polling với allowlist chat; phiên bản hiện tại chỉ gửi thông báo, không nhận lệnh.
 
 Tắt bằng Ctrl+C để shutdown worker và release camera/session. Camera network có timeout mở/đọc; webcam backend phụ thuộc driver Windows. Nếu driver giữ read vô hạn, phiên mới bị chặn thay vì khởi tạo thêm engine. Chưa kiểm thử camera vật lý hoặc video công trường được gán nhãn. Không có nhận diện danh tính.
 

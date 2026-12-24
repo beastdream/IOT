@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: shsms-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://beastdream--shsms.modal.run
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
