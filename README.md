@@ -37,7 +37,8 @@ Demo nhanh: tại Overview hoặc Camera Management, nhấn **Chọn video từ 
 2. Settings: chọn model, CPU/CUDA, cấu hình ROI chuẩn hóa `[x1,y1,x2,y2]`, overlay, FPS, voting, xác nhận, cooldown, retention. Dừng phiên trước khi lưu. Kích thước input đọc từ ONNX thực tế; hai model hiện cố định 640×640, đổi kích thước cần export lại.
 3. Live Monitoring: chọn nguồn và chế độ, Start/Pause/Resume/Stop/Restart. Video file mặc định tạo sự kiện **SIMULATION**. Xem lịch sử với filter SIMULATION; LIVE được tách riêng.
 4. Performance: số đo thật, phân vị và CSV. Chỉ số chưa đo là N/A. Chưa có timestamp exposure của camera nên camera-to-application latency là N/A.
-5. Benchmark: chọn video file, chạy lần lượt O2M/O2O trên cùng provider/cấu hình; kết quả lưu SQLite, export JSON có hash model/video, cấu hình, latency và FPS. Benchmark hỗ trợ tracking/voting on-off, FIFO full analysis, latest playback và adaptive sampling; accuracy cần ground truth.
+5. Camera điện thoại/laptop: mở trang web bằng chính thiết bị đó, đăng nhập, vào Live Monitoring, bấm **Bật camera thiết bị** và cho phép trình duyệt dùng camera. Không cần cài app hay biết IP. Trình duyệt chỉ cho dùng camera trên trang **HTTPS** (hoặc localhost); giữ màn hình sáng và tab đang mở. Trình duyệt gửi vài ảnh mỗi giây (cạnh dài tối đa 960 px), nên riêng nguồn này dùng cửa sổ voting rộng hơn (`BROWSER_TIMING` trong `backend/app/workers/runtime.py`). Mỗi lúc chỉ chạy một nguồn.
+6. Benchmark: chọn video file, chạy lần lượt O2M/O2O trên cùng provider/cấu hình; kết quả lưu SQLite, export JSON có hash model/video, cấu hình, latency và FPS. Benchmark hỗ trợ tracking/voting on-off, FIFO full analysis, latest playback và adaptive sampling; accuracy cần ground truth.
 
 ## Class mapping và annotation scope
 
@@ -71,7 +72,7 @@ python scripts\make_test_video.py
 Ứng dụng hoạt động khi chưa cấu hình dịch vụ ngoài. Cấu hình secret trong `.env`, bật từng dịch vụ trong Settings. `.env` và runtime data được gitignore. Không đưa key/token vào React.
 
 - **Supabase:** chạy `migrations/001_initial.sql` bằng SQL editor. Bucket `helmet-evidence` private; backend dùng service-role key. Các bảng bật RLS, không cấp truy cập anon/authenticated chung. Ảnh ngoài được blur vùng đầu người đã track khi bật `blur_external`; đây không phải bảo đảm che mọi khuôn mặt trong cảnh. Cần kiểm tra bằng chứng trước khi bật gửi thực tế.
-- **Telegram:** nhập bot token/chat ID; Test connection dùng getMe, không gửi tin. Nút test notification gửi tin rõ ràng. Sự kiện gửi sendPhoto với caption. Retry có thể gây trùng nếu API đã nhận nhưng response thất lạc; không hứa exactly-once. Reminders chỉ bật khi `reminders_enabled=true`, dùng event UUID cũ và cooldown.
+- **Telegram:** chạy `python scripts\setup_telegram.py` để kiểm tra token, tìm chat ID, lưu vào `.env` và gửi tin thử. Trên Modal: thêm `TELEGRAM_BOT_TOKEN` và `TELEGRAM_CHAT_ID` vào Secret `shsms-secrets` rồi chạy lại `modal deploy modal_app.py`. Sau đó bật gửi cảnh báo trong Settings; cũng tại đây có nút bật/tắt làm mờ ảnh và gửi cả vi phạm từ video demo. Test connection dùng getMe và getChat, không gửi tin; nút test notification gửi một tin thử. Sự kiện gửi sendPhoto kèm chú thích tiếng Việt, giờ Việt Nam. Lỗi hiển thị bằng tiếng Việt, không chứa token. Retry có thể gây trùng nếu API đã nhận nhưng response thất lạc; không hứa exactly-once. Reminders chỉ bật khi `reminders_enabled=true`, dùng event UUID cũ và cooldown.
 
 Simulation không gửi ra ngoài trừ khi người dùng bật `external_simulation`. Bật dịch vụ không tự gửi lại các sự kiện simulation đã tạo trước đó. Benchmark không tạo violation vận hành.
 

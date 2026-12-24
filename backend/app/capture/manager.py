@@ -3,8 +3,10 @@ import threading
 import time
 import cv2
 from ..schemas.types import Frame
+from .browser import SOURCE as BROWSER_SOURCE,BrowserCapture
 
-def open_capture(source,is_file=False):
+def open_capture(source,is_file=False,stop=None):
+    if source==BROWSER_SOURCE: return BrowserCapture(stop)
     if isinstance(source,int):
         return cv2.VideoCapture(source,cv2.CAP_DSHOW if __import__('os').name=='nt' else cv2.CAP_ANY)
     if is_file: return cv2.VideoCapture(source)
@@ -36,7 +38,7 @@ class CaptureManager:
         try:
             while not self.stop.is_set():
                 opened=time.perf_counter_ns()
-                self.capture=open_capture(self.source,self.is_file)
+                self.capture=open_capture(self.source,self.is_file,self.stop)
                 if not self.capture.isOpened():
                     self.capture.release()
                     self.state='DISCONNECTED'
@@ -113,6 +115,7 @@ class CaptureManager:
             self.buffer.close()
 
 def probe(source,is_file=False):
+    if source==BROWSER_SOURCE: return dict(connected=True,width=None,height=None,reported_fps=None)  # frames arrive once a device sends them
     cap=open_capture(source,is_file)
     try:
         ok,image=cap.read()
