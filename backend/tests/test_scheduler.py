@@ -93,4 +93,21 @@ class Scheduling(unittest.TestCase):
         self.assertEqual(q.received,30);self.assertEqual(q.skipped,10)
         self.assertEqual(len(q.items),20);self.assertEqual(q.dropped,0)
 
+class FrameSize(unittest.TestCase):
+    def frames(self,env):
+        class Large(FakeCapture):
+            def read(self):
+                ok,_=super().read()
+                return (True,np.zeros((1080,1920,3),np.uint8)) if ok else (False,None)
+        q=FrameBuffer(5,True); stop=threading.Event(); pause=threading.Event(); pause.set()
+        with patch.dict('os.environ',env),patch('backend.app.capture.manager.open_capture',return_value=Large(3)):
+            import os
+            if not env: os.environ.pop('SHSMS_MAX_FRAME_SIDE',None)
+            CaptureManager('fake.mp4',True,'analysis',1,q,PerformanceMonitor(),stop,pause).run()
+        return [item.image.shape for item in list(q.items)]
+    def test_large_frames_are_downscaled_when_limited(self):
+        self.assertEqual(self.frames({'SHSMS_MAX_FRAME_SIDE':'640'}),[(360,640,3)]*3)
+    def test_full_resolution_by_default(self):
+        self.assertEqual(self.frames({}),[(1080,1920,3)]*3)
+
 if __name__=='__main__': unittest.main()

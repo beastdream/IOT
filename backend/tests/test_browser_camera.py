@@ -51,7 +51,7 @@ class BrowserCameraAPI(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup); root=Path(temp.name)
         self.settings=Settings(provider='CPUExecutionProvider',min_observations=3,confirmation_seconds=.2,temporal_window=5)
-        env=patch.dict(os.environ,{}); env.start(); self.addCleanup(env.stop)
+        env=patch.dict(os.environ,{'SHSMS_LIVE_SETTINGS':'{"lost_seconds":20}'}); env.start(); self.addCleanup(env.stop)
         os.environ.pop('SHSMS_ADMIN_USERNAME',None); os.environ.pop('SHSMS_ADMIN_PASSWORD',None)
         for patcher in (patch('backend.app.main.DATA',root),patch('backend.app.workers.runtime.DATA',root),
                         patch('backend.app.main.load_settings',return_value=self.settings),
@@ -78,7 +78,7 @@ class BrowserCameraAPI(unittest.TestCase):
         session=started.json()['session_id']
         runtime=app.state.runtime
         # Internet timing for this source only; a looser user setting (5 s window) is kept.
-        self.assertEqual((runtime.event_mode,runtime.settings.temporal_window,runtime.settings.max_observation_gap,runtime.settings.lost_seconds),('LIVE',5,2.5,5))
+        self.assertEqual((runtime.event_mode,runtime.settings.temporal_window,runtime.settings.max_observation_gap,runtime.settings.lost_seconds),('LIVE',5,2.5,20))
         self.assertEqual(self.settings.max_observation_gap,.75)
         self.assertFalse(self.post(jpeg(),'an-older-session').json()['monitoring'])
         deadline=time.monotonic()+15

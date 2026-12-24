@@ -1,14 +1,43 @@
+# Render Blueprint: Dashboard -> New -> Blueprint -> choose this repository.
 services:
   - type: web
-    name: shsms-frontend
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
+    name: shsms
+    runtime: docker
+    plan: free            # 512 MB RAM, no persistent disk: history and uploads are lost on restart
+    region: singapore
+    healthCheckPath: /api/health
     envVars:
-      - key: VITE_API_BASE_URL
-        value: https://beastdream--shsms.modal.run
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      - key: SHSMS_ADMIN_USERNAME
+        value: Admin
+      - key: SHSMS_ADMIN_PASSWORD
+        generateValue: true
+      - key: TELEGRAM_BOT_TOKEN  # Render asks for these two when the Blueprint is created
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: SUPABASE_URL          # https://<project>.supabase.co (Project Settings -> Data API)
+        sync: false
+      - key: SUPABASE_SERVICE_KEY  # secret key sb_secret_... (Project Settings -> API Keys), never the publishable key
+        sync: false
+      # The server has no camera of its own: alerts come from uploaded videos or a phone camera opened in the dashboard.
+      # Evidence photos are sent unblurred; turn blurring on in Settings -> External services.
+      - key: SHSMS_DEFAULT_SETTINGS
+        value: '{"provider":"auto","telegram_enabled":true,"external_simulation":true,"blur_external":false,"supabase_enabled":true}'
+      # The free plan has 0.1 CPU: one thread runs twice as fast as four there,
+      # and disabling the ONNX Runtime memory arena keeps the process well under 512 MB.
+      - key: SHSMS_INFERENCE_THREADS
+        value: "1"
+      - key: SHSMS_CPU_MEM_ARENA
+        value: "0"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      # Decoding 4K H.264 alone takes ~170 MB, so 4K uploads ran out of memory: refuse videos
+      # above 1080p, and shrink frames as they are read (the model only sees 640x640).
+      - key: SHSMS_MAX_SOURCE_SIDE
+        value: "1920"
+      - key: SHSMS_MAX_FRAME_SIDE
+        value: "1280"
+      # A phone camera (Live Monitoring -> "Bật camera thiết bị") is processed once every 3-7 s here,
+      # too sparse for the default 1 s voting window: live cameras vote over 10 s instead. Uploaded videos are unaffected.
+      - key: SHSMS_LIVE_SETTINGS
+        value: '{"temporal_window":10,"min_observations":3,"max_observation_gap":10,"confirmation_seconds":3,"lost_seconds":20,"reid_memory_seconds":30}'

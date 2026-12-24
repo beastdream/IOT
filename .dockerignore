@@ -1,0 +1,13 @@
+# Allow-list: secrets, runtime data, datasets and training results never enter the image.
+*
+!backend
+!frontend
+!models
+backend/tests
+**/__pycache__
+frontend/node_modules
+frontend/dist
+frontend/tests
+**/*.tsbuildinfo
+models/*.pt
+**/.env*

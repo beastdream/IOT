@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from fastapi import WebSocketDisconnect
 from fastapi.testclient import TestClient
 from backend.app.main import app
 from backend.app.core.config import Settings, load_settings
@@ -76,19 +77,10 @@ class API(unittest.TestCase):
         self.sign_in()
         self.assertEqual(self.client.get('/api/system/status').status_code, 200)
         self.assertEqual(self.client.post('/api/monitor/stop', headers={'Origin': 'https://evil.test'}).status_code, 403)
-        # Forwarded HTTPS reverse-proxy origin (e.g. Modal *.modal.run) is accepted when host matches.
-        self.assertEqual(
-            self.client.post(
-                '/api/monitor/stop',
-                headers={
-                    'Host': 'beastdream--shsms.modal.run',
-                    'X-Forwarded-Proto': 'https',
-                    'Origin': 'https://beastdream--shsms.modal.run',
-                },
-            ).status_code,
-            200,
-        )
         with self.client.websocket_connect('/ws/status', headers={'Origin': 'http://127.0.0.1:8000'}) as ws:
+            self.assertEqual(ws.receive_json()['state'], 'STOPPED')
+        # Same-host and forwarded-host origins are accepted for dashboards behind public proxies.
+        with self.client.websocket_connect('/ws/status', headers={'Origin': 'https://testserver'}) as ws:
             self.assertEqual(ws.receive_json()['state'], 'STOPPED')
         with self.client.websocket_connect(
             '/ws/status',
@@ -98,6 +90,8 @@ class API(unittest.TestCase):
             },
         ) as ws:
             self.assertEqual(ws.receive_json()['state'], 'STOPPED')
+        with self.assertRaises(WebSocketDisconnect):
+            with self.client.websocket_connect('/ws/status',headers={'Origin':'https://evil.test'}) as ws: ws.receive_json()
 
     def test_cross_origin_render_bearer_auth_without_cookies(self):
         with patch.dict(os.environ, {'SHSMS_ALLOWED_ORIGINS': 'https://*.onrender.com'}):
@@ -161,6 +155,25 @@ class API(unittest.TestCase):
         self.assertEqual(self.client.post('/api/videos/upload', files={'file': ('test.exe', b'bad')}).status_code, 422)
         self.assertEqual(self.client.post('/api/videos/upload', files={'file': ('test.mp4', b'bad')}).status_code, 422)
 
+    def test_upload_resolution_limit(self):
+        import cv2,numpy as np
+        video=Path(self.temp.name)/'wide.avi'
+        writer=cv2.VideoWriter(str(video),cv2.VideoWriter_fourcc(*'MJPG'),10,(320,240))
+        for _ in range(3): writer.write(np.zeros((240,320,3),np.uint8))
+        writer.release()
+        self.sign_in()
+        upload=lambda:self.client.post('/api/videos/upload',files={'file':('wide.avi',video.read_bytes())})
+        with patch.dict(os.environ,{'SHSMS_MAX_SOURCE_SIDE':'200'}):
+            refused=upload()
+        self.assertEqual(refused.status_code,422)
+        self.assertIn('320×240 vượt giới hạn 200 px',refused.json()['detail'])
+        self.assertEqual(list((Path(self.temp.name)/'uploads').iterdir()),[])
+        self.assertEqual(upload().status_code,200)
+    def test_environment_defaults_apply_until_settings_are_saved(self):
+        from backend.app.core import config
+        with patch.object(config,'DATA',Path(self.temp.name)),patch.dict(os.environ,{'SHSMS_DEFAULT_SETTINGS':'{"provider":"auto","telegram_enabled":true}'}):
+            loaded=config.load_settings(); self.assertEqual((loaded.provider,loaded.telegram_enabled),('auto',True))
+            config.save_settings(Settings()); self.assertFalse(config.load_settings().telegram_enabled)
     def test_settings_validation(self):
         self.sign_in()
         self.assertEqual(self.client.put('/api/settings', json={'target_fps': 0}).status_code, 422)
