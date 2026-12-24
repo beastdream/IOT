@@ -17,6 +17,11 @@ from ..temporal.voting import TemporalVoting
 from ..violations.fsm import ViolationMachine
 from ..snapshots.manager import SnapshotManager,save_evidence,annotate
 
+# A phone sending over the Internet delivers a few frames a second, unevenly; the defaults (5 observations within
+# 1 s, a 0.75 s gap ends the evidence) would almost never confirm. Browser cameras get room for that; looser user
+# settings are kept.
+BROWSER_TIMING={'temporal_window':3.0,'max_observation_gap':2.5,'lost_seconds':5.0}
+
 class Runtime:
     def __init__(self,store,metrics,settings_getter):
         self.store,self.metrics,self.settings_getter=store,metrics,settings_getter
@@ -61,6 +66,8 @@ class Runtime:
             if camera['kind']!='file' and os.getenv('SHSMS_LIVE_SETTINGS'):
                 # Slow servers see a live camera a few times a minute: the cloud deployment loosens the timing here.
                 self.settings=Settings.model_validate({**self.settings.model_dump(),**json.loads(os.environ['SHSMS_LIVE_SETTINGS'])})
+            if camera['kind']=='browser':
+                for name,value in BROWSER_TIMING.items(): setattr(self.settings,name,max(getattr(self.settings,name),value))
             if self.settings.box_convention=='unverified': raise ValueError('Verify dataset box convention')
             engine=create_backend(self.settings)
             self.backend_info=dict(engine.info,model=self.settings.model)

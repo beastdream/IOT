@@ -22,12 +22,12 @@ from .core.auth import SessionStore, SESSION_TTL_SECONDS, verify_admin_credentia
 from .core.config import ROOT,DATA,MODEL_DIR,Settings,load_settings,save_settings
 from .database.store import Store
 from .inference.engine import CudaUnavailableError
-from .capture.browser import FEED as BROWSER_FEED,SOURCE as BROWSER_SOURCE
 from .metrics.monitor import PerformanceMonitor
 from .workers.runtime import Runtime
 from .workers.benchmark import BenchmarkEngine
-from .services.delivery import DeliveryWorkers,DeliveryError
+from .services.delivery import DeliveryError,DeliveryWorkers
 from .capture.manager import probe
+from .capture.browser import FEED as BROWSER_FEED,SOURCE as BROWSER_SOURCE
 
 class CameraInput(BaseModel):
     name: str=Field(min_length=1,max_length=100)
@@ -309,7 +309,8 @@ def frame_interval_ms(metrics):
 
 @app.post('/api/browser-camera/frame',dependencies=[Depends(authorized)])
 async def browser_frame(request:Request,session:str='',s=Depends(get_state)):
-    # A device sends the session id it started; when another device starts a new session, the old one is told to stop.
+    """A JPEG from the camera of the device that has the dashboard open (phone or laptop)."""
+    # The device sends the session id it started; when another device starts a new session, the old one is told to stop.
     body=await request.body()
     if len(body)>4*1024*1024: raise HTTPException(413,'Ảnh quá lớn (tối đa 4 MB)')
     image=await asyncio.to_thread(cv2.imdecode,np.frombuffer(body,np.uint8),cv2.IMREAD_COLOR) if body else None

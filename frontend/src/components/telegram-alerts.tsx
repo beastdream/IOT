@@ -6,7 +6,7 @@ export function TelegramAlerts({settings,service,disabled,onChange}:{
   const configured=service?.status!=='NOT_CONFIGURED'
   return <div className="service-options">
     <h3>Cảnh báo Telegram</h3>
-    {!configured&&<p className="warning">Chưa có bot token và chat ID. Trên máy: chạy <code>.\.venv\Scripts\python.exe scripts\setup_telegram.py</code> rồi khởi động lại backend. Trên Render: thêm <code>TELEGRAM_BOT_TOKEN</code> và <code>TELEGRAM_CHAT_ID</code> trong Environment.</p>}
+    {!configured&&<p className="warning">Chưa có bot token và chat ID. Trên máy: chạy <code>.\.venv\Scripts\python.exe scripts\setup_telegram.py</code> rồi khởi động lại backend. Trên Render: cấu hình <code>TELEGRAM_BOT_TOKEN</code> và <code>TELEGRAM_CHAT_ID</code> trong Environment rồi deploy lại. Trên Modal: thêm các biến này vào Secret <code>shsms-secrets</code> rồi deploy lại.</p>}
     {service?.error&&<p className="warning">{service.error}</p>}
     <label className="check-label"><input type="checkbox" checked={settings.telegram_enabled??false} disabled={disabled||!configured}
       onChange={event=>void onChange({telegram_enabled:event.target.checked})}/>Gửi ảnh và thông tin khi có vi phạm mới</label>

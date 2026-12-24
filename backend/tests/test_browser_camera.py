@@ -14,6 +14,8 @@ from backend.app.main import app,frame_interval_ms
 from backend.app.metrics.monitor import PerformanceMonitor
 from backend.tests.test_runtime import SyntheticBackend
 
+ADMIN={'username':'Admin','password':'Admin@123456'}
+
 def jpeg(width=160,height=120):
     return cv2.imencode('.jpg',np.full((height,width,3),90,np.uint8))[1].tobytes()
 
@@ -48,24 +50,24 @@ class FrameInterval(unittest.TestCase):
 class BrowserCameraAPI(unittest.TestCase):
     def setUp(self):
         temp=tempfile.TemporaryDirectory(); self.addCleanup(temp.cleanup); root=Path(temp.name)
-        settings=Settings(provider='CPUExecutionProvider',min_observations=3,confirmation_seconds=.2,max_observation_gap=2)
-        for patcher in (patch.dict(os.environ,{'SHSMS_ADMIN_USERNAME':'Admin','SHSMS_ADMIN_PASSWORD':'test-password','SHSMS_LIVE_SETTINGS':'{"lost_seconds":20}'}),
-                        patch('backend.app.main.DATA',root),patch('backend.app.workers.runtime.DATA',root),
-                        patch('backend.app.main.load_settings',return_value=settings),
+        self.settings=Settings(provider='CPUExecutionProvider',min_observations=3,confirmation_seconds=.2,temporal_window=5)
+        env=patch.dict(os.environ,{'SHSMS_LIVE_SETTINGS':'{"lost_seconds":20}'}); env.start(); self.addCleanup(env.stop)
+        os.environ.pop('SHSMS_ADMIN_USERNAME',None); os.environ.pop('SHSMS_ADMIN_PASSWORD',None)
+        for patcher in (patch('backend.app.main.DATA',root),patch('backend.app.workers.runtime.DATA',root),
+                        patch('backend.app.main.load_settings',return_value=self.settings),
                         patch('backend.app.workers.runtime.create_backend',SyntheticBackend)):
             patcher.start(); self.addCleanup(patcher.stop)
         self.client=TestClient(app); self.client.__enter__(); self.addCleanup(self.client.__exit__,None,None,None)
-        login=self.client.post('/api/auth/session',json={'username':'Admin','password':'test-password'})
-        self.assertEqual(login.status_code,200,login.text)
-        self.headers={'Authorization':'Bearer test-api-token'}
+        token=self.client.post('/api/auth/session',json=ADMIN).json()['token']
+        self.client.cookies.clear()  # like the dashboard on another site (Render -> Modal): the token travels in a header
+        self.headers={'Authorization':'Bearer '+token}
 
-        self.headers={'Authorization':'Bearer '+login.json()['token']}
-
-    def post(self,body,session=''):
+    def post(self,body,session='',headers=None):
         return self.client.post('/api/browser-camera/frame',params={'session':session},
-                                headers={**self.headers,'Content-Type':'image/jpeg'},content=body)
+                                headers={**(self.headers if headers is None else headers),'Content-Type':'image/jpeg'},content=body)
 
     def test_frames_from_a_device_become_live_violations(self):
+        self.assertEqual(self.post(jpeg(),headers={}).status_code,401)
         bad=self.client.post('/api/cameras',headers=self.headers,json={'name':'X','kind':'browser','source':'rtsp://cam'})
         self.assertEqual(bad.status_code,422)
         camera=self.client.post('/api/cameras',headers=self.headers,json={'name':'Điện thoại','kind':'browser','source':'browser'}).json()
@@ -74,9 +76,11 @@ class BrowserCameraAPI(unittest.TestCase):
         started=self.client.post('/api/monitor/start',headers=self.headers,json={'camera_id':camera['id'],'mode':'realtime'})
         self.assertEqual(started.status_code,200,started.text)
         session=started.json()['session_id']
-        self.assertFalse(self.post(jpeg(),'an-older-session').json()['monitoring'])
         runtime=app.state.runtime
-        self.assertEqual((runtime.event_mode,runtime.settings.lost_seconds,runtime.settings.min_observations),('LIVE',20,3))
+        # Internet timing for this source only; a looser user setting (5 s window) is kept.
+        self.assertEqual((runtime.event_mode,runtime.settings.temporal_window,runtime.settings.max_observation_gap,runtime.settings.lost_seconds),('LIVE',5,2.5,20))
+        self.assertEqual(self.settings.max_observation_gap,.75)
+        self.assertFalse(self.post(jpeg(),'an-older-session').json()['monitoring'])
         deadline=time.monotonic()+15
         while time.monotonic()<deadline and not self.client.get('/api/violations?mode=LIVE',headers=self.headers).json()['total']:
             answer=self.post(jpeg(),session).json(); self.assertTrue(answer['monitoring']); time.sleep(.05)
@@ -85,5 +89,16 @@ class BrowserCameraAPI(unittest.TestCase):
         began=time.monotonic(); self.client.post('/api/monitor/stop',headers=self.headers)
         self.assertLess(time.monotonic()-began,5)
         self.assertFalse(self.post(jpeg(),session).json()['monitoring'])
+
+    def test_uploaded_videos_keep_the_configured_timing(self):
+        video=Path(tempfile.mkdtemp())/'clip.mp4'; self.addCleanup(lambda:video.unlink(missing_ok=True))
+        writer=cv2.VideoWriter(str(video),cv2.VideoWriter_fourcc(*'mp4v'),10,(160,120))
+        for _ in range(30): writer.write(np.full((120,160,3),90,np.uint8))
+        writer.release()
+        camera=self.client.post('/api/cameras',headers=self.headers,json={'name':'Clip','kind':'file','source':str(video)}).json()
+        started=self.client.post('/api/monitor/start',headers=self.headers,json={'camera_id':camera['id'],'mode':'analysis'})
+        self.assertEqual(started.status_code,200,started.text)
+        self.assertEqual(app.state.runtime.settings.max_observation_gap,.75)
+        self.client.post('/api/monitor/stop',headers=self.headers)
 
 if __name__=='__main__': unittest.main()

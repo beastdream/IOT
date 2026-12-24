@@ -1,7 +1,7 @@
 import os
 import threading
 import time
-from datetime import datetime
+from datetime import datetime,timedelta,timezone
 from urllib.parse import quote
 import httpx
 
@@ -79,6 +79,7 @@ class SupabaseService:
             self.call(client,'DELETE','/rest/v1/violations',params={'id':'eq.'+event['id']})
 
 TELEGRAM_API='https://api.telegram.org'
+VIETNAM=timezone(timedelta(hours=7))  # the server may run in UTC (Modal)
 VIOLATION_TITLES={'NONE':'🚨 KHÔNG ĐỘI MŨ BẢO HỘ','WRONG':'⚠️ ĐỘI MŨ BẢO HỘ SAI CÁCH'}
 
 def telegram_error(status,description):
@@ -92,13 +93,13 @@ def telegram_error(status,description):
     return f'Telegram từ chối yêu cầu (HTTP {status})'
 
 def telegram_caption(event):
-    """Alert text for people on site: Vietnamese, local time, no internal metrics."""
+    """Alert text for people on site: Vietnamese, Vietnam time, no internal metrics."""
     kind=event['violation_type']
     lines=[VIOLATION_TITLES.get(kind,kind)]
     if event['mode']!='LIVE': lines.append('🎬 Từ video thử nghiệm, không phải camera trực tiếp')
     place=' – '.join(v for v in (event.get('camera_name'),event.get('camera_location')) if v)
     if place: lines.append('📍 '+place)
-    lines.append('🕒 '+datetime.fromisoformat(event['created_at']).astimezone().strftime('%H:%M:%S ngày %d/%m/%Y'))
+    lines.append('🕒 '+datetime.fromisoformat(event['created_at']).astimezone(VIETNAM).strftime('%H:%M:%S ngày %d/%m/%Y'))
     lines.append(f"👤 Người #{event['track_id']} · độ tin cậy {event.get('confidence') or 0:.0%}")
     lines.append(f"⏱ Đã kéo dài {event['duration']:.1f} giây")
     lines.append('Mã vi phạm: '+event['id'])
@@ -200,5 +201,5 @@ class DeliveryWorkers:
     def close(self):
         self.stop.set()
         for t in self.threads: t.join(35)
-        if hasattr(self.services['telegram'],'close'): self.services['telegram'].close()
+        self.services['telegram'].close()
         if any(t.is_alive() for t in self.threads): raise RuntimeError('Delivery worker failed to stop')

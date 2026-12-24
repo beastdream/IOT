@@ -78,10 +78,8 @@ class Telegram(FakeApiCase):
         self.assertEqual((method,data['chat_id'],photo),('sendPhoto',CHAT,b'\xff\xd8jpeg\xff\xd9'))
         for text in ('KHÔNG ĐỘI MŨ','Cổng chính – Khu A','Người #7','86%','1.2 giây','event-1'): self.assertIn(text,data['caption'])
 
-    def test_caption_uses_local_time_and_marks_demo_video(self):
-        from datetime import datetime
-        expected=datetime.fromisoformat('2026-12-21T01:02:03+00:00').astimezone().strftime('%H:%M:%S ngày %d/%m/%Y')
-        self.assertIn(expected,telegram_caption(violation()))
+    def test_caption_uses_vietnam_time_and_marks_demo_video(self):
+        self.assertIn('08:02:03 ngày 21/12/2026',telegram_caption(violation()))
         self.assertNotIn('video',telegram_caption(violation()))
         demo=telegram_caption(violation(mode='SIMULATION',violation_type='WRONG',confidence=None,camera_location=''))
         self.assertIn('video thử nghiệm',demo); self.assertIn('SAI CÁCH',demo)
