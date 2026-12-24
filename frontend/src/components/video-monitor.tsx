@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {Camera,Maximize,Minimize,ZoomIn,ZoomOut,RotateCcw} from 'lucide-react'
 import {clampPan,fitVideo,nextZoom} from '../services/video-view'
+import {mediaUrl} from '../services/api'
 import './video-monitor.css'
 
 type Props={name?:string;mode?:string;active:boolean;completed:boolean;sessionId?:string;aspectRatio?:number}
@@ -68,7 +69,7 @@ export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=1
         if(!start||start.id!==event.pointerId)return
         setPan(clampPan({x:start.panX+event.clientX-start.x,y:start.panY+event.clientY-start.y},size,fitted,zoom))
       }} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={()=>{drag.current=null;setDragging(false)}}>
-      {visible?<img src="/api/video/mjpeg" alt="Live camera with AI annotations" draggable={false}
+      {visible?<img src={mediaUrl('/video/mjpeg')} alt="Live camera with AI annotations" draggable={false}
         style={{width:fitted.width,height:fitted.height,transform:`translate(-50%,-50%) translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>:
         <div className="video-empty"><Camera size={48}/><h2>Monitoring is ready</h2><p>Select a camera or upload a video to begin.</p><small>File sources use simulation mode by default.</small></div>}
     </div>

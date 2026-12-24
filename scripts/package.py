@@ -6,15 +6,14 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'dist'/'shsms-0.1.0.zip'
-DIRECTORIES=['backend','frontend','models','firmware','migrations','scripts','docs','benchmarks']
+DIRECTORIES=['backend','frontend','models','migrations','scripts','docs','benchmarks']
 FILES=['README.md','ARCHITECTURE.md','IMPLEMENTATION_PLAN.md','PROJECT_STATUS.md','.env.example','.gitignore']
 
 def include(path):
     relative=path.relative_to(ROOT)
     if relative.parts[0]=='benchmarks' and path.suffix!='.json': return False
     return (path.is_file() and not any(p in {'node_modules','__pycache__','.git','npm-cache'} for p in relative.parts)
-            and path.suffix not in {'.pyc','.tsbuildinfo'} and path.name not in {'config.h','passwords','.env'}
-            and 'mqtt-data' not in relative.parts)
+            and path.suffix not in {'.pyc','.tsbuildinfo'} and path.name not in {'config.h','passwords','.env'})
 
 def main():
     paths=[ROOT/name for name in FILES]

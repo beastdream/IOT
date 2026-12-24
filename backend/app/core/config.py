@@ -56,7 +56,6 @@ class Settings(BaseModel):
     external_simulation: bool = False
     supabase_enabled: bool = False
     telegram_enabled: bool = False
-    mqtt_enabled: bool = False
     show_boxes: bool = True
     show_head_boxes: bool = True
     show_confidence: bool = True
@@ -77,7 +76,12 @@ class Settings(BaseModel):
 
 def load_settings():
     path = DATA / 'settings.json'
-    return Settings.model_validate_json(path.read_text('utf-8')) if path.exists() else Settings()
+    if not path.exists():
+        return Settings()
+    raw = json.loads(path.read_text('utf-8'))
+    if isinstance(raw, dict):
+        raw.pop('mqtt_enabled', None)
+    return Settings.model_validate(raw)
 
 def save_settings(settings):
     path = DATA / 'settings.json'

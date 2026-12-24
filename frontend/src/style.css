@@ -18,3 +18,23 @@
 .breakdown-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .2s ease}
 .breakdown-fill.peak{background:#ef7584}
 .bottleneck-tag{margin-left:8px;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700;background:#e3667522;color:#ef7584;border:1px solid #e3667540}
+
+.login-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;position:relative;background:radial-gradient(circle at 20% 20%,#1f9d871c,transparent 45%),radial-gradient(circle at 80% 80%,#3b82f614,transparent 45%),var(--bg)}
+.login-theme-btn{position:fixed;top:20px;right:20px;border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:9px;color:var(--text)}
+.login-card{width:100%;max-width:440px;padding:34px 32px;margin:0;box-shadow:0 18px 48px #00000026}
+.login-brand{display:flex;align-items:center;gap:14px;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--border)}
+.login-brand strong{display:block;font-size:22px;letter-spacing:2px;line-height:1.1}
+.login-brand span{display:block;font-size:10px;letter-spacing:1.4px;color:var(--muted);margin-top:5px}
+.login-heading h1{font-size:24px;margin:8px 0 8px}
+.login-heading p{font-size:14px;margin:0 0 22px}
+.login-form{display:flex;flex-direction:column;gap:16px}
+.login-field{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:var(--text)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .input-icon{position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.input-wrap input{width:100%;padding:11px 40px 11px 38px}
+.password-toggle{position:absolute;right:8px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;padding:6px;border-radius:4px}
+.password-toggle:hover{color:var(--text)}
+.login-submit{width:100%;min-height:43px;margin-top:4px}
+.login-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.user-pill{gap:6px;color:var(--text)}
+.logout-btn{min-height:34px;padding:6px 12px;font-size:13px}

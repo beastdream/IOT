@@ -78,7 +78,7 @@ class Integration(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); path=root/'scenario.avi'; make_video(path)
             store=Store(root/'db.sqlite3'); metrics=PerformanceMonitor()
-            settings=Settings(min_observations=3,confirmation_seconds=.2,max_observation_gap=2,supabase_enabled=True,telegram_enabled=True,mqtt_enabled=True)
+            settings=Settings(min_observations=3,confirmation_seconds=.2,max_observation_gap=2,supabase_enabled=True,telegram_enabled=True)
             runtime=Runtime(store,metrics,lambda:settings)
             camera=dict(id='camera-1',name='Synthetic test',location='TEST',kind='file',source=str(path))
             with patch('backend.app.workers.runtime.create_backend',SyntheticBackend),patch('backend.app.workers.runtime.DATA',root):
@@ -104,14 +104,13 @@ class Integration(unittest.TestCase):
     def test_offline_destinations_do_not_block_other_workers(self):
         from backend.tests.test_store import event
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory); store=Store(root/'db.sqlite3'); settings=Settings(supabase_enabled=True,telegram_enabled=True,mqtt_enabled=True)
+            root=Path(directory); store=Store(root/'db.sqlite3'); settings=Settings(supabase_enabled=True,telegram_enabled=True)
             workers=DeliveryWorkers(store,root,PerformanceMonitor(),lambda:settings)
             class Offline:
                 def configured(self): return True
                 def send(self,event): raise TimeoutError('offline')
-                def close(self): pass
             workers.services={name:Offline() for name in workers.services}
-            store.persist(event(),['supabase','telegram','mqtt'])
+            store.persist(event(),['supabase','telegram'])
             try:
                 workers.start(); deadline=time.monotonic()+3
                 while time.monotonic()<deadline:

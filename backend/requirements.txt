@@ -13,4 +13,3 @@ lap>=0.5.12,<1
 nvidia-ml-py>=12,<14
 psutil>=6,<8
 httpx>=0.28,<1
-paho-mqtt>=2.1,<3

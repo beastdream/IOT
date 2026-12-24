@@ -57,11 +57,6 @@ build/
 runs/
 # Deployment models in models/ and models/classes.json remain tracked.
 
-# Local firmware credentials and broker state
-firmware/**/config.h
-firmware/passwords
-firmware/mqtt-data/
-
 # Editor, OS and temporary files
 .idea/
 .vscode/
