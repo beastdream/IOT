@@ -1,3 +1,4 @@
+import {sourceHint} from '../services/source-hint'
 type ProcessingSettings={model:string;provider:string;show_head_boxes?:boolean;playback_drop_frames?:boolean}
 export function LiveProcessingControls({settings,models,disabled,isFile,onChange}:{
   settings:ProcessingSettings|null;models:{name:string}[];disabled:boolean;isFile:boolean;
@@ -32,7 +33,9 @@ export function MonitoringDiagnostics({monitor}:{monitor:any}){
   const q=monitor.queue||{}
   const t=monitor.tracking||{}
   const providers=monitor.backend.active_providers||[]
+  const hint=sourceHint(monitor)
   return <section className="panel monitoring-diagnostics">
+    {hint&&<p className="warning" role="status">{hint}</p>}
     <div className="toolbar"><strong>{monitor.backend.model||monitor.backend.backend} · {providers.includes('CUDAExecutionProvider')?'NVIDIA CUDA':providers.join(', ')}</strong>
       <span className="chip">{monitor.lossless?'ALL FRAMES':'LATEST / SAMPLING'}</span>
       {t.reid_enabled!==undefined&&<span className="chip">{t.reid_enabled?'ByteTrack + Re-ID':'ByteTrack only'}</span>}

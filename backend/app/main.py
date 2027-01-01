@@ -28,6 +28,7 @@ from .workers.benchmark import BenchmarkEngine
 from .services.delivery import DeliveryError,DeliveryWorkers
 from .capture.manager import probe
 from .capture.browser import FEED as BROWSER_FEED,SOURCE as BROWSER_SOURCE
+from .capture.rtsp import check as check_rtsp,normalize_url
 
 class CameraInput(BaseModel):
     name: str=Field(min_length=1,max_length=100)
@@ -42,7 +43,8 @@ class CameraInput(BaseModel):
         elif self.kind=='browser':
             if self.source!=BROWSER_SOURCE: raise ValueError(f'Browser camera source must be {BROWSER_SOURCE!r}')
         elif self.kind=='stream':
-            if not isinstance(self.source,str) or not self.source.startswith(('rtsp://','rtsps://','http://','https://')): raise ValueError('Unsupported stream URL')
+            if not isinstance(self.source,str): raise ValueError('Unsupported stream URL')
+            self.source=normalize_url(self.source)
         else:
             path=Path(str(self.source)).resolve()
             if path.suffix.lower() not in {'.mp4','.avi','.mkv','.mov'} or not path.is_file(): raise ValueError('Select an existing video file')
@@ -321,6 +323,11 @@ def start(body:StartInput,s=Depends(get_state)):
     camera=s.store.camera(body.camera_id)
     if not camera: raise HTTPException(404,'Camera not found')
     if camera['kind']!='file' and body.mode!='realtime': raise HTTPException(422,'Playback/analysis require file input')
+    running=s.runtime.state in {'RUNNING','PAUSED'} and (s.runtime.camera or {}).get('id')==camera['id']
+    if camera['kind']=='stream' and not running:
+        # Say why now: a session would retry a refused login every second, and some cameras then lock RTSP.
+        reason,message=check_rtsp(camera['source'])
+        if reason: raise HTTPException(409,message)
     try: return s.runtime.start(camera,body.mode)
     except CudaUnavailableError as exc:
         raise HTTPException(503,str(exc)) from None

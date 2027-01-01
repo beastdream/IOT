@@ -4,17 +4,14 @@ import time
 import cv2
 from ..schemas.types import Frame
 from .browser import SOURCE as BROWSER_SOURCE,BrowserCapture
+from .rtsp import check,open_stream,stream_failed
 
 def open_capture(source,is_file=False,stop=None):
     if source==BROWSER_SOURCE: return BrowserCapture(stop)
     if isinstance(source,int):
         return cv2.VideoCapture(source,cv2.CAP_DSHOW if __import__('os').name=='nt' else cv2.CAP_ANY)
     if is_file: return cv2.VideoCapture(source)
-    # Native decoder diagnostics can contain credentials embedded in stream URLs.
-    import os
-    os.environ.setdefault('OPENCV_FFMPEG_LOGLEVEL','-8')
-    cv2.setLogLevel(0)
-    return cv2.VideoCapture(source,cv2.CAP_FFMPEG,[cv2.CAP_PROP_OPEN_TIMEOUT_MSEC,5000,cv2.CAP_PROP_READ_TIMEOUT_MSEC,3000])
+    return open_stream(source)
 
 class CaptureManager:
     def __init__(self,source,is_file,mode,speed,buffer,metrics,stop,pause,target_fps=None,max_frames=None):
@@ -81,7 +78,9 @@ class CaptureManager:
                         self.stop.wait(max(0,due-time.monotonic()))
                     if self.stop.is_set(): break
                     if not self.is_file:
-                        digest=hashlib.blake2b(cv2.resize(image,(32,32)).tobytes(),digest_size=8).digest()
+                        # INTER_AREA averages every pixel. The default reads only a few, so a camera shown in part of a
+                        # shared window looked frozen while someone moved in it.
+                        digest=hashlib.blake2b(cv2.resize(image,(64,64),interpolation=cv2.INTER_AREA).tobytes(),digest_size=8).digest()
                         if digest!=fingerprint: unchanged_since=time.monotonic()
                         fingerprint=digest
                         # Identical frames are flagged as suspected freeze, not proven disconnect.
@@ -116,10 +115,17 @@ class CaptureManager:
 
 def probe(source,is_file=False):
     if source==BROWSER_SOURCE: return dict(connected=True,width=None,height=None,reported_fps=None)  # frames arrive once a device sends them
+    rtsp=isinstance(source,str) and source.lower().startswith('rtsp://') and not is_file
+    # Ask the camera first (one login attempt): a refusal is explained, and the stream is not tried in vain.
+    reason,message=check(source) if rtsp else (None,None)
+    if reason: return dict(connected=False,width=None,height=None,reported_fps=None,reason=reason,message=message)
     cap=open_capture(source,is_file)
+    if rtsp and not cap.isOpened(): cap=open_capture(source,is_file)  # the other transport
     try:
         ok,image=cap.read()
-        return dict(connected=bool(ok),width=image.shape[1] if ok else None,height=image.shape[0] if ok else None,
+        result=dict(connected=bool(ok),width=image.shape[1] if ok else None,height=image.shape[0] if ok else None,
                     reported_fps=cap.get(cv2.CAP_PROP_FPS) if ok else None)
+        if rtsp and not ok: result['reason'],result['message']=stream_failed()
+        return result
     finally:
         cap.release()

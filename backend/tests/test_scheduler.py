@@ -93,4 +93,38 @@ class Scheduling(unittest.TestCase):
         self.assertEqual(q.received,30);self.assertEqual(q.skipped,10)
         self.assertEqual(len(q.items),20);self.assertEqual(q.dropped,0)
 
+    def frozen_states(self,clock_changes):
+        """Connection state after each of 15 one-second frames of a still 640x480 scene.
+        If clock_changes, a small 8x8 'on-screen clock' flips every frame, placed between the
+        pixels a 32x32 linear resize samples."""
+        class Clock:
+            now=0.0
+            def monotonic(self): return self.now
+            def perf_counter_ns(self): return time.perf_counter_ns()
+        clock=Clock(); scene=np.random.default_rng(1).integers(0,255,(480,640,3),dtype=np.uint8)
+        q=FrameBuffer(40); stop=threading.Event(); pause=threading.Event(); pause.set(); states=[]
+        worker=CaptureManager(0,False,'realtime',1,q,PerformanceMonitor(),stop,pause)
+        class Still(FakeCapture):
+            def read(self):
+                if self.index: states.append(worker.state)
+                if self.index>=15: return False,None
+                self.index+=1; clock.now+=1
+                image=scene.copy()
+                if clock_changes: image[55:63,111:119]=255*(self.index%2)
+                return True,image
+        captures=[Still()]
+        def opened(*args):
+            if captures: return captures.pop(0)
+            stop.set(); return FakeCapture(0,False)
+        with patch('backend.app.capture.manager.time',clock),patch('backend.app.capture.manager.open_capture',side_effect=opened):
+            worker.run()
+        return states
+
+    def test_still_scene_with_small_change_is_not_reported_frozen(self):
+        self.assertEqual(set(self.frozen_states(True)),{'CONNECTED'})
+
+    def test_identical_frames_are_reported_frozen_after_ten_seconds(self):
+        states=self.frozen_states(False)
+        self.assertEqual(states[:10],['CONNECTED']*10); self.assertEqual(states[-1],'SUSPECTED_FROZEN')
+
 if __name__=='__main__': unittest.main()
