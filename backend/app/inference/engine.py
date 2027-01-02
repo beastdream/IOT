@@ -47,15 +47,25 @@ def semantic_names(metadata, explicit=None, require=True):
     if isinstance(names, list):
         names = dict(enumerate(names))
     names = {int(k): str(v).lower() for k,v in names.items()}
+    ids = set(range(len(EXPECTED)))
+    if explicit and (set(explicit) != ids or set(explicit.values()) != EXPECTED):
+        raise ValueError('Invalid class mapping')
+    if set(names) == ids and set(names.values()) == EXPECTED:
+        return names
+    if names and (set(names) != ids or not all(name.isdecimal() for name in names.values())):
+        raise ValueError('Model metadata must contain each expected class exactly once')
     if explicit:
-        if set(explicit) != set(range(9)) or set(explicit.values()) != EXPECTED:
-            raise ValueError('Invalid class mapping')
-        if set(names.values()) == EXPECTED and names != explicit:
-            raise ValueError('Explicit mapping conflicts with semantic model metadata')
         return explicit
-    if set(names.values()) != EXPECTED and require:
+    if require:
         raise ValueError('CLASS_MAPPING_REQUIRED: metadata contains numeric names; configure verified class_mapping')
     return names
+
+def resolve_class_mapping(metadata, explicit, require=True):
+    # Models can use different class orders. Downstream tracking and rendering share the configured IDs.
+    native = semantic_names(metadata, explicit, require)
+    canonical = explicit or native
+    by_name = {name: class_id for class_id, name in canonical.items()}
+    return canonical, {class_id: by_name[name] for class_id, name in native.items()}
 
 def letterbox(image, height, width):
     h,w = image.shape[:2]
@@ -146,7 +156,7 @@ class OnnxBackend:
             self.session.disable_fallback()
 
         metadata = self.session.get_modelmeta().custom_metadata_map
-        self.names = semantic_names(metadata,settings.class_mapping,require_mapping)
+        self.names, self.class_ids = resolve_class_mapping(metadata, settings.class_mapping, require_mapping)
         self.end2end = metadata.get('end2end','').lower() == 'true'
         args = ast.literal_eval(metadata.get('args','{}'))
         self.end2end = self.end2end or bool(args.get('nms'))
@@ -216,7 +226,7 @@ class OnnxBackend:
             box[[0,2]]=np.clip(box[[0,2]],0,image.shape[1])
             box[[1,3]]=np.clip(box[[1,3]],0,image.shape[0])
             if box[2] > box[0] and box[3] > box[1]:
-                detections.append(Detection(box,float(row[4]),int(row[5])))
+                detections.append(Detection(box, float(row[4]), self.class_ids[int(row[5])]))
         end=time.perf_counter_ns()
         return detections,dict(
             preprocessing_ms=(pre-start)/1e6,
@@ -238,7 +248,8 @@ class TorchBackend:
             raise CudaUnavailableError('This .pt model requires a CUDA-enabled PyTorch build. Select an ONNX model to use ONNX Runtime CUDA.')
         self.settings=settings
         self.model=YOLO(str(MODEL_DIR/settings.model))
-        self.names=semantic_names({'names':repr(self.model.names)},settings.class_mapping,require_mapping)
+        metadata = {'names': repr(self.model.names)}
+        self.names, self.class_ids = resolve_class_mapping(metadata, settings.class_mapping, require_mapping)
         self.device = 'cuda:0' if use_cuda else 'cpu'
         self.info=dict(backend='PyTorch',active_providers=[self.device],names=self.names)
 
@@ -262,7 +273,11 @@ class TorchBackend:
         speed.setdefault('preprocessing_ms', speed.get('preprocess_ms'))
         speed.setdefault('postprocessing_ms', speed.get('postprocess_ms'))
         speed['ai_total_ms'] = total_ms
-        return [Detection(x[:4], float(x[4]), int(x[5])) for x in r.boxes.data.cpu().numpy()], speed
+        detections = [
+            Detection(x[:4], float(x[4]), self.class_ids[int(x[5])])
+            for x in r.boxes.data.cpu().numpy()
+        ]
+        return detections, speed
 
     def close(self):
         self.model=None

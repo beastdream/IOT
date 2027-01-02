@@ -43,7 +43,9 @@ class FrameInterval(unittest.TestCase):
         metrics.add_frame(pipeline_compute_ms=3000)  # still warm-up on a slow server
         self.assertEqual(frame_interval_ms(metrics),3300)
         for ms in (20,20,20,30,40): metrics.add_frame(pipeline_compute_ms=ms)
-        self.assertEqual(frame_interval_ms(metrics),100)
+        self.assertEqual(frame_interval_ms(metrics),67)
+        for _ in range(5): metrics.add_frame(pipeline_compute_ms=80)
+        self.assertEqual(frame_interval_ms(metrics),88)
         for _ in range(5): metrics.add_frame(pipeline_compute_ms=60000)
         self.assertEqual(frame_interval_ms(metrics),5000)
 
@@ -85,7 +87,7 @@ class BrowserCameraAPI(unittest.TestCase):
         while time.monotonic()<deadline and not self.client.get('/api/violations?mode=LIVE',headers=self.headers).json()['total']:
             answer=self.post(jpeg(),session).json(); self.assertTrue(answer['monitoring']); time.sleep(.05)
         self.assertGreaterEqual(self.client.get('/api/violations?mode=LIVE',headers=self.headers).json()['total'],1)
-        self.assertGreaterEqual(answer['interval_ms'],100)
+        self.assertGreaterEqual(answer['interval_ms'],67)
         began=time.monotonic(); self.client.post('/api/monitor/stop',headers=self.headers)
         self.assertLess(time.monotonic()-began,5)
         self.assertFalse(self.post(jpeg(),session).json()['monitoring'])

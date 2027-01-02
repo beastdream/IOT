@@ -39,6 +39,19 @@ class Evidence(unittest.TestCase):
         manager.consider(p,sharp,.25); self.assertGreater(manager.candidates[1][1],initial)
         p.track_id=2; manager.consider(p,sharp,.2)
         self.assertEqual(len(manager.candidates),1); self.assertIn(2,manager.candidates)
+    def test_external_keeps_full_resolution_annotated_image(self):
+        image = np.random.default_rng(2).integers(0, 256, (720, 1280, 3), dtype=np.uint8)
+        person = Person(1, np.array([30, 40, 300, 660]), .95, status='NONE', helmet_confidence=.9,
+                        helmet_box=np.array([80, 65, 205, 170]))
+        manager = SnapshotManager()
+        manager.consider(person, image, 0)
+        with tempfile.TemporaryDirectory() as directory, patch.object(cv2, 'GaussianBlur') as blur:
+            root = Path(directory)
+            files, _ = save_evidence(root, {'id': str(uuid.uuid4())}, manager.pop(1), Settings())
+            blur.assert_not_called()
+            self.assertEqual((root / files['annotated']).read_bytes(), (root / files['external']).read_bytes())
+            self.assertEqual(cv2.imread(str(root / files['external'])).shape, image.shape)
+
     def test_evidence_versions_and_external_privacy(self):
         manager=SnapshotManager()
         image=np.random.default_rng(0).integers(0,256,(100,100,3),dtype=np.uint8)
@@ -46,7 +59,7 @@ class Evidence(unittest.TestCase):
         manager.consider(person,image,0)
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
-            files,score=save_evidence(root,{'id':str(uuid.uuid4())},manager.pop(1),Settings())
+            files,score=save_evidence(root,{'id':str(uuid.uuid4())},manager.pop(1),Settings(blur_external=True))
             self.assertEqual(set(files),{'original','annotated','person','external'})
             external=cv2.imread(str(root/files['external'])); annotated=cv2.imread(str(root/files['annotated']))
             self.assertFalse(np.array_equal(external[10:35,10:70],annotated[10:35,10:70]))

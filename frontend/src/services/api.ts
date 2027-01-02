@@ -68,7 +68,15 @@ async function failed(response:Response):Promise<never>{
     window.dispatchEvent(new Event('shsms:unauthorized'))
   }
   const error=await response.json().catch(()=>({detail:response.statusText}))
-  throw new ApiError(typeof error.detail==='string'?error.detail:JSON.stringify(error.detail),response.status)
+  const detail=error.detail
+  if(Array.isArray(detail)){
+    const issues=detail.map(issue=>{
+      const field=Array.isArray(issue.loc)?issue.loc.slice(1).join('.'):''
+      return [field,issue.msg].filter(Boolean).join(' · ')
+    })
+    throw new ApiError(issues.join('\n')||'Dữ liệu gửi lên không hợp lệ.',response.status)
+  }
+  throw new ApiError(typeof detail==='string'&&detail?detail:'Yêu cầu thất bại (HTTP '+response.status+').',response.status)
 }
 
 /** POST raw bytes (a camera frame) with the same sign-in as api(). */

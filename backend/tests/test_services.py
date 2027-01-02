@@ -1,13 +1,39 @@
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 from backend.app.metrics.monitor import PerformanceMonitor
-from backend.app.services.delivery import TelegramService, DeliveryError
+from backend.app.services.delivery import SupabaseService, TelegramService, DeliveryError
 from backend.app.violations.fsm import ViolationMachine
 from backend.app.core.config import Settings
 
 
 class Services(unittest.TestCase):
+    def test_supabase_uses_same_object_for_upload_metadata_and_retention(self):
+        from backend.tests.test_store import event
+        local = 'evidence/event-1/external.jpg'
+        dated = 'evidence/2027-01-01_00-01-02_event-1/external.jpg'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / local).parent.mkdir(parents=True)
+            (root / local).write_bytes(b'jpeg')
+            service = SupabaseService(root, PerformanceMonitor())
+            record = dict(event(), evidence={'external': local})
+            for metadata, expected in [(record, local), (dict(record, supabase_storage_path=dated), dated)]:
+                with self.subTest(path=expected), patch.dict('os.environ', {
+                    'SUPABASE_URL': 'https://example.invalid',
+                    'SUPABASE_SERVICE_KEY': 'test',
+                    'SUPABASE_BUCKET': 'helmet-evidence',
+                }), patch('httpx.Client') as client:
+                    http = client.return_value.__enter__.return_value
+                    service.send(metadata)
+                    upload, *_, evidence = http.post.call_args_list
+                    self.assertTrue(upload.args[0].endswith('/helmet-evidence/' + expected))
+                    self.assertEqual(upload.kwargs['content'], b'jpeg')
+                    self.assertEqual(evidence.kwargs['json']['storage_path'], expected)
+                    service.purge(metadata)
+                    self.assertEqual(http.request.call_args.kwargs['json']['prefixes'], [expected])
+
     def test_telegram_error_does_not_leak_token(self):
         service = TelegramService(Path('.'), PerformanceMonitor())
         with patch.dict('os.environ', {'TELEGRAM_BOT_TOKEN': 'secret-token'}), patch(

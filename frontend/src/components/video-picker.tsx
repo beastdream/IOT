@@ -12,7 +12,7 @@ export function VideoPicker({disabled,onPick}:{disabled:boolean;onPick:(file:Fil
         if(file)void onPick(file)
       }}/>
     <Button variant="outline" type="button" disabled={disabled} onClick={()=>input.current?.click()}>
-      <FolderOpen size={18}/>Chọn video từ máy
+      <FolderOpen size={16}/>Chọn video từ máy
     </Button>
   </>
 }

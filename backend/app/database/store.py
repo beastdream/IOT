@@ -5,6 +5,8 @@ import time
 from datetime import datetime,timezone
 from uuid import uuid4
 
+from ..core.evidence import new_supabase_path, supabase_path
+
 def utc(): return datetime.now(timezone.utc).isoformat()
 
 
@@ -49,6 +51,8 @@ class Store:
 
     def persist(self,event,destinations):
         event=dict(event,revision=1)
+        if event.get('evidence', {}).get('external') and not event.get('supabase_storage_path'):
+            event['supabase_storage_path'] = new_supabase_path(event)
         with self.lock,self.db:
             inserted=self.db.execute('INSERT OR IGNORE INTO events(id,camera_id,session_id,track_id,violation_type,mode,created_at,payload) VALUES(?,?,?,?,?,?,?,?)',
                 (event['id'],event['camera_id'],event['session_id'],event['track_id'],event['violation_type'],event['mode'],event['created_at'],json.dumps(event))).rowcount
@@ -89,6 +93,8 @@ class Store:
     def _event(self,row):
         event=json.loads(row['payload'])
         event.update(acknowledged=bool(row['acknowledged']),false_alarm=bool(row['false_alarm']))
+        if event.get('evidence', {}).get('external'):
+            event['supabase_storage_path'] = supabase_path(event)
         event['deliveries']=[dict(r) for r in self.db.execute('SELECT destination,state,attempts,last_error FROM outbox WHERE event_id=?',(row['id'],))]
         return event
 
@@ -120,6 +126,17 @@ class Store:
                     state='PENDING'; due=0
             self.db.execute('UPDATE outbox SET state=?,next_attempt=?,last_error=? WHERE event_id=? AND destination=?',(state,due,error,event_id,destination))
             self.db.execute('INSERT INTO delivery_logs(event_id,destination,state,at,error) VALUES(?,?,?,?,?)',(event_id,destination,state,utc(),error))
+
+    def enqueue_supabase(self, event_id):
+        """Queue a previously saved event once, without changing any Telegram deliveries."""
+        with self.lock, self.db:
+            self.db.execute(
+                "INSERT OR IGNORE INTO outbox(event_id,destination,state) VALUES(?,'supabase','PENDING')",
+                (event_id,),
+            )
+            return self.db.execute(
+                "SELECT state FROM outbox WHERE event_id=? AND destination='supabase'", (event_id,)
+            ).fetchone()['state']
 
     def retry(self,event_id):
         with self.lock,self.db:

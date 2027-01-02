@@ -8,8 +8,6 @@ type LoginPageProps={
   onToggleDark:()=>void
   authState:'checking'|'required'|'authenticated'|'offline'
   busy:boolean
-  error:string
-  onDismissError:()=>void
   onRetryConnection:()=>void
   onSubmit:(username:string,password:string)=>Promise<void>
 }
@@ -19,8 +17,6 @@ export function LoginPage({
   onToggleDark,
   authState,
   busy,
-  error,
-  onDismissError,
   onRetryConnection,
   onSubmit,
 }:LoginPageProps){
@@ -58,17 +54,12 @@ export function LoginPage({
         <h1>Đăng nhập quản trị</h1>
         <p>
           {authState==='offline'
-            ?'Không thể kết nối tới máy chủ backend. Hãy kiểm tra dịch vụ đang chạy trên cổng 8001.'
+            ?'Kiểm tra kết nối rồi thử đăng nhập lại.'
             :authState==='checking'
               ?'Đang kiểm tra trạng thái phiên đăng nhập...'
               :'Nhập tài khoản và mật khẩu quản trị viên để truy cập bảng điều khiển giám sát.'}
         </p>
       </div>
-
-      {error&&<div className="error" role="alert">
-        <span>{error}</span>
-        <button type="button" onClick={onDismissError}>Đóng</button>
-      </div>}
 
       <form className="login-form" onSubmit={handleSubmit}>
         <label className="login-field" htmlFor="admin-username">

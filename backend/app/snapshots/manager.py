@@ -1,7 +1,10 @@
 from pathlib import Path
+from shutil import copyfile
 import cv2
 import numpy as np
 from collections import OrderedDict
+
+EVIDENCE_JPEG_OPTIONS = [cv2.IMWRITE_JPEG_QUALITY, 98]
 
 # Distinct BGR accent colors so each Track ID is visually recognizable at a glance.
 ID_PALETTE = (
@@ -154,7 +157,7 @@ def save_evidence(root, event, candidate, settings):
     files = {}
     for name, array in [('original', image), ('annotated', annotated)]:
         path = directory / (name + '.jpg')
-        if not cv2.imwrite(str(path), array):
+        if not cv2.imwrite(str(path), array, EVIDENCE_JPEG_OPTIONS):
             raise OSError('Cannot write evidence; check disk space')
         files[name] = str(path.relative_to(root)).replace('\\', '/')
     if settings.crop_evidence:
@@ -162,20 +165,22 @@ def save_evidence(root, event, candidate, settings):
         crop = image[y1:y2, x1:x2]
         if crop.size:
             path = directory / 'person.jpg'
-            if not cv2.imwrite(str(path), crop):
+            if not cv2.imwrite(str(path), crop, EVIDENCE_JPEG_OPTIONS):
                 raise OSError('Cannot write crop')
             files['person'] = str(path.relative_to(root)).replace('\\', '/')
-    # Backend-only external evidence. Blur upper body region conservatively, without face recognition.
-    external = annotated.copy()
-    if settings.blur_external:
+    path = directory / 'external.jpg'
+    if not settings.blur_external:
+        # Preserve the annotated JPEG exactly, including the head box and labels.
+        copyfile(directory / 'annotated.jpg', path)
+    else:
+        external = annotated.copy()
         for box in privacy_boxes:
             x1, y1, x2, y2 = map(int, box)
             y2 = min(y2, y1 + max(1, int((y2 - y1) * settings.head_region_fraction)))
             region = external[y1:y2, x1:x2]
             if region.size:
                 external[y1:y2, x1:x2] = cv2.GaussianBlur(region, (71, 71), 30)
-    path = directory / 'external.jpg'
-    if not cv2.imwrite(str(path), external):
-        raise OSError('Cannot write external evidence')
+        if not cv2.imwrite(str(path), external, EVIDENCE_JPEG_OPTIONS):
+            raise OSError('Cannot write external evidence')
     files['external'] = str(path.relative_to(root)).replace('\\', '/')
     return files, score
