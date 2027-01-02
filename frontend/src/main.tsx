@@ -382,7 +382,7 @@ function EventEvidence({event,onError}:{
   const [loading,setLoading]=useState(false)
   const [copied,setCopied]=useState(false)
   const uploaded=event.deliveries?.some(d=>d.destination==='supabase'&&d.state==='SUCCESS')
-  const folder=event.supabase_storage_path?.split('/').at(-2)
+  const folder=event.supabase_storage_path?.split('/').slice(0,-1).join('/')
   const localUrl=event.evidence?.annotated?mediaUrl('/evidence/'+event.id+'/annotated'):''
   const preview=cloudUrl||localUrl
 
@@ -399,16 +399,16 @@ function EventEvidence({event,onError}:{
     try{
       await navigator.clipboard.writeText(folder)
       setCopied(true)
-    }catch{onError('Không thể sao chép tự động. Hãy chọn tên thư mục và sao chép thủ công.')}
+    }catch{onError('Không thể sao chép tự động. Hãy chọn đường dẫn và sao chép thủ công.')}
   }
 
   return <>
     {preview&&<img className="evidence" src={preview} alt={cloudUrl?'Ảnh trên Supabase':'Ảnh vi phạm'}
       onError={()=>{setCloudUrl('');onError(cloudUrl?'Không tải được ảnh trên Supabase.':'Không tải được ảnh vi phạm.')}}/>}
     {uploaded&&folder&&<div className="evidence-folder">
-      <span>Supabase / evidence / <code>{folder}</code></span>
+      <span>Supabase / <code>{folder}</code></span>
       <div className="toolbar">
-        <Button type="button" variant="outline" onClick={copyFolder}>{copied?'Đã sao chép':'Sao chép tên thư mục'}</Button>
+        <Button type="button" variant="outline" onClick={copyFolder}>{copied?'Đã sao chép':'Sao chép đường dẫn'}</Button>
         <Button type="button" variant="outline" disabled={loading} onClick={()=>cloudUrl?setCloudUrl(''):void showCloudImage()}>
           {loading?'Đang tải…':cloudUrl?'Xem ảnh local':'Xem ảnh Supabase'}
         </Button>
