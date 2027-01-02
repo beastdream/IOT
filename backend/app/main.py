@@ -20,6 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field,model_validator
 from .core.auth import SessionStore, SESSION_TTL_SECONDS, verify_admin_credentials
 from .core.config import ROOT,DATA,MODEL_DIR,Settings,load_settings,save_settings
+from .core.evidence import supabase_path
 from .database.store import Store
 from .inference.engine import CudaUnavailableError
 from .metrics.monitor import PerformanceMonitor
@@ -299,11 +300,17 @@ async def upload(file:UploadFile=File(...),s=Depends(get_state)):
         path.unlink(missing_ok=True); raise
     finally: await file.close()
 
+MAX_BROWSER_FPS = 15
+
 def frame_interval_ms(metrics):
     """How often a browser should send: about one frame per pipeline run, so a slow server is not flooded."""
     with metrics.lock:  # the first frames count as warm-up: on a slow server they alone take tens of seconds
         recent=sorted(list(metrics.samples.get('pipeline_compute_ms') or metrics.warmup_samples.get('pipeline_compute_ms') or ())[-5:])
-    return 500 if not recent else int(min(5000,max(100,recent[len(recent)//2]*1.1)))
+    if not recent:
+        # The first inference may take several seconds while the tracker initializes.
+        return 500
+    min_interval_ms = round(1000 / MAX_BROWSER_FPS)
+    return min(5000, max(min_interval_ms, round(recent[len(recent)//2] * 1.1)))
 
 @app.post('/api/browser-camera/frame',dependencies=[Depends(authorized)])
 async def browser_frame(request:Request,session:str='',s=Depends(get_state)):
@@ -390,13 +397,25 @@ def acknowledge(event_id:str,false_alarm:bool=False,s=Depends(get_state)):
     if not s.store.acknowledge(event_id,false_alarm): raise HTTPException(404,'Event not found')
     return {'acknowledged':True}
 
+@app.post('/api/violations/{event_id}/supabase',dependencies=[Depends(authorized)])
+def sync_supabase(event_id: str, s=Depends(get_state)):
+    with s.runtime.operation_lock:
+        event = s.store.get_event(event_id)
+        if not event:
+            raise HTTPException(404, 'Không tìm thấy sự kiện')
+        if not s.deliveries.services['supabase'].configured() or not s.settings.supabase_enabled:
+            raise HTTPException(409, 'Bật đồng bộ Supabase trong Settings trước khi gửi.')
+        if event['mode'] != 'LIVE' and not s.settings.external_simulation:
+            raise HTTPException(409, 'Bật gửi vi phạm từ video demo trong Settings trước khi gửi.')
+        return {'state': s.store.enqueue_supabase(event_id)}
+
 @app.post('/api/violations/{event_id}/retry',dependencies=[Depends(authorized)])
 def retry(event_id:str,s=Depends(get_state)): return {'retried':s.store.retry(event_id)}
 
 @app.get('/api/violations/{event_id}/signed-url',dependencies=[Depends(authorized)])
 def signed_evidence_url(event_id:str,s=Depends(get_state)):
     event=s.store.get_event(event_id)
-    path=event.get('evidence',{}).get('external') if event else None
+    path=supabase_path(event) if event else None
     service=s.deliveries.services['supabase']
     if not path or not service.configured(): raise HTTPException(404,'Cloud evidence not available')
     try: return {'url':service.signed_url(path),'expires_in':300}

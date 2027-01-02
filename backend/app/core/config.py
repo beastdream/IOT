@@ -52,7 +52,7 @@ class Settings(BaseModel):
     reminders_enabled: bool = False
     retention_days: int = Field(30, ge=1, le=3650)
     crop_evidence: bool = True
-    blur_external: bool = True
+    blur_external: bool = False
     external_simulation: bool = False
     supabase_enabled: bool = False
     telegram_enabled: bool = False

@@ -4,9 +4,16 @@ import {clampPan,fitVideo,nextZoom} from '../services/video-view'
 import {mediaUrl} from '../services/api'
 import './video-monitor.css'
 
-type Props={name?:string;mode?:string;active:boolean;completed:boolean;sessionId?:string;aspectRatio?:number}
+type Props={
+  name?:string;mode?:string;active:boolean;completed:boolean;sessionId?:string;aspectRatio?:number
+  sourceFps?:number;processingFps?:number;onError:(message:string)=>void
+}
 
-export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=16/9}:Props){
+function formatFps(value?:number){
+  return typeof value==='number'&&Number.isFinite(value)?value.toFixed(1):'—'
+}
+
+export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=16/9,sourceFps,processingFps,onError}:Props){
   const shell=useRef<HTMLDivElement>(null)
   const viewport=useRef<HTMLDivElement>(null)
   const drag=useRef<{id:number;x:number;y:number;panX:number;panY:number}|null>(null)
@@ -14,13 +21,12 @@ export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=1
   const [zoom,setZoom]=useState(1)
   const [pan,setPan]=useState({x:0,y:0})
   const [size,setSize]=useState({width:640,height:360})
-  const [error,setError]=useState('')
   const [dragging,setDragging]=useState(false)
   const visible=active||completed
   const fitted=fitVideo(size,aspectRatio)
   const reset=()=>{setZoom(1);setPan({x:0,y:0})}
 
-  useEffect(()=>{reset();setError('')},[sessionId])
+  useEffect(()=>{reset()},[sessionId])
   useEffect(()=>{
     const element=viewport.current
     if(!element)return
@@ -35,12 +41,11 @@ export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=1
     return()=>document.removeEventListener('fullscreenchange',changed)
   },[])
   async function toggleFullscreen(){
-    setError('')
     try{
       if(document.fullscreenElement===shell.current)await document.exitFullscreen()
       else if(shell.current?.requestFullscreen)await shell.current.requestFullscreen()
-      else setError('Trình duyệt không hỗ trợ toàn màn hình. Bạn vẫn có thể dùng nút + / −.')
-    }catch{setError('Không mở được toàn màn hình. Hãy thử lại bằng nút ở thanh video.')}
+      else onError('Trình duyệt không hỗ trợ toàn màn hình. Bạn vẫn có thể dùng nút + / −.')
+    }catch{onError('Không mở được toàn màn hình. Hãy thử lại bằng nút ở thanh video.')}
   }
   function endDrag(event:React.PointerEvent<HTMLDivElement>){
     if(drag.current?.id!==event.pointerId)return
@@ -56,7 +61,14 @@ export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=1
       if(event.key==='0')reset()
       if(event.key.toLowerCase()==='f')void toggleFullscreen()
     }}>
-    <div className="video-top"><span><span className={'indicator '+(active?'online':'')}/>{name||'Select a video source'}</span><span className="chip">{mode||'IDLE'}</span></div>
+    <div className="video-top">
+      <span><span className={'indicator '+(active?'online':'')}/>{name||'Select a video source'}</span>
+      {fullscreen&&<div className="video-fps">
+        <span>FPS nguồn <strong>{formatFps(visible?sourceFps:undefined)}</strong></span>
+        <span>FPS xử lý <strong>{formatFps(visible?processingFps:undefined)}</strong></span>
+      </div>}
+      <span className="chip">{mode||'IDLE'}</span>
+    </div>
     <div ref={viewport} className={'video-viewport '+(zoom>1&&visible?'can-pan ':'')+(dragging?'is-dragging':'')}
       onDoubleClick={()=>void toggleFullscreen()}
       onPointerDown={event=>{
@@ -70,6 +82,7 @@ export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=1
         setPan(clampPan({x:start.panX+event.clientX-start.x,y:start.panY+event.clientY-start.y},size,fitted,zoom))
       }} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={()=>{drag.current=null;setDragging(false)}}>
       {visible?<img src={mediaUrl('/video/mjpeg')} alt="Live camera with AI annotations" draggable={false}
+        onError={()=>onError('Không tải được hình ảnh giám sát. Hãy kiểm tra kết nối với máy chủ.')}
         style={{width:fitted.width,height:fitted.height,transform:`translate(-50%,-50%) translate(${pan.x}px,${pan.y}px) scale(${zoom})`}}/>:
         <div className="video-empty"><Camera size={48}/><h2>Monitoring is ready</h2><p>Select a camera or upload a video to begin.</p><small>File sources use simulation mode by default.</small></div>}
     </div>
@@ -83,6 +96,5 @@ export function VideoMonitor({name,mode,active,completed,sessionId,aspectRatio=1
         {fullscreen?<Minimize size={20}/>:<Maximize size={20}/>}<span>{fullscreen?'Thu về':'Toàn màn hình'}</span>
       </button>
     </div>
-    {error&&<div className="video-view-error" role="alert">{error}</div>}
   </div>
 }

@@ -1,9 +1,11 @@
 import os
 import threading
 import time
-from datetime import datetime,timedelta,timezone
+from datetime import datetime
 from urllib.parse import quote
 import httpx
+
+from ..core.evidence import VIETNAM, supabase_path
 
 class DeliveryError(Exception):
     def __init__(self,message,retry_after=None):
@@ -15,8 +17,11 @@ class SupabaseService:
     def __init__(self,root,metrics): self.root,self.metrics=root,metrics
     def configured(self): return bool(os.getenv('SUPABASE_URL') and os.getenv('SUPABASE_SERVICE_KEY'))
     def headers(self):
-        key=os.getenv('SUPABASE_SERVICE_KEY','')
-        return {'apikey':key,'Authorization':'Bearer '+key}
+        key = os.environ['SUPABASE_SERVICE_KEY']
+        headers = {'apikey': key}
+        if key.startswith('eyJ'):
+            headers['Authorization'] = f'Bearer {key}'
+        return headers
     def test(self):
         with httpx.Client(timeout=10) as client:
             r=client.get(os.environ['SUPABASE_URL'].rstrip('/')+'/rest/v1/violations?select=id&limit=1',headers=self.headers())
@@ -25,13 +30,13 @@ class SupabaseService:
     def send(self,event):
         base=os.environ['SUPABASE_URL'].rstrip('/')
         bucket=os.getenv('SUPABASE_BUCKET','helmet-evidence')
-        evidence=event.get('evidence',{})
-        path=evidence.get('external')
+        local_path=event.get('evidence',{}).get('external')
+        path=supabase_path(event)
         with httpx.Client(timeout=15) as client:
             if path:
                 start=time.perf_counter_ns()
                 result=client.post(base+'/storage/v1/object/'+quote(bucket)+'/'+quote(path,safe='/'),
-                    headers={**self.headers(),'Content-Type':'image/jpeg','x-upsert':'true'},content=(self.root/path).read_bytes())
+                    headers={**self.headers(),'Content-Type':'image/jpeg','x-upsert':'true'},content=(self.root/local_path).read_bytes())
                 result.raise_for_status()
                 self.metrics.add(supabase_upload_ms=(time.perf_counter_ns()-start)/1e6)
             # Parent records are upserted first to preserve FK integrity.
@@ -61,7 +66,7 @@ class SupabaseService:
 
     def purge(self,event):
         base=os.environ['SUPABASE_URL'].rstrip('/')
-        path=event.get('evidence',{}).get('external')
+        path=supabase_path(event)
         with httpx.Client(timeout=15) as client:
             if path:
                 r=client.request('DELETE',base+'/storage/v1/object/'+quote(os.getenv('SUPABASE_BUCKET','helmet-evidence')),
@@ -71,7 +76,6 @@ class SupabaseService:
             r.raise_for_status()
 
 TELEGRAM_API='https://api.telegram.org'
-VIETNAM=timezone(timedelta(hours=7))  # the server may run in UTC (Modal)
 VIOLATION_TITLES={'NONE':'🚨 KHÔNG ĐỘI MŨ BẢO HỘ','WRONG':'⚠️ ĐỘI MŨ BẢO HỘ SAI CÁCH'}
 
 def telegram_error(status,description):

@@ -5,13 +5,27 @@ from backend.app.schemas.types import Detection,Person
 from backend.app.association.matching import associate
 from backend.app.temporal.voting import TemporalVoting
 from backend.app.violations.fsm import ViolationMachine
-from backend.app.inference.engine import parse_output,semantic_names,letterbox
+from backend.app.inference.engine import parse_output, semantic_names, letterbox, resolve_class_mapping
 from backend.app.tracking.manager import TrackingManager
 
 class Decisions(unittest.TestCase):
     def setUp(self): self.settings=Settings(confirmation_seconds=.3,min_observations=3)
     def test_numeric_metadata_fails_closed(self):
         with self.assertRaises(ValueError): semantic_names({'names':repr({i:str(i) for i in range(9)})})
+    def test_model_class_order_is_normalized(self):
+        native = ['blue', 'correct', 'none', 'orange', 'person', 'red', 'white', 'wrong', 'yellow']
+        names, ids = resolve_class_mapping({'names': repr(native)}, self.settings.class_mapping)
+        self.assertEqual(names, self.settings.class_mapping)
+        self.assertEqual([ids[i] for i in range(9)], [0, 5, 4, 7, 6, 3, 1, 8, 2])
+
+        for metadata in (names, list(range(9))):
+            _, ids = resolve_class_mapping({'names': repr(metadata)}, self.settings.class_mapping)
+            self.assertEqual(ids, {i: i for i in range(9)})
+
+        native[4] = 'none'
+        with self.assertRaises(ValueError):
+            resolve_class_mapping({'names': repr(native)}, self.settings.class_mapping)
+
     def test_mapping_is_user_confirmed(self):
         self.assertEqual(self.settings.class_mapping[6],'person')
         self.assertEqual(self.settings.scope_verification['correct'],'unverified')

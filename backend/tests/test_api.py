@@ -177,6 +177,43 @@ class API(unittest.TestCase):
         self.assertEqual(self.client.get('/api/violations').json()['total'], 0)
         self.assertEqual(self.client.get('/api/violations/missing').status_code, 404)
 
+    def test_signed_url_uses_stable_vietnam_time_folder(self):
+        from backend.tests.test_store import event
+        self.sign_in()
+        local = 'evidence/event-1/external.jpg'
+        record = dict(event(), created_at='2026-12-31T17:01:02.654321+00:00', evidence={'external': local})
+        app.state.store.persist(record, ['supabase'])
+        app.state.store.update_event(record['id'], {'duration': 2})
+        data = self.client.get('/api/violations/event-1').json()
+        expected = 'evidence/2027-01-01_00-01-02_event-1/external.jpg'
+        self.assertEqual(data['evidence']['external'], local)
+        self.assertEqual(data['supabase_storage_path'], expected)
+        service = app.state.deliveries.services['supabase']
+        with patch.object(service, 'configured', return_value=True), patch.object(service, 'signed_url', return_value='mock') as sign:
+            self.assertEqual(self.client.get('/api/violations/event-1/signed-url').status_code, 200)
+            sign.assert_called_once_with(expected)
+
+    def test_supabase_sync_for_existing_demo_is_explicit_and_idempotent(self):
+        from backend.tests.test_store import event
+        record = dict(event(), mode='SIMULATION')
+        app.state.store.persist(record, ['telegram'])
+        url = '/api/violations/event-1/supabase'
+        self.assertEqual(self.client.post(url).status_code, 401)
+        self.sign_in()
+        self.assertEqual(self.client.post('/api/violations/missing/supabase').status_code, 404)
+        self.assertEqual(self.client.post(url).status_code, 409)
+        service = app.state.deliveries.services['supabase']
+        with patch.object(app.state.store, 'claim', return_value=None), patch.object(service, 'configured', return_value=True):
+            app.state.settings.supabase_enabled = True
+            self.assertEqual(self.client.post(url).status_code, 409)
+            app.state.settings.external_simulation = True
+            for _ in range(2):
+                self.assertEqual(self.client.post(url).json(), {'state': 'PENDING'})
+            app.state.settings.supabase_enabled = False
+        rows = app.state.store.get_event('event-1')['deliveries']
+        self.assertEqual({d['destination']: d['state'] for d in rows}, {'telegram': 'PENDING', 'supabase': 'PENDING'})
+        self.assertEqual(len(rows), 2)
+
     def test_cuda_required_monitoring_rejects_cpu_only_runtime(self):
         self.sign_in()
         camera = self.client.post('/api/cameras', json={
