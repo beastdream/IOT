@@ -12,14 +12,17 @@ class Services(unittest.TestCase):
     def test_supabase_uses_same_object_for_upload_metadata_and_retention(self):
         from backend.tests.test_store import event
         local = 'evidence/event-1/external.jpg'
-        dated = 'evidence/2027-01-01_00-01-02_event-1/external.jpg'
+        previous = 'evidence/2027-01-01_00-01-02_event-1/external.jpg'
+        dated = 'evidence/2027/01/01/event-1/external.jpg'
+        timed = 'evidence/2027/01/01/00-01-02/event-1/external.jpg'
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / local).parent.mkdir(parents=True)
             (root / local).write_bytes(b'jpeg')
             service = SupabaseService(root, PerformanceMonitor())
             record = dict(event(), evidence={'external': local})
-            for metadata, expected in [(record, local), (dict(record, supabase_storage_path=dated), dated)]:
+            for expected in [local, previous, dated, timed]:
+                metadata = record if expected == local else dict(record, supabase_storage_path=expected)
                 with self.subTest(path=expected), patch.dict('os.environ', {
                     'SUPABASE_URL': 'https://example.invalid',
                     'SUPABASE_SERVICE_KEY': 'test',

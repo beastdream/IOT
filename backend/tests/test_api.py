@@ -177,7 +177,7 @@ class API(unittest.TestCase):
         self.assertEqual(self.client.get('/api/violations').json()['total'], 0)
         self.assertEqual(self.client.get('/api/violations/missing').status_code, 404)
 
-    def test_signed_url_uses_stable_vietnam_time_folder(self):
+    def test_supabase_groups_violations_by_vietnam_time_and_preserves_uuid(self):
         from backend.tests.test_store import event
         self.sign_in()
         local = 'evidence/event-1/external.jpg'
@@ -185,7 +185,22 @@ class API(unittest.TestCase):
         app.state.store.persist(record, ['supabase'])
         app.state.store.update_event(record['id'], {'duration': 2})
         data = self.client.get('/api/violations/event-1').json()
-        expected = 'evidence/2027-01-01_00-01-02_event-1/external.jpg'
+        expected = 'evidence/2027/01/01/00-01-02/event-1/external.jpg'
+        second = dict(record, id='event-2', created_at='2027-01-01T15:30:00+00:00',
+                      evidence={'external': 'evidence/event-2/external.jpg'})
+        app.state.store.persist(second, ['supabase'])
+        self.assertEqual(app.state.store.get_event('event-2')['supabase_storage_path'],
+                         'evidence/2027/01/01/22-30-00/event-2/external.jpg')
+        previous = dict(record, id='event-3', created_at='2026-12-31T16:59:59+00:00',
+                        evidence={'external': 'evidence/event-3/external.jpg'})
+        app.state.store.persist(previous, ['supabase'])
+        self.assertEqual(app.state.store.get_event('event-3')['supabase_storage_path'],
+                         'evidence/2026/12/31/23-59-59/event-3/external.jpg')
+        same_second = dict(record, id='event-4', created_at='2026-12-31T17:01:02.800000+00:00',
+                           evidence={'external': 'evidence/event-4/external.jpg'})
+        app.state.store.persist(same_second, ['supabase'])
+        self.assertEqual(app.state.store.get_event('event-4')['supabase_storage_path'],
+                         'evidence/2027/01/01/00-01-02/event-4/external.jpg')
         self.assertEqual(data['evidence']['external'], local)
         self.assertEqual(data['supabase_storage_path'], expected)
         service = app.state.deliveries.services['supabase']
