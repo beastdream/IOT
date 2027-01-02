@@ -48,41 +48,35 @@
 .monitor-checks .check-label{font-size:13px;cursor:pointer}
 .app input[type="checkbox"]{accent-color:var(--accent)}
 .monitor-checks input{margin:0;flex-shrink:0}
-.monitor-actions{grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,1.8fr));align-items:start}
-.monitor-actions:has(.flip){grid-template-columns:minmax(0,5fr) minmax(0,1.8fr) repeat(2,minmax(0,1.25fr))}
-.monitor-transport{grid-template-columns:repeat(5,minmax(0,1fr))}
+.monitor-actions{grid-template-columns:minmax(0,1.8fr) minmax(0,4fr) minmax(0,1.8fr) minmax(0,1fr);align-items:start}
+.monitor-actions:has(.flip){grid-template-columns:repeat(2,minmax(0,1.25fr)) minmax(0,4fr) minmax(0,1.8fr) minmax(0,1fr)}
+.monitor-transport{grid-template-columns:repeat(4,minmax(0,1fr))}
 .monitor-actions .button{width:100%;min-width:0;height:40px;padding:0 6px;gap:6px;white-space:nowrap}
 .monitor-actions .button svg{flex-shrink:0}
 .monitor-actions .button:focus-visible,.monitor-fields select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .monitor-actions .button.outline:enabled:hover{background:var(--panel2);border-color:var(--muted)}
 .monitor-actions .button.danger:enabled:hover{filter:brightness(1.1)}
-.monitor-actions .device-camera-live{grid-column:1/-1}
+.monitor-actions .device-camera-live{grid-column:1/-1;order:1}
 @container(max-width:980px){
   .monitor-options{grid-template-columns:minmax(0,1fr)}
   .monitor-checks{flex-direction:row;justify-content:flex-start;gap:10px 20px;flex-wrap:wrap;min-height:0;padding:0}
-  .monitor-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .monitor-actions:has(.flip){grid-template-columns:repeat(3,minmax(0,1fr))}
-  .monitor-transport{grid-column:1/-1}
+  .monitor-actions,.monitor-actions:has(.flip){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .monitor-actions:not(:has(.flip))>.button:first-child,.monitor-transport{grid-column:1/-1}
 }
 @container(max-width:780px){
   .monitor-fields{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .monitor-fields .processing-choice:last-child:nth-child(odd){grid-column:1/-1}
 }
 @container(max-width:560px){
-  .monitor-transport{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .monitor-transport .button{grid-column:span 2}
-  .monitor-transport .button:nth-child(n+4){grid-column:span 3}
-  .monitor-actions:has(.flip){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .monitor-actions:has(.flip)>.button:first-of-type{grid-column:1/-1}
+  .monitor-transport{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container(max-width:410px){
   .monitor-fields{grid-template-columns:minmax(0,1fr)}
-  .monitor-actions>.button{grid-column:1/-1}
-  .monitor-actions:has(.flip)>.button:not(:first-of-type){grid-column:auto}
+  .monitor-actions>.button:not(.flip,.flip+.button){grid-column:1/-1}
   .monitor-transport .button{flex-direction:column;height:48px;font-size:13px;gap:2px}
 }
 @container(max-width:235px){
-  .monitor-actions:has(.flip)>.button:not(:first-of-type){grid-column:1/-1}
+  .monitor-actions>.button{grid-column:1/-1}
   .monitor-transport .button{font-size:12px;padding:0 2px}
 }
 @media(max-width:760px){.monitor-controls{padding:14px}}

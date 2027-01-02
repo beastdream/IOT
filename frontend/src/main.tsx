@@ -301,15 +301,15 @@ function App(){
       cameras={cameras} selected={selected} onSelect={setSelected}
       mode={camera?.kind==='file'?mode:undefined} onModeChange={setMode} onChange={updateProcessing}/>
     <div className="monitor-actions">
+     {cameraControls}
      <div className="monitor-transport">
-      <Button disabled={busy||active||!selected||camera?.kind==='browser'} title={camera?.kind==='browser'?'Dùng nút "Bật camera thiết bị"':undefined} onClick={()=>control('start')}><Play size={16}/>Start</Button>
       <Button variant="outline" disabled={!active||busy} onClick={()=>control(monitor?.state==='PAUSED'?'resume':'pause')}>{monitor?.state==='PAUSED'?<><Play size={16}/>Resume</>:<><Pause size={16}/>Pause</>}</Button>
       <Button variant="destructive" disabled={busy||!active} onClick={()=>control('stop')}><Square size={16}/>Stop</Button>
       <Button variant="outline" disabled={!selected||busy||camera?.kind==='browser'} onClick={()=>control('start')}><RefreshCw size={16}/>Restart</Button>
       <Button variant="outline" disabled={!selected||busy||active} title="Đặt lại bộ đếm Track ID của nguồn này về #1" onClick={()=>run(async()=>{await api('/cameras/'+selected+'/reset-track-id','POST');await refresh()})}><RotateCcw size={16}/>Reset ID</Button>
      </div>
      <VideoPicker disabled={busy||active} onPick={pickDemo}/>
-     {cameraControls}
+     <Button disabled={busy||active||!selected||camera?.kind==='browser'} title={camera?.kind==='browser'?'Dùng nút "Bật camera thiết bị"':undefined} onClick={()=>control('start')}><Play size={16}/>Start</Button>
     </div>
    </section>
    {camera?.kind==='file'&&<DemoVideoNotice name={camera.name} lossless={mode==='analysis'||mode==='playback'&&!settings?.playback_drop_frames}/>}
